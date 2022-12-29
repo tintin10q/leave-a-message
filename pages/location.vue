@@ -244,6 +244,13 @@ async function handleLocationPermissionChange(value: boolean) {
 }
 const loadingMsgSend = ref<boolean>(false);
 
+const hastokenCookie = useCookie("has-token");
+onBeforeMount(async () => {
+  if (!hastokenCookie.value) {
+    await router.push("/");
+  }
+});
+
 async function sendMessage() {
   console.log(location.value);
   loadingMsgSend.value = true;
@@ -348,6 +355,7 @@ watch(location, async (new_location, old_location) => {
 });
 
 import * as pkgmaps from "@googlemaps/js-api-loader";
+import { useCookie } from "#app";
 const { Loader } = pkgmaps;
 
 async function createMap(lati: number, long: number) {
