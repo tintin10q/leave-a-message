@@ -87,7 +87,7 @@ async function getMessages(lati: number, long: number) {
         where: {
           location: {
             _st_d_within: {
-              distance: 0.1,
+              distance: 30,
               from: JSON.stringify({
                 type: "Point",
                 coordinates: [lati, long],
