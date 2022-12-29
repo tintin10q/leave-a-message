@@ -24,7 +24,7 @@ export default defineEventHandler(async (event) => {
     return { message: "No id or email in query" };
   }
   const r = await defaultServerChain("query")({
-    leaveamessage_Human_by_pk: [{ id: human_id }, { email: true, name: true }],
+    leaveamessage_Human_by_pk: [{ id: query.id }, { email: true, name: true }],
   });
   if (!r.leaveamessage_Human_by_pk) {
     event.node.res.statusCode = 404;
