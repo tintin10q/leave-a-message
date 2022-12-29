@@ -14,9 +14,9 @@ const meValidator = z.object({
   id: z.string().uuid(),
   name: z.string(),
   email: z.string().email(),
-  verified: z.boolean(),
-  x: z.optional(z.string()),
-  y: z.optional(z.string()),
+  // verified: z.boolean(),
+  // x: z.optional(z.string()),
+  // y: z.optional(z.string()),
 });
 
 type LamKey = z.infer<typeof KeyValidator>;
@@ -144,6 +144,8 @@ export const useMe = defineStore("me", {
             ["deriveKey"]
           ),
         ]);
+
+        console.log(their_key, my_key);
 
         const aesKey = await crypto.subtle.deriveKey(
           {
