@@ -1,6 +1,21 @@
 
 import { defineNuxtPlugin } from '#app';
-import { Row, Col, Icon, Image, Cell, CellGroup, Switch, NavBar, Field, Form , Divider, Button } from 'vant';
+import {
+    Row,
+    Col,
+    Icon,
+    Image,
+    Cell,
+    CellGroup,
+    Switch,
+    NavBar,
+    Field,
+    Form,
+    Divider,
+    Button,
+    PullRefresh,
+    Space
+} from 'vant';
 
 import 'vant/lib/index.css';
 import {use} from "h3";
@@ -19,4 +34,5 @@ export default defineNuxtPlugin((nuxtApp) => {
         .use(Form)
         .use(Divider)
         .use(Button)
+        .use(PullRefresh)
 });

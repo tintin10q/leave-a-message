@@ -1,13 +1,18 @@
 // https://v3.nuxtjs.org/api/configuration/nuxt.config
 export default defineNuxtConfig({
-    experimental: {
-        externalVue: true
+  experimental: {
+    externalVue: true,
+  },
+  build: {
+    transpile: ["/vant/"],
+  },
+  nitro: {
+    esbuild: {
+      options: {
+        target: "esnext",
+      },
     },
-    build:{
-        transpile: ["/vant/"]
+  },
+});
 
-    },
-    buildModules: [
-        ['nuxt-storm', {nested: true}]
-    ]
-})
+// --https --ssl-cert ./cert/localhost.pem --ssl-key ./cert/localhost-key.pem",

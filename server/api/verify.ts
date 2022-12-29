@@ -1,0 +1,110 @@
+import { setCookie, sendRedirect } from "h3";
+import { defaultServerChain } from "~/server/utils/defaultServerChain.server";
+import { z } from "zod";
+import * as jose from "jose";
+import { utcsec } from "~/utils/time";
+
+const authParser = z.object({
+  created_at: z.number(),
+  human_id: z.string().uuid(),
+});
+
+type AuthResponse = z.infer<typeof authParser>;
+const alg = "EdDSA" as const;
+
+export default defineEventHandler(async (event) => {
+  let host = event.node.req.headers.host;
+  console.log(host);
+  if (!host) {
+    event.node.res.statusCode = 400;
+    return "No url";
+  }
+
+  if (!host.startsWith("http://") || !host.startsWith("https://")) {
+    host = "http://" + host;
+  }
+
+  const query = getQuery(event);
+  if (!query.token) {
+    event.node.res.statusCode = 400;
+    return { message: "Token query parameter missing" };
+  }
+
+  let token: string;
+  try {
+    token = z.string().parse(query.token);
+  } catch {
+    event.node.res.statusCode = 400;
+    return { message: "Token query parameter invalid" };
+  }
+
+  let value = await defaultServerChain("query")({
+    leaveamessage_AuthLinks_by_pk: [
+      { secret: token },
+      { created_at: true, human_id: true },
+    ],
+  });
+
+  console.log(value);
+  if (!value.leaveamessage_AuthLinks_by_pk) {
+    event.node.res.statusCode = 403;
+    return { message: "Token not found" };
+  }
+
+  let r: AuthResponse;
+  try {
+    r = authParser.parse(value.leaveamessage_AuthLinks_by_pk);
+  } catch {
+    event.node.res.statusCode = 500;
+    return { message: "Could not parse response from the database" };
+  }
+  console.log("parsed respones");
+  await deleteToken(token);
+  console.log("deleted token");
+
+  if (r.created_at < utcsec() - 60 * 10) {
+    event.node.res.statusCode = 403;
+    return { message: "Token expired" };
+  }
+  // if we got here we got a valid authenic token for human id
+  const secretKey = await jose.importPKCS8(
+    `-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VwBCIEIOfSKOUge2cwgStvGHaNy24qwn5PxpGhGSkHwK0XLSCM
+-----END PRIVATE KEY-----
+`,
+    alg
+  );
+
+  const jwt = await new jose.SignJWT({})
+    .setProtectedHeader({ alg })
+    .setIssuedAt()
+    .setExpirationTime("1h")
+    .setIssuer("leaveamessage.app")
+    .setAudience(r.human_id)
+    .sign(secretKey);
+
+  setCookie(event, "token", jwt, {
+    sameSite: "strict",
+    httpOnly: true,
+    secure: true,
+  });
+
+  setCookie(event, "has-token", "true");
+
+  const redirect_url = new URL(host);
+  redirect_url.searchParams.append("token", jwt);
+
+  return sendRedirect(event, redirect_url.toString());
+});
+
+/*
+ * Delete the token from the database
+ */
+function deleteToken(secret: string) {
+  return defaultServerChain("mutation")({
+    delete_leaveamessage_AuthLinks_by_pk: [
+      { secret: secret },
+      { __typename: true },
+    ],
+  });
+}

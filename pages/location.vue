@@ -3,11 +3,11 @@
     <van-cell title="Enable ">
       <template #right-icon>
         <van-switch
-            v-model="permission"
-            size="20"
-            :loading="loadingLocation"
-            :disabled="loadingLocation"
-            @change="handleLocationPermissionChange"
+          v-model="permission"
+          size="20"
+          :loading="loadingLocation"
+          :disabled="loadingLocation"
+          @change="handleLocationPermissionChange"
         />
       </template>
     </van-cell>
@@ -17,40 +17,119 @@
       </template>
     </van-cell>
     <div v-show="hasLocation && showLocation">
-      <van-cell v-if="coords?.latitude" title="Latitude:">{{ coords.latitude }}</van-cell>
-      <van-cell v-if="coords?.longitude" title="Longitude:">{{ coords.longitude }}</van-cell>
-      <van-cell v-if="coords?.altitude" title="Altitude:">{{ coords.altitude }}</van-cell>
-      <van-cell v-if="coords?.heading" title="Heading:">{{ coords.heading }}</van-cell>
-      <van-cell v-if="coords?.speed" title="Speed:">{{ coords.speed }}</van-cell>
-      <van-cell v-if="coords?.accuracy" title="Accuracy:">{{ coords.accuracy }}</van-cell>
+      <van-cell v-if="coords?.latitude" title="Latitude:">
+        {{ coords.latitude }}
+      </van-cell>
+      <van-cell v-if="coords?.longitude" title="Longitude:">
+        {{ coords.longitude }}
+      </van-cell>
+      <van-cell v-if="coords?.altitude" title="Altitude:">{{
+        coords.altitude
+      }}</van-cell>
+      <van-cell v-if="coords?.heading" title="Heading:">{{
+        coords.heading
+      }}</van-cell>
+      <van-cell v-if="coords?.speed" title="Speed:">{{
+        coords.speed
+      }}</van-cell>
+      <van-cell v-if="coords?.accuracy" title="Accuracy:">{{
+        coords.accuracy
+      }}</van-cell>
       <van-cell v-if="coords?.altitudeAccuracy" title="Altitude Accuracy:">
         {{ coords.altitudeAccuracy }}
       </van-cell>
-      <van-cell v-if="locTimestamp" title="Recorded at:">{{ locTimestamp }}</van-cell>
+      <van-cell v-if="locTimestamp" title="Recorded at:">{{
+        locTimestamp
+      }}</van-cell>
     </div>
   </van-cell-group>
-  <van-divider/>
+  <van-divider />
   <van-cell-group inset title="Leave a message:">
     <van-form>
-      <van-field label-align="top" colon v-model="message" type="textarea" autosize placeholder="What is happening around you?"></van-field>
+      <van-field
+        :disabled="loadingMsgSend"
+        label-align="top"
+        colon
+        v-model="message"
+        type="textarea"
+        autosize
+        rows="1"
+        placeholder="What is happening around you?"
+      ></van-field>
     </van-form>
     <van-row justify="center">
-      <van-button type="primary" v-show="message" native-type="submit">Leave your message</van-button>
+      <van-button
+        loading-text="Saving message"
+        :loading="loadingMsgSend"
+        type="primary"
+        v-show="message"
+        native-type="submit"
+        @click="sendMessage"
+        block
+      >
+        Leave your message
+      </van-button>
     </van-row>
   </van-cell-group>
-  <van-divider/>
-  <van-cell-group title="Messages around you:">
+  <van-divider />
+  <!--    v-model="loadingGetMessages"-->
+  <!--  <van-pull-refresh loading-text="Loading messages" @refresh="getMessages">-->
+  <van-pull-refresh
+    @refresh="handleLocationPermissionChange(true)"
+    loading-text="Checking messages in this area"
+    pulling-text="Pull down to check messages in this area"
+    success-text="Refreshed"
+    loosing-text="Let go to check messages in this area"
+    v-model="loadingGetMessages"
+    v-if="hasLocation"
+  >
+    <van-cell-group
+      title="Messages around you (100m):"
+      :style="{ height: `${messages.length * 3 + 10}rem` }"
+      v-if="messages.length"
+    >
+      <van-cell
+        v-for="message in messages.sort((message) => message.created_at, 'asc')"
+        :key="message.id"
+      >
+        <template #title>
+          {{ message.text }}
+        </template>
+        <template #value>
+          <span style="font-size: smaller">
+            By {{ message.Human.name }} {{ timesince(message.created_at) }}
+          </span>
+        </template>
+      </van-cell>
+    </van-cell-group>
+    <van-cell
+      style="text-align: center; background: transparent; margin-bottom: 5rem"
+      v-else
+    >
+      <i>No messages yet around here</i>
+    </van-cell>
+  </van-pull-refresh>
 
-  </van-cell-group>
-
+  <!--    <van-button @click="getMessages" :loading="loadingGetMessages">-->
+  <!--      refresh messages-->
+  <!--    </van-button>-->
+  <!--  <van-button-->
+  <!--    @click="handleLocationPermissionChange(true)"-->
+  <!--    :loading="loadingLocation"-->
+  <!--  >-->
+  <!--    refresh location-->
+  <!--  </van-button>-->
+  <!--  </van-pull-refresh>-->
 </template>
 
 <script setup lang="ts">
-import {computed, ref} from "@vue/reactivity";
-import {is_error, NotSupported} from "@/utils/NamedError";
-import {showNotify} from "vant";
+import { computed, ref } from "@vue/reactivity";
+import { is_error, NotSupported } from "@/utils/NamedError";
+import { showNotify } from "vant";
+import { z } from "zod";
+import { timesince } from "~/utils/time";
 
-const showLocation = ref<boolean>(false)
+const showLocation = ref<boolean>(false);
 const loadingLocation = ref<boolean>(false);
 const permission = ref<boolean>(false);
 const location = ref<GeolocationPosition | null>();
@@ -59,18 +138,22 @@ const locTimestamp = computed(() => location.value?.timestamp);
 const coords = computed(() => location.value?.coords);
 
 const hasLocation = ref<boolean>(false);
-const message = ref<string>("")
+const message = ref<string>("");
 
 async function getLocation(): Promise<GeolocationPosition> {
   return new Promise<GeolocationPosition>((resolve, reject) => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
-          (loc: GeolocationPosition) => {
-            console.log(loc);
-            resolve(loc);
-          },
-          reject,
-          {timeout: locationTimeout, maximumAge: 3600000, enableHighAccuracy: true}
+        (loc: GeolocationPosition) => {
+          console.log(loc);
+          resolve(loc);
+        },
+        reject,
+        {
+          timeout: locationTimeout,
+          maximumAge: 3,
+          enableHighAccuracy: true,
+        }
       );
     } else reject(new NotSupported("Geolocation"));
   });
@@ -93,10 +176,16 @@ async function handleLocationPermissionChange(value: boolean) {
       if (is_error(e)) {
         switch (e.name) {
           case "not-supported!":
-            showNotify({message: "Location is not supported", type: "danger"});
+            showNotify({
+              message: "Location is not supported",
+              type: "danger",
+            });
             break;
           default:
-            showNotify({message: `Something went wrong, ${e.name ?? e}`, type: "danger"});
+            showNotify({
+              message: `Something went wrong, ${e.name ?? e}`,
+              type: "danger",
+            });
         }
       }
 
@@ -135,7 +224,100 @@ async function handleLocationPermissionChange(value: boolean) {
     console.log(location.value);
   }
   loadingLocation.value = false;
+  getMessages();
 }
+const loadingMsgSend = ref<boolean>(false);
+
+async function sendMessage() {
+  console.log(location.value);
+  loadingMsgSend.value = true;
+  try {
+    const r = await $fetch("/api/message", {
+      method: "POST",
+      body: JSON.stringify({
+        text: message.value,
+        location: {
+          lati: coords.value?.latitude,
+          long: coords.value?.longitude,
+        },
+      }),
+    });
+    showNotify({
+      message: r?.message ?? "Message sent",
+      type: "success",
+    });
+    message.value = "";
+  } catch {
+    showNotify({
+      message: `Something went wrong while saving your message, try again`,
+      type: "danger",
+    });
+  } finally {
+    loadingMsgSend.value = false;
+  }
+}
+
+const messageValidator = z.object({
+  id: z.string().uuid(),
+  text: z.string().min(1).max(1000),
+  location: z.object({
+    type: z.literal("Point"),
+    coordinates: z.array(z.number().min(-200).max(200)),
+  }),
+  created_at: z.number().int(),
+  Human: z.object({
+    name: z.string(),
+    id: z.string(),
+    verified: z.boolean(),
+  }),
+});
+const MessagesValidator = z.array(messageValidator);
+
+type Message = z.infer<typeof messageValidator>;
+
+const messages = reactive<Message[]>([]);
+
+const loadingGetMessages = ref<boolean>(false);
+
+async function getMessages() {
+  loadingGetMessages.value = true;
+  try {
+    const messagesResponse = await $fetch("/api/message", {
+      method: "GET",
+      query: {
+        lati: location.value?.coords.latitude,
+        long: location.value?.coords.longitude,
+      },
+    });
+    const messages_result = MessagesValidator.parse(messagesResponse);
+    messages.length = 0;
+    messages.push(...messages_result);
+  } finally {
+    loadingGetMessages.value = false;
+  }
+}
+
+watch(location, async (new_location, old_location) => {
+  console.log("location changed", new_location, old_location);
+  if (!new_location) return;
+  console.log(1);
+  if (!new_location?.coords) return;
+  console.log(2);
+  if (!new_location.coords?.longitude) return;
+  console.log(3);
+  if (!new_location.coords?.latitude) return;
+  console.log(4);
+  if (new_location?.timestamp === old_location?.timestamp) return;
+  console.log(5);
+  if (
+    new_location.coords.longitude !== old_location?.coords.longitude ||
+    new_location.coords.latitude !== old_location?.coords.latitude
+  ) {
+    console.log(6);
+    console.log("location changed");
+    await getMessages();
+  }
+});
 </script>
 
 <style scoped></style>

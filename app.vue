@@ -1,6 +1,34 @@
 <template>
-  <van-nav-bar title="Leave a Message"></van-nav-bar>
-  <div>
+  <nav>
+    <van-nav-bar title="Leave a Message" style="margin-bottom: 1rem">
+      <template v-if="hasToken" #right>
+        <van-button
+          size="small"
+          text="Logout"
+          @click="logout"
+          small
+        />
+      </template>
+    </van-nav-bar>
+  </nav>
+  <main>
     <nuxt-page />
-  </div>
+  </main>
 </template>
+
+<script setup lang="ts">
+const hasToken = useCookie("has-token");
+function logout() {
+  hasToken.value = false;
+  const token = useCookie("token");
+  token.value = "";
+  const Router = useRouter();
+  Router.replace("/");
+}
+</script>
+
+<style>
+body {
+  background: rgba(240, 240, 240, 0.9);
+}
+</style>
