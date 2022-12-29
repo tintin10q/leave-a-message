@@ -1,6 +1,6 @@
 const nodemailer = await import("nodemailer");
 
-const image_url = "http://localhost:3000/emailicon.png";
+const image_url = "https://leaveamessage.app/emailicon.png";
 
 export const sendAuthEmail = function (
   email: string,
