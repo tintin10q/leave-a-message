@@ -30,6 +30,9 @@
     "nodemailer": "^6.8.0",
     "pinia": "^2.0.28",
     "pinia-orm": "^1.4.0",
+    "pinia-plugin-persistedstate-2": "^2.0.8",
+    "qrcode-reader-vue3": "^3.1.2",
+    "qrcode-vue3": "^1.4.17",
     "vant": "^4.0.0-rc.6",
     "zod": "^3.20.2"
   }

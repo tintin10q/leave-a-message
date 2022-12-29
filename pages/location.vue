@@ -53,7 +53,41 @@
     </div>
   </van-cell-group>
   <van-divider />
-  <van-cell-group inset title="Leave a message:">
+  <van-cell-group title="Leave a message:" round>
+    <van-cell
+      :title="`Private Message ${private_message ? '🔒' : '🔓'}`"
+      :border="false"
+    >
+      <template #right-icon>
+        <van-switch v-model="private_message"></van-switch>
+      </template>
+    </van-cell>
+    <van-checkbox-group
+      v-show="private_message && LamHuman.all().length > 0"
+      direction="horizontal"
+      v-model="private_message_checked"
+      style="
+        margin-inline: 1rem;
+        border-bottom: #3a3a3c 1px solid;
+        padding-bottom: 0.5rem;
+      "
+    >
+      <van-checkbox
+        v-for="human in LamHuman.all()"
+        :key="human.id"
+        :name="human.id"
+      >
+        {{ human.name }}
+      </van-checkbox>
+    </van-checkbox-group>
+    <van-row
+      justify="center"
+      v-show="private_message && LamHuman.all().length === 0"
+    >
+      <span style="color: gray; font-size: smaller">
+        <i>No public keys on keychain</i>
+      </span>
+    </van-row>
     <van-form>
       <van-field
         :disabled="loadingMsgSend"
@@ -62,8 +96,8 @@
         v-model="message"
         type="textarea"
         autosize
-        rows="1"
-        placeholder="What is happening around you?"
+        rows="2"
+        placeholder="What is happening around you? (message)"
       ></van-field>
     </van-form>
     <van-row justify="center">
@@ -93,8 +127,8 @@
     v-if="hasLocation"
   >
     <van-cell-group
-      title="Messages around you (100m):"
-      :style="{ height: `${messages.length * 3 + 10}rem` }"
+      title="Messages around you (30m):"
+      :style="{ height: `${messages.length * 3 + 5}rem` }"
       v-if="messages.length"
     >
       <van-cell
@@ -138,6 +172,9 @@ import { is_error, NotSupported } from "@/utils/NamedError";
 import { showNotify } from "vant";
 import { z } from "zod";
 import { timesince } from "~/utils/time";
+
+const private_message = ref<boolean>(false);
+const private_message_checked = ref<string[]>([]);
 
 const showLocation = ref<boolean>(false);
 const loadingLocation = ref<boolean>(false);
@@ -243,6 +280,7 @@ async function handleLocationPermissionChange(value: boolean) {
   loadingLocation.value = false;
 }
 const loadingMsgSend = ref<boolean>(false);
+const router = useRouter();
 
 const hastokenCookie = useCookie("has-token");
 onBeforeMount(async () => {
@@ -251,32 +289,67 @@ onBeforeMount(async () => {
   }
 });
 
+const Me = useMe();
 async function sendMessage() {
   console.log(location.value);
   loadingMsgSend.value = true;
-  try {
-    const r = await $fetch("/api/message", {
-      method: "POST",
-      body: JSON.stringify({
-        text: message.value,
-        location: {
-          lati: coords.value?.latitude,
-          long: coords.value?.longitude,
-        },
-      }),
-    });
+
+  console.log("sending message", private_message_checked.value);
+
+  if (private_message.value && private_message_checked.value.length === 0) {
     showNotify({
-      message: r?.message ?? "Message sent",
+      message:
+        "You need to select at least one person to send a private message to",
+      type: "warning",
+    });
+    loadingMsgSend.value = false;
+    return;
+  }
+  // private message
+  else if (private_message.value && private_message_checked.value.length > 0) {
+    showNotify({
+      message: "Send message to " + private_message_checked.value.join(", "),
       type: "success",
     });
-    message.value = "";
-  } catch {
-    showNotify({
-      message: `Something went wrong while saving your message, try again`,
-      type: "danger",
-    });
-  } finally {
+
+    const message_p = await Me.sendPrivateMessages(
+      message.value,
+      {
+        lati: location.value?.coords.latitude,
+        long: location.value?.coords.longitude,
+      },
+      private_message_checked.value
+    );
+    console.log(message_p)
+
     loadingMsgSend.value = false;
+    return;
+    // public message
+  } else {
+    try {
+      const r = await $fetch("/api/message", {
+        method: "POST",
+        body: JSON.stringify({
+          text: message.value,
+          location: {
+            lati: coords.value?.latitude,
+            long: coords.value?.longitude,
+          },
+        }),
+      });
+      showNotify({
+        message: r?.message ?? "Message sent",
+        type: "success",
+      });
+      message.value = "";
+    } catch {
+      showNotify({
+        message: `Something went wrong while saving your message, try again`,
+        type: "danger",
+      });
+    } finally {
+      loadingMsgSend.value = false;
+    }
   }
   await getMessages();
 }
@@ -357,6 +430,9 @@ watch(location, async (new_location, old_location) => {
 
 import * as pkgmaps from "@googlemaps/js-api-loader";
 import { useCookie } from "#app";
+import { useRepo } from "pinia-orm";
+import LeaveAMessage_Human from "~/stores/models/Human";
+import { useMe } from "~/stores/me";
 const { Loader } = pkgmaps;
 
 async function createMap(lati: number, long: number) {
@@ -407,6 +483,8 @@ function addMarkers(map: google.map.Map, messages: Message[]) {
   //   map: map,
   // });
 }
+
+const LamHuman = useRepo(LeaveAMessage_Human);
 </script>
 
 <style scoped>

@@ -44,6 +44,7 @@ onBeforeMount(() => {
   if (!!hastokencookie.value) {
     const Me = useMe();
     Me.downloadMe();
+    Me.generateKey(false);
     const Router = useRouter();
     Router.replace("/location");
   }

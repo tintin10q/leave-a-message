@@ -6,7 +6,7 @@
       </template>
       <template #left>
         <van-icon
-          name="contact"
+          name="user-circle-o"
           @click="gogoProfile"
           size="20"
           style="border: 1px solid; border-radius: 50%; padding: 0.2rem"

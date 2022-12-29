@@ -3366,6 +3366,8 @@ Messages_aggregate?: [{	/** distinct select on columns */
 	id?:boolean | `@${string}`,
 	name?:boolean | `@${string}`,
 	verified?:boolean | `@${string}`,
+	x?:boolean | `@${string}`,
+	y?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregated selection of "leaveamessage.Human" */
@@ -3407,7 +3409,9 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	email?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
 	name?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
-	verified?: ValueTypes["Boolean_comparison_exp"] | undefined | null | Variable<any, string>
+	verified?: ValueTypes["Boolean_comparison_exp"] | undefined | null | Variable<any, string>,
+	x?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
+	y?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>
 };
 	/** unique or primary key constraints on table "leaveamessage.Human" */
 ["leaveamessage_Human_constraint"]:leaveamessage_Human_constraint;
@@ -3423,7 +3427,9 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	email?: string | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	name?: string | undefined | null | Variable<any, string>,
-	verified?: boolean | undefined | null | Variable<any, string>
+	verified?: boolean | undefined | null | Variable<any, string>,
+	x?: string | undefined | null | Variable<any, string>,
+	y?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate max on columns */
 ["leaveamessage_Human_max_fields"]: AliasType<{
@@ -3431,6 +3437,8 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	email?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
 	name?:boolean | `@${string}`,
+	x?:boolean | `@${string}`,
+	y?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregate min on columns */
@@ -3439,6 +3447,8 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	email?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
 	name?:boolean | `@${string}`,
+	x?:boolean | `@${string}`,
+	y?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** response of any mutation on the table "leaveamessage.Human" */
@@ -3469,7 +3479,9 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	email?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	name?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	verified?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	verified?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	x?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	y?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** primary key columns input for table: leaveamessage.Human */
 ["leaveamessage_Human_pk_columns_input"]: {
@@ -3483,7 +3495,9 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	email?: string | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	name?: string | undefined | null | Variable<any, string>,
-	verified?: boolean | undefined | null | Variable<any, string>
+	verified?: boolean | undefined | null | Variable<any, string>,
+	x?: string | undefined | null | Variable<any, string>,
+	y?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev on columns */
 ["leaveamessage_Human_stddev_fields"]: AliasType<{
@@ -3513,7 +3527,9 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	email?: string | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	name?: string | undefined | null | Variable<any, string>,
-	verified?: boolean | undefined | null | Variable<any, string>
+	verified?: boolean | undefined | null | Variable<any, string>,
+	x?: string | undefined | null | Variable<any, string>,
+	y?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate sum on columns */
 ["leaveamessage_Human_sum_fields"]: AliasType<{
@@ -3552,6 +3568,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
 	location?:boolean | `@${string}`,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
@@ -3641,6 +3658,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	location?: ValueTypes["geography"] | undefined | null | Variable<any, string>,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	text?: string | undefined | null | Variable<any, string>
 };
@@ -3649,6 +3667,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
@@ -3658,6 +3677,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	author_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	text?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
@@ -3666,6 +3686,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
@@ -3675,6 +3696,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	author_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	text?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
@@ -3714,6 +3736,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	location?: ValueTypes["geography"] | undefined | null | Variable<any, string>,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	text?: string | undefined | null | Variable<any, string>
 };
@@ -3757,6 +3780,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	location?: ValueTypes["geography"] | undefined | null | Variable<any, string>,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	text?: string | undefined | null | Variable<any, string>
 };
@@ -11777,6 +11801,8 @@ Messages_aggregate?: [{	/** distinct select on columns */
 	id?:boolean | `@${string}`,
 	name?:boolean | `@${string}`,
 	verified?:boolean | `@${string}`,
+	x?:boolean | `@${string}`,
+	y?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregated selection of "leaveamessage.Human" */
@@ -11818,7 +11844,9 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	email?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
 	id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
 	name?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
-	verified?: ResolverInputTypes["Boolean_comparison_exp"] | undefined | null
+	verified?: ResolverInputTypes["Boolean_comparison_exp"] | undefined | null,
+	x?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
+	y?: ResolverInputTypes["String_comparison_exp"] | undefined | null
 };
 	/** unique or primary key constraints on table "leaveamessage.Human" */
 ["leaveamessage_Human_constraint"]:leaveamessage_Human_constraint;
@@ -11834,7 +11862,9 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	email?: string | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
 	name?: string | undefined | null,
-	verified?: boolean | undefined | null
+	verified?: boolean | undefined | null,
+	x?: string | undefined | null,
+	y?: string | undefined | null
 };
 	/** aggregate max on columns */
 ["leaveamessage_Human_max_fields"]: AliasType<{
@@ -11842,6 +11872,8 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	email?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
 	name?:boolean | `@${string}`,
+	x?:boolean | `@${string}`,
+	y?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregate min on columns */
@@ -11850,6 +11882,8 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	email?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
 	name?:boolean | `@${string}`,
+	x?:boolean | `@${string}`,
+	y?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** response of any mutation on the table "leaveamessage.Human" */
@@ -11880,7 +11914,9 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	email?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
 	name?: ResolverInputTypes["order_by"] | undefined | null,
-	verified?: ResolverInputTypes["order_by"] | undefined | null
+	verified?: ResolverInputTypes["order_by"] | undefined | null,
+	x?: ResolverInputTypes["order_by"] | undefined | null,
+	y?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** primary key columns input for table: leaveamessage.Human */
 ["leaveamessage_Human_pk_columns_input"]: {
@@ -11894,7 +11930,9 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	email?: string | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
 	name?: string | undefined | null,
-	verified?: boolean | undefined | null
+	verified?: boolean | undefined | null,
+	x?: string | undefined | null,
+	y?: string | undefined | null
 };
 	/** aggregate stddev on columns */
 ["leaveamessage_Human_stddev_fields"]: AliasType<{
@@ -11924,7 +11962,9 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	email?: string | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
 	name?: string | undefined | null,
-	verified?: boolean | undefined | null
+	verified?: boolean | undefined | null,
+	x?: string | undefined | null,
+	y?: string | undefined | null
 };
 	/** aggregate sum on columns */
 ["leaveamessage_Human_sum_fields"]: AliasType<{
@@ -11963,6 +12003,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
 	location?:boolean | `@${string}`,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
@@ -12052,6 +12093,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
 	location?: ResolverInputTypes["geography"] | undefined | null,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ResolverInputTypes["uuid"] | undefined | null,
 	text?: string | undefined | null
 };
@@ -12060,6 +12102,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
@@ -12069,6 +12112,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	author_id?: ResolverInputTypes["order_by"] | undefined | null,
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ResolverInputTypes["order_by"] | undefined | null,
 	text?: ResolverInputTypes["order_by"] | undefined | null
 };
@@ -12077,6 +12121,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
@@ -12086,6 +12131,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	author_id?: ResolverInputTypes["order_by"] | undefined | null,
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ResolverInputTypes["order_by"] | undefined | null,
 	text?: ResolverInputTypes["order_by"] | undefined | null
 };
@@ -12125,6 +12171,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
 	location?: ResolverInputTypes["geography"] | undefined | null,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ResolverInputTypes["uuid"] | undefined | null,
 	text?: string | undefined | null
 };
@@ -12168,6 +12215,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
 	location?: ResolverInputTypes["geography"] | undefined | null,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ResolverInputTypes["uuid"] | undefined | null,
 	text?: string | undefined | null
 };
@@ -19967,7 +20015,9 @@ export type ModelTypes = {
 	email: string,
 	id: ModelTypes["uuid"],
 	name: string,
-	verified: boolean
+	verified: boolean,
+	x?: string | undefined,
+	y?: string | undefined
 };
 	/** aggregated selection of "leaveamessage.Human" */
 ["leaveamessage_Human_aggregate"]: {
@@ -20005,7 +20055,9 @@ export type ModelTypes = {
 	email?: ModelTypes["String_comparison_exp"] | undefined,
 	id?: ModelTypes["uuid_comparison_exp"] | undefined,
 	name?: ModelTypes["String_comparison_exp"] | undefined,
-	verified?: ModelTypes["Boolean_comparison_exp"] | undefined
+	verified?: ModelTypes["Boolean_comparison_exp"] | undefined,
+	x?: ModelTypes["String_comparison_exp"] | undefined,
+	y?: ModelTypes["String_comparison_exp"] | undefined
 };
 	["leaveamessage_Human_constraint"]:leaveamessage_Human_constraint;
 	/** input type for incrementing numeric columns in table "leaveamessage.Human" */
@@ -20020,21 +20072,27 @@ export type ModelTypes = {
 	email?: string | undefined,
 	id?: ModelTypes["uuid"] | undefined,
 	name?: string | undefined,
-	verified?: boolean | undefined
+	verified?: boolean | undefined,
+	x?: string | undefined,
+	y?: string | undefined
 };
 	/** aggregate max on columns */
 ["leaveamessage_Human_max_fields"]: {
 		created_at?: ModelTypes["bigint"] | undefined,
 	email?: string | undefined,
 	id?: ModelTypes["uuid"] | undefined,
-	name?: string | undefined
+	name?: string | undefined,
+	x?: string | undefined,
+	y?: string | undefined
 };
 	/** aggregate min on columns */
 ["leaveamessage_Human_min_fields"]: {
 		created_at?: ModelTypes["bigint"] | undefined,
 	email?: string | undefined,
 	id?: ModelTypes["uuid"] | undefined,
-	name?: string | undefined
+	name?: string | undefined,
+	x?: string | undefined,
+	y?: string | undefined
 };
 	/** response of any mutation on the table "leaveamessage.Human" */
 ["leaveamessage_Human_mutation_response"]: {
@@ -20063,7 +20121,9 @@ export type ModelTypes = {
 	email?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
 	name?: ModelTypes["order_by"] | undefined,
-	verified?: ModelTypes["order_by"] | undefined
+	verified?: ModelTypes["order_by"] | undefined,
+	x?: ModelTypes["order_by"] | undefined,
+	y?: ModelTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: leaveamessage.Human */
 ["leaveamessage_Human_pk_columns_input"]: {
@@ -20076,7 +20136,9 @@ export type ModelTypes = {
 	email?: string | undefined,
 	id?: ModelTypes["uuid"] | undefined,
 	name?: string | undefined,
-	verified?: boolean | undefined
+	verified?: boolean | undefined,
+	x?: string | undefined,
+	y?: string | undefined
 };
 	/** aggregate stddev on columns */
 ["leaveamessage_Human_stddev_fields"]: {
@@ -20103,7 +20165,9 @@ export type ModelTypes = {
 	email?: string | undefined,
 	id?: ModelTypes["uuid"] | undefined,
 	name?: string | undefined,
-	verified?: boolean | undefined
+	verified?: boolean | undefined,
+	x?: string | undefined,
+	y?: string | undefined
 };
 	/** aggregate sum on columns */
 ["leaveamessage_Human_sum_fields"]: {
@@ -20137,6 +20201,7 @@ export type ModelTypes = {
 	created_at: ModelTypes["bigint"],
 	id: ModelTypes["uuid"],
 	location: ModelTypes["geography"],
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ModelTypes["uuid"] | undefined,
 	text: string
 };
@@ -20221,6 +20286,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
 	location?: ModelTypes["geography"] | undefined,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
@@ -20229,6 +20295,7 @@ export type ModelTypes = {
 		author_id?: ModelTypes["uuid"] | undefined,
 	created_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
@@ -20237,6 +20304,7 @@ export type ModelTypes = {
 	author_id?: ModelTypes["order_by"] | undefined,
 	created_at?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ModelTypes["order_by"] | undefined,
 	text?: ModelTypes["order_by"] | undefined
 };
@@ -20245,6 +20313,7 @@ export type ModelTypes = {
 		author_id?: ModelTypes["uuid"] | undefined,
 	created_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
@@ -20253,6 +20322,7 @@ export type ModelTypes = {
 	author_id?: ModelTypes["order_by"] | undefined,
 	created_at?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ModelTypes["order_by"] | undefined,
 	text?: ModelTypes["order_by"] | undefined
 };
@@ -20290,6 +20360,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
 	location?: ModelTypes["geography"] | undefined,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
@@ -20330,6 +20401,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
 	location?: ModelTypes["geography"] | undefined,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
@@ -27296,7 +27368,9 @@ export type GraphQLTypes = {
 	email: string,
 	id: GraphQLTypes["uuid"],
 	name: string,
-	verified: boolean
+	verified: boolean,
+	x?: string | undefined,
+	y?: string | undefined
 };
 	/** aggregated selection of "leaveamessage.Human" */
 ["leaveamessage_Human_aggregate"]: {
@@ -27337,7 +27411,9 @@ export type GraphQLTypes = {
 	email?: GraphQLTypes["String_comparison_exp"] | undefined,
 	id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
 	name?: GraphQLTypes["String_comparison_exp"] | undefined,
-	verified?: GraphQLTypes["Boolean_comparison_exp"] | undefined
+	verified?: GraphQLTypes["Boolean_comparison_exp"] | undefined,
+	x?: GraphQLTypes["String_comparison_exp"] | undefined,
+	y?: GraphQLTypes["String_comparison_exp"] | undefined
 };
 	/** unique or primary key constraints on table "leaveamessage.Human" */
 ["leaveamessage_Human_constraint"]: leaveamessage_Human_constraint;
@@ -27353,7 +27429,9 @@ export type GraphQLTypes = {
 	email?: string | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
 	name?: string | undefined,
-	verified?: boolean | undefined
+	verified?: boolean | undefined,
+	x?: string | undefined,
+	y?: string | undefined
 };
 	/** aggregate max on columns */
 ["leaveamessage_Human_max_fields"]: {
@@ -27361,7 +27439,9 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	email?: string | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
-	name?: string | undefined
+	name?: string | undefined,
+	x?: string | undefined,
+	y?: string | undefined
 };
 	/** aggregate min on columns */
 ["leaveamessage_Human_min_fields"]: {
@@ -27369,7 +27449,9 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	email?: string | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
-	name?: string | undefined
+	name?: string | undefined,
+	x?: string | undefined,
+	y?: string | undefined
 };
 	/** response of any mutation on the table "leaveamessage.Human" */
 ["leaveamessage_Human_mutation_response"]: {
@@ -27399,7 +27481,9 @@ export type GraphQLTypes = {
 	email?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
 	name?: GraphQLTypes["order_by"] | undefined,
-	verified?: GraphQLTypes["order_by"] | undefined
+	verified?: GraphQLTypes["order_by"] | undefined,
+	x?: GraphQLTypes["order_by"] | undefined,
+	y?: GraphQLTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: leaveamessage.Human */
 ["leaveamessage_Human_pk_columns_input"]: {
@@ -27413,7 +27497,9 @@ export type GraphQLTypes = {
 	email?: string | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
 	name?: string | undefined,
-	verified?: boolean | undefined
+	verified?: boolean | undefined,
+	x?: string | undefined,
+	y?: string | undefined
 };
 	/** aggregate stddev on columns */
 ["leaveamessage_Human_stddev_fields"]: {
@@ -27443,7 +27529,9 @@ export type GraphQLTypes = {
 	email?: string | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
 	name?: string | undefined,
-	verified?: boolean | undefined
+	verified?: boolean | undefined,
+	x?: string | undefined,
+	y?: string | undefined
 };
 	/** aggregate sum on columns */
 ["leaveamessage_Human_sum_fields"]: {
@@ -27483,6 +27571,7 @@ export type GraphQLTypes = {
 	created_at: GraphQLTypes["bigint"],
 	id: GraphQLTypes["uuid"],
 	location: GraphQLTypes["geography"],
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: GraphQLTypes["uuid"] | undefined,
 	text: string
 };
@@ -27571,6 +27660,7 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
 	location?: GraphQLTypes["geography"] | undefined,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
@@ -27580,6 +27670,7 @@ export type GraphQLTypes = {
 	author_id?: GraphQLTypes["uuid"] | undefined,
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
@@ -27588,6 +27679,7 @@ export type GraphQLTypes = {
 		author_id?: GraphQLTypes["order_by"] | undefined,
 	created_at?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: GraphQLTypes["order_by"] | undefined,
 	text?: GraphQLTypes["order_by"] | undefined
 };
@@ -27597,6 +27689,7 @@ export type GraphQLTypes = {
 	author_id?: GraphQLTypes["uuid"] | undefined,
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
@@ -27605,6 +27698,7 @@ export type GraphQLTypes = {
 		author_id?: GraphQLTypes["order_by"] | undefined,
 	created_at?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: GraphQLTypes["order_by"] | undefined,
 	text?: GraphQLTypes["order_by"] | undefined
 };
@@ -27644,6 +27738,7 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
 	location?: GraphQLTypes["geography"] | undefined,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
@@ -27687,6 +27782,7 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
 	location?: GraphQLTypes["geography"] | undefined,
+	/** If there is a recipient_id we assume that the message is encrypted! */
 	recipient_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
@@ -32945,7 +33041,9 @@ export const enum leaveamessage_Human_select_column {
 	email = "email",
 	id = "id",
 	name = "name",
-	verified = "verified"
+	verified = "verified",
+	x = "x",
+	y = "y"
 }
 /** update columns of table "leaveamessage.Human" */
 export const enum leaveamessage_Human_update_column {
@@ -32953,7 +33051,9 @@ export const enum leaveamessage_Human_update_column {
 	email = "email",
 	id = "id",
 	name = "name",
-	verified = "verified"
+	verified = "verified",
+	x = "x",
+	y = "y"
 }
 /** unique or primary key constraints on table "leaveamessage.Message" */
 export const enum leaveamessage_Message_constraint {

@@ -1306,7 +1306,9 @@ export const AllTypesProps: Record<string,any> = {
 		email:"String_comparison_exp",
 		id:"uuid_comparison_exp",
 		name:"String_comparison_exp",
-		verified:"Boolean_comparison_exp"
+		verified:"Boolean_comparison_exp",
+		x:"String_comparison_exp",
+		y:"String_comparison_exp"
 	},
 	leaveamessage_Human_constraint: "enum" as const,
 	leaveamessage_Human_inc_input:{
@@ -1334,7 +1336,9 @@ export const AllTypesProps: Record<string,any> = {
 		email:"order_by",
 		id:"order_by",
 		name:"order_by",
-		verified:"order_by"
+		verified:"order_by",
+		x:"order_by",
+		y:"order_by"
 	},
 	leaveamessage_Human_pk_columns_input:{
 		id:"uuid"
@@ -5875,7 +5879,9 @@ export const ReturnTypes: Record<string,any> = {
 		email:"String",
 		id:"uuid",
 		name:"String",
-		verified:"Boolean"
+		verified:"Boolean",
+		x:"String",
+		y:"String"
 	},
 	leaveamessage_Human_aggregate:{
 		aggregate:"leaveamessage_Human_aggregate_fields",
@@ -5901,13 +5907,17 @@ export const ReturnTypes: Record<string,any> = {
 		created_at:"bigint",
 		email:"String",
 		id:"uuid",
-		name:"String"
+		name:"String",
+		x:"String",
+		y:"String"
 	},
 	leaveamessage_Human_min_fields:{
 		created_at:"bigint",
 		email:"String",
 		id:"uuid",
-		name:"String"
+		name:"String",
+		x:"String",
+		y:"String"
 	},
 	leaveamessage_Human_mutation_response:{
 		affected_rows:"Int",

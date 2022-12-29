@@ -2,7 +2,7 @@
 
 import { Model } from "pinia-orm";
 
-export default class Human extends Model {
+export default class LeaveAMessage_Human extends Model {
   // entity is a required property for all models.
   static entity = "humans";
 
@@ -14,12 +14,14 @@ export default class Human extends Model {
       id: this.uid(),
       name: this.string(""),
       email: this.string(""),
-      public_key: this.string(""),
+      x: this.string(""),
+      y: this.string(""),
     };
   }
   // For typescript support of the field include also the next lines
   declare id: string;
   declare name: string;
   declare email: string;
-  declare public_key: string;
+  declare x: string;
+  declare y: string;
 }
