@@ -1,4 +1,13 @@
 <template>
+  <head>
+    <title>Location</title>
+  </head>
+  <component
+    :is="'script'"
+    ref="https://maps.googleapis.com/maps/api/js?key=AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg&callback=initMap&v=weekly"
+    defer
+  >
+  </component>
   <van-cell-group title="Location">
     <van-cell title="Enable ">
       <template #right-icon>
@@ -120,6 +129,7 @@
   <!--    refresh location-->
   <!--  </van-button>-->
   <!--  </van-pull-refresh>-->
+  <div id="map" ref="map"></div>
 </template>
 
 <script setup lang="ts">
@@ -139,6 +149,9 @@ const coords = computed(() => location.value?.coords);
 
 const hasLocation = ref<boolean>(false);
 const message = ref<string>("");
+let first = true;
+
+let MAP: google.maps.Map;
 
 async function getLocation(): Promise<GeolocationPosition> {
   return new Promise<GeolocationPosition>((resolve, reject) => {
@@ -222,9 +235,12 @@ async function handleLocationPermissionChange(value: boolean) {
       loadingLocation.value = false;
     }
     console.log(location.value);
+  } else {
+    location.value = null;
+    hasLocation.value = false;
+    loadingLocation.value = false;
   }
   loadingLocation.value = false;
-  getMessages();
 }
 const loadingMsgSend = ref<boolean>(false);
 
@@ -272,7 +288,6 @@ const messageValidator = z.object({
   }),
 });
 const MessagesValidator = z.array(messageValidator);
-
 type Message = z.infer<typeof messageValidator>;
 
 const messages = reactive<Message[]>([]);
@@ -292,6 +307,15 @@ async function getMessages() {
     const messages_result = MessagesValidator.parse(messagesResponse);
     messages.length = 0;
     messages.push(...messages_result);
+    // if (first) {
+    first = false;
+    MAP = await createMap(
+      location.value?.coords.latitude,
+      location.value?.coords.longitude
+    );
+    console.log("map created", MAP);
+    // }
+    addMarkers(MAP, messages);
   } finally {
     loadingGetMessages.value = false;
   }
@@ -299,25 +323,90 @@ async function getMessages() {
 
 watch(location, async (new_location, old_location) => {
   console.log("location changed", new_location, old_location);
-  if (!new_location) return;
-  console.log(1);
-  if (!new_location?.coords) return;
-  console.log(2);
-  if (!new_location.coords?.longitude) return;
-  console.log(3);
-  if (!new_location.coords?.latitude) return;
-  console.log(4);
-  if (new_location?.timestamp === old_location?.timestamp) return;
-  console.log(5);
-  if (
-    new_location.coords.longitude !== old_location?.coords.longitude ||
-    new_location.coords.latitude !== old_location?.coords.latitude
-  ) {
-    console.log(6);
-    console.log("location changed");
-    await getMessages();
+  try {
+    if (!new_location) return;
+    console.log(1);
+    if (!new_location?.coords) return;
+    console.log(2);
+    if (!new_location.coords?.longitude) return;
+    console.log(3);
+    if (!new_location.coords?.latitude) return;
+    console.log(4);
+    if (new_location?.timestamp === old_location?.timestamp) return;
+    console.log(5);
+    if (
+      new_location.coords.longitude !== old_location?.coords.longitude ||
+      new_location.coords.latitude !== old_location?.coords.latitude
+    ) {
+      console.log(6);
+      console.log("location changed");
+      await getMessages();
+    }
+  } finally {
+    loadingGetMessages.value = false;
   }
 });
+
+import { Loader } from "@googlemaps/js-api-loader";
+
+async function createMap(lati: number, long: number) {
+  console.log("mounted", process.client);
+  // if (process.client) {
+  const loader = new Loader({
+    apiKey: "AIzaSyBduioBdxW9mz8ImNpTjqGx5ckjAY59GOI",
+    version: "weekly",
+    retries: 3,
+    // ...additionalOptions,
+  });
+
+  const element = document.getElementById("map") as HTMLElement;
+  console.log(element);
+
+  await loader.load();
+  MAP = new google.maps.Map(document.getElementById("map") as HTMLElement, {
+    center: { lat: lati, lng: long },
+    zoom: 15,
+  });
+
+  return MAP;
+}
+
+function addMarkers(map: google.map.Map, messages: Message[]) {
+  messages.forEach((message, index) => {
+    const infoWindow = new google.maps.InfoWindow();
+
+    console.log(message.location.coordinates);
+    const marker = new google.maps.Marker({
+      position: {
+        lat: message.location.coordinates[0] /*+ index /1000*/,
+        lng: message.location.coordinates[1] /*+ index /1000*/,
+      },
+      map,
+      title: message.text,
+      label: `${index + 1}`,
+      optimzed: false,
+    });
+    marker.addListener("click", () => {
+      infoWindow.close();
+      infoWindow.setContent(marker.getTitle());
+      infoWindow.open(marker.getMap(), marker);
+    });
+  });
+
+  // const marker = new google.maps.Marker({
+  //   position: uluru,
+  //   map: map,
+  // });
+}
 </script>
 
-<style scoped></style>
+<style scoped>
+/*
+Always set the map height explicitly to define the size of the div element
+that contains the map.
+*/
+#map {
+  height: 100vh;
+  width: 100vw;
+}
+</style>
