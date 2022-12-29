@@ -278,6 +278,7 @@ async function sendMessage() {
   } finally {
     loadingMsgSend.value = false;
   }
+  await getMessages();
 }
 
 const messageValidator = z.object({
