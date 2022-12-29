@@ -26,6 +26,12 @@ export default defineEventHandler(async (event) => {
   }
 
   const name = body.name;
+
+  if (name.length > 22) {
+    event.node.res.statusCode = 422;
+    return { message: "Name cannot be longer than 22 characters" };
+  }
+
   if (name.includes("\n")) {
     event.node.res.statusCode = 422;
     return { message: "Name cannot contain newlines" };
