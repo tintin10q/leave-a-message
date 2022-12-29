@@ -19,6 +19,8 @@ import {
 } from "@/zeus";
 import { utcms } from "~/utils/time";
 
+const generateName = await import("meaningful-string");
+
 export default defineEventHandler(async (event) => {
   const query = getQuery(event);
 
@@ -50,7 +52,11 @@ export default defineEventHandler(async (event) => {
   await defaultServerChain("mutation")({
     insert_leaveamessage_Human_one: [
       {
-        object: { email, AuthLinks: { data: [{ secret: token }] } },
+        object: {
+          email,
+          AuthLinks: { data: [{ secret: token }] },
+          name: generateName.meaningful(),
+        },
         on_conflict: {
           constraint: leaveamessage_Human_constraint.Human_email_key,
           update_columns: [leaveamessage_Human_update_column.email],
