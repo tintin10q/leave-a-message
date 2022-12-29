@@ -347,7 +347,7 @@ watch(location, async (new_location, old_location) => {
   }
 });
 
-import pkgmaps from "@googlemaps/js-api-loader";
+import * as pkgmaps from "@googlemaps/js-api-loader";
 const { Loader } = pkgmaps;
 
 async function createMap(lati: number, long: number) {
