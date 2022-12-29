@@ -2,11 +2,14 @@
   <nav>
     <van-nav-bar title="Leave a Message" style="margin-bottom: 1rem">
       <template v-if="hasToken" #right>
-        <van-button
-          size="small"
-          text="Logout"
-          @click="logout"
-          small
+        <van-button size="small" text="Logout" @click="logout" small />
+      </template>
+      <template #left>
+        <van-icon
+          name="contact"
+          @click="gogoProfile"
+          size="20"
+          style="border: 1px solid; border-radius: 50%; padding: 0.2rem"
         />
       </template>
     </van-nav-bar>
@@ -17,6 +20,7 @@
 </template>
 
 <script setup lang="ts">
+const router = useRouter();
 const hasToken = useCookie("has-token");
 function logout() {
   hasToken.value = false;
@@ -24,6 +28,14 @@ function logout() {
   token.value = "";
   const Router = useRouter();
   Router.replace("/");
+}
+
+function gogoProfile() {
+  if (router.currentRoute.value.path === "/profile") {
+    router.back();
+  } else {
+    router.push("/profile");
+  }
 }
 </script>
 

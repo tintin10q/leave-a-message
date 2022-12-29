@@ -3364,6 +3364,7 @@ Messages_aggregate?: [{	/** distinct select on columns */
 	created_at?:boolean | `@${string}`,
 	email?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	name?:boolean | `@${string}`,
 	verified?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -3405,6 +3406,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	created_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>,
 	email?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
+	name?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
 	verified?: ValueTypes["Boolean_comparison_exp"] | undefined | null | Variable<any, string>
 };
 	/** unique or primary key constraints on table "leaveamessage.Human" */
@@ -3420,6 +3422,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	email?: string | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	name?: string | undefined | null | Variable<any, string>,
 	verified?: boolean | undefined | null | Variable<any, string>
 };
 	/** aggregate max on columns */
@@ -3427,6 +3430,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	created_at?:boolean | `@${string}`,
 	email?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	name?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregate min on columns */
@@ -3434,6 +3438,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	created_at?:boolean | `@${string}`,
 	email?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	name?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** response of any mutation on the table "leaveamessage.Human" */
@@ -3463,6 +3468,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	email?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	name?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	verified?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** primary key columns input for table: leaveamessage.Human */
@@ -3476,6 +3482,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	email?: string | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	name?: string | undefined | null | Variable<any, string>,
 	verified?: boolean | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev on columns */
@@ -3505,6 +3512,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	email?: string | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	name?: string | undefined | null | Variable<any, string>,
 	verified?: boolean | undefined | null | Variable<any, string>
 };
 	/** aggregate sum on columns */
@@ -3544,6 +3552,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
 	location?:boolean | `@${string}`,
+	recipient_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -3616,6 +3625,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	created_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
 	location?: ValueTypes["geography_comparison_exp"] | undefined | null | Variable<any, string>,
+	recipient_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
 	text?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>
 };
 	/** unique or primary key constraints on table "leaveamessage.Message" */
@@ -3631,6 +3641,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	location?: ValueTypes["geography"] | undefined | null | Variable<any, string>,
+	recipient_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	text?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate max on columns */
@@ -3638,6 +3649,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	recipient_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -3646,6 +3658,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	author_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	recipient_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	text?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate min on columns */
@@ -3653,6 +3666,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	recipient_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -3661,6 +3675,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	author_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	recipient_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	text?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** response of any mutation on the table "leaveamessage.Message" */
@@ -3684,6 +3699,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	location?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	recipient_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	text?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** primary key columns input for table: leaveamessage.Message */
@@ -3698,6 +3714,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	location?: ValueTypes["geography"] | undefined | null | Variable<any, string>,
+	recipient_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	text?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev on columns */
@@ -3740,6 +3757,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	location?: ValueTypes["geography"] | undefined | null | Variable<any, string>,
+	recipient_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	text?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate sum on columns */
@@ -11757,6 +11775,7 @@ Messages_aggregate?: [{	/** distinct select on columns */
 	created_at?:boolean | `@${string}`,
 	email?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	name?:boolean | `@${string}`,
 	verified?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -11798,6 +11817,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	created_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null,
 	email?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
 	id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
+	name?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
 	verified?: ResolverInputTypes["Boolean_comparison_exp"] | undefined | null
 };
 	/** unique or primary key constraints on table "leaveamessage.Human" */
@@ -11813,6 +11833,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	email?: string | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
+	name?: string | undefined | null,
 	verified?: boolean | undefined | null
 };
 	/** aggregate max on columns */
@@ -11820,6 +11841,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	created_at?:boolean | `@${string}`,
 	email?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	name?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregate min on columns */
@@ -11827,6 +11849,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	created_at?:boolean | `@${string}`,
 	email?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	name?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** response of any mutation on the table "leaveamessage.Human" */
@@ -11856,6 +11879,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	email?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
+	name?: ResolverInputTypes["order_by"] | undefined | null,
 	verified?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** primary key columns input for table: leaveamessage.Human */
@@ -11869,6 +11893,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	email?: string | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
+	name?: string | undefined | null,
 	verified?: boolean | undefined | null
 };
 	/** aggregate stddev on columns */
@@ -11898,6 +11923,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	email?: string | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
+	name?: string | undefined | null,
 	verified?: boolean | undefined | null
 };
 	/** aggregate sum on columns */
@@ -11937,6 +11963,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
 	location?:boolean | `@${string}`,
+	recipient_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -12009,6 +12036,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	created_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null,
 	id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
 	location?: ResolverInputTypes["geography_comparison_exp"] | undefined | null,
+	recipient_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
 	text?: ResolverInputTypes["String_comparison_exp"] | undefined | null
 };
 	/** unique or primary key constraints on table "leaveamessage.Message" */
@@ -12024,6 +12052,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
 	location?: ResolverInputTypes["geography"] | undefined | null,
+	recipient_id?: ResolverInputTypes["uuid"] | undefined | null,
 	text?: string | undefined | null
 };
 	/** aggregate max on columns */
@@ -12031,6 +12060,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	recipient_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -12039,6 +12069,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	author_id?: ResolverInputTypes["order_by"] | undefined | null,
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
+	recipient_id?: ResolverInputTypes["order_by"] | undefined | null,
 	text?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate min on columns */
@@ -12046,6 +12077,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	recipient_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -12054,6 +12086,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	author_id?: ResolverInputTypes["order_by"] | undefined | null,
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
+	recipient_id?: ResolverInputTypes["order_by"] | undefined | null,
 	text?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** response of any mutation on the table "leaveamessage.Message" */
@@ -12077,6 +12110,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
 	location?: ResolverInputTypes["order_by"] | undefined | null,
+	recipient_id?: ResolverInputTypes["order_by"] | undefined | null,
 	text?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** primary key columns input for table: leaveamessage.Message */
@@ -12091,6 +12125,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
 	location?: ResolverInputTypes["geography"] | undefined | null,
+	recipient_id?: ResolverInputTypes["uuid"] | undefined | null,
 	text?: string | undefined | null
 };
 	/** aggregate stddev on columns */
@@ -12133,6 +12168,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
 	location?: ResolverInputTypes["geography"] | undefined | null,
+	recipient_id?: ResolverInputTypes["uuid"] | undefined | null,
 	text?: string | undefined | null
 };
 	/** aggregate sum on columns */
@@ -19930,6 +19966,7 @@ export type ModelTypes = {
 	created_at: ModelTypes["bigint"],
 	email: string,
 	id: ModelTypes["uuid"],
+	name: string,
 	verified: boolean
 };
 	/** aggregated selection of "leaveamessage.Human" */
@@ -19967,6 +20004,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint_comparison_exp"] | undefined,
 	email?: ModelTypes["String_comparison_exp"] | undefined,
 	id?: ModelTypes["uuid_comparison_exp"] | undefined,
+	name?: ModelTypes["String_comparison_exp"] | undefined,
 	verified?: ModelTypes["Boolean_comparison_exp"] | undefined
 };
 	["leaveamessage_Human_constraint"]:leaveamessage_Human_constraint;
@@ -19981,19 +20019,22 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint"] | undefined,
 	email?: string | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	name?: string | undefined,
 	verified?: boolean | undefined
 };
 	/** aggregate max on columns */
 ["leaveamessage_Human_max_fields"]: {
 		created_at?: ModelTypes["bigint"] | undefined,
 	email?: string | undefined,
-	id?: ModelTypes["uuid"] | undefined
+	id?: ModelTypes["uuid"] | undefined,
+	name?: string | undefined
 };
 	/** aggregate min on columns */
 ["leaveamessage_Human_min_fields"]: {
 		created_at?: ModelTypes["bigint"] | undefined,
 	email?: string | undefined,
-	id?: ModelTypes["uuid"] | undefined
+	id?: ModelTypes["uuid"] | undefined,
+	name?: string | undefined
 };
 	/** response of any mutation on the table "leaveamessage.Human" */
 ["leaveamessage_Human_mutation_response"]: {
@@ -20021,6 +20062,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["order_by"] | undefined,
 	email?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
+	name?: ModelTypes["order_by"] | undefined,
 	verified?: ModelTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: leaveamessage.Human */
@@ -20033,6 +20075,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint"] | undefined,
 	email?: string | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	name?: string | undefined,
 	verified?: boolean | undefined
 };
 	/** aggregate stddev on columns */
@@ -20059,6 +20102,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint"] | undefined,
 	email?: string | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	name?: string | undefined,
 	verified?: boolean | undefined
 };
 	/** aggregate sum on columns */
@@ -20093,6 +20137,7 @@ export type ModelTypes = {
 	created_at: ModelTypes["bigint"],
 	id: ModelTypes["uuid"],
 	location: ModelTypes["geography"],
+	recipient_id?: ModelTypes["uuid"] | undefined,
 	text: string
 };
 	/** aggregated selection of "leaveamessage.Message" */
@@ -20161,6 +20206,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint_comparison_exp"] | undefined,
 	id?: ModelTypes["uuid_comparison_exp"] | undefined,
 	location?: ModelTypes["geography_comparison_exp"] | undefined,
+	recipient_id?: ModelTypes["uuid_comparison_exp"] | undefined,
 	text?: ModelTypes["String_comparison_exp"] | undefined
 };
 	["leaveamessage_Message_constraint"]:leaveamessage_Message_constraint;
@@ -20175,6 +20221,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
 	location?: ModelTypes["geography"] | undefined,
+	recipient_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** aggregate max on columns */
@@ -20182,6 +20229,7 @@ export type ModelTypes = {
 		author_id?: ModelTypes["uuid"] | undefined,
 	created_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	recipient_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** order by max() on columns of table "leaveamessage.Message" */
@@ -20189,6 +20237,7 @@ export type ModelTypes = {
 	author_id?: ModelTypes["order_by"] | undefined,
 	created_at?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
+	recipient_id?: ModelTypes["order_by"] | undefined,
 	text?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate min on columns */
@@ -20196,6 +20245,7 @@ export type ModelTypes = {
 		author_id?: ModelTypes["uuid"] | undefined,
 	created_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	recipient_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** order by min() on columns of table "leaveamessage.Message" */
@@ -20203,6 +20253,7 @@ export type ModelTypes = {
 	author_id?: ModelTypes["order_by"] | undefined,
 	created_at?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
+	recipient_id?: ModelTypes["order_by"] | undefined,
 	text?: ModelTypes["order_by"] | undefined
 };
 	/** response of any mutation on the table "leaveamessage.Message" */
@@ -20225,6 +20276,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
 	location?: ModelTypes["order_by"] | undefined,
+	recipient_id?: ModelTypes["order_by"] | undefined,
 	text?: ModelTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: leaveamessage.Message */
@@ -20238,6 +20290,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
 	location?: ModelTypes["geography"] | undefined,
+	recipient_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** aggregate stddev on columns */
@@ -20277,6 +20330,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
 	location?: ModelTypes["geography"] | undefined,
+	recipient_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** aggregate sum on columns */
@@ -27241,6 +27295,7 @@ export type GraphQLTypes = {
 	created_at: GraphQLTypes["bigint"],
 	email: string,
 	id: GraphQLTypes["uuid"],
+	name: string,
 	verified: boolean
 };
 	/** aggregated selection of "leaveamessage.Human" */
@@ -27281,6 +27336,7 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint_comparison_exp"] | undefined,
 	email?: GraphQLTypes["String_comparison_exp"] | undefined,
 	id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
+	name?: GraphQLTypes["String_comparison_exp"] | undefined,
 	verified?: GraphQLTypes["Boolean_comparison_exp"] | undefined
 };
 	/** unique or primary key constraints on table "leaveamessage.Human" */
@@ -27296,6 +27352,7 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	email?: string | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	name?: string | undefined,
 	verified?: boolean | undefined
 };
 	/** aggregate max on columns */
@@ -27303,14 +27360,16 @@ export type GraphQLTypes = {
 	__typename: "leaveamessage_Human_max_fields",
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	email?: string | undefined,
-	id?: GraphQLTypes["uuid"] | undefined
+	id?: GraphQLTypes["uuid"] | undefined,
+	name?: string | undefined
 };
 	/** aggregate min on columns */
 ["leaveamessage_Human_min_fields"]: {
 	__typename: "leaveamessage_Human_min_fields",
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	email?: string | undefined,
-	id?: GraphQLTypes["uuid"] | undefined
+	id?: GraphQLTypes["uuid"] | undefined,
+	name?: string | undefined
 };
 	/** response of any mutation on the table "leaveamessage.Human" */
 ["leaveamessage_Human_mutation_response"]: {
@@ -27339,6 +27398,7 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["order_by"] | undefined,
 	email?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
+	name?: GraphQLTypes["order_by"] | undefined,
 	verified?: GraphQLTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: leaveamessage.Human */
@@ -27352,6 +27412,7 @@ export type GraphQLTypes = {
 		created_at?: GraphQLTypes["bigint"] | undefined,
 	email?: string | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	name?: string | undefined,
 	verified?: boolean | undefined
 };
 	/** aggregate stddev on columns */
@@ -27381,6 +27442,7 @@ export type GraphQLTypes = {
 		created_at?: GraphQLTypes["bigint"] | undefined,
 	email?: string | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	name?: string | undefined,
 	verified?: boolean | undefined
 };
 	/** aggregate sum on columns */
@@ -27421,6 +27483,7 @@ export type GraphQLTypes = {
 	created_at: GraphQLTypes["bigint"],
 	id: GraphQLTypes["uuid"],
 	location: GraphQLTypes["geography"],
+	recipient_id?: GraphQLTypes["uuid"] | undefined,
 	text: string
 };
 	/** aggregated selection of "leaveamessage.Message" */
@@ -27492,6 +27555,7 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint_comparison_exp"] | undefined,
 	id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
 	location?: GraphQLTypes["geography_comparison_exp"] | undefined,
+	recipient_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
 	text?: GraphQLTypes["String_comparison_exp"] | undefined
 };
 	/** unique or primary key constraints on table "leaveamessage.Message" */
@@ -27507,6 +27571,7 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
 	location?: GraphQLTypes["geography"] | undefined,
+	recipient_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** aggregate max on columns */
@@ -27515,6 +27580,7 @@ export type GraphQLTypes = {
 	author_id?: GraphQLTypes["uuid"] | undefined,
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	recipient_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** order by max() on columns of table "leaveamessage.Message" */
@@ -27522,6 +27588,7 @@ export type GraphQLTypes = {
 		author_id?: GraphQLTypes["order_by"] | undefined,
 	created_at?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
+	recipient_id?: GraphQLTypes["order_by"] | undefined,
 	text?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate min on columns */
@@ -27530,6 +27597,7 @@ export type GraphQLTypes = {
 	author_id?: GraphQLTypes["uuid"] | undefined,
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	recipient_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** order by min() on columns of table "leaveamessage.Message" */
@@ -27537,6 +27605,7 @@ export type GraphQLTypes = {
 		author_id?: GraphQLTypes["order_by"] | undefined,
 	created_at?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
+	recipient_id?: GraphQLTypes["order_by"] | undefined,
 	text?: GraphQLTypes["order_by"] | undefined
 };
 	/** response of any mutation on the table "leaveamessage.Message" */
@@ -27560,6 +27629,7 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
 	location?: GraphQLTypes["order_by"] | undefined,
+	recipient_id?: GraphQLTypes["order_by"] | undefined,
 	text?: GraphQLTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: leaveamessage.Message */
@@ -27574,6 +27644,7 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
 	location?: GraphQLTypes["geography"] | undefined,
+	recipient_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** aggregate stddev on columns */
@@ -27616,6 +27687,7 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
 	location?: GraphQLTypes["geography"] | undefined,
+	recipient_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** aggregate sum on columns */
@@ -32872,6 +32944,7 @@ export const enum leaveamessage_Human_select_column {
 	created_at = "created_at",
 	email = "email",
 	id = "id",
+	name = "name",
 	verified = "verified"
 }
 /** update columns of table "leaveamessage.Human" */
@@ -32879,6 +32952,7 @@ export const enum leaveamessage_Human_update_column {
 	created_at = "created_at",
 	email = "email",
 	id = "id",
+	name = "name",
 	verified = "verified"
 }
 /** unique or primary key constraints on table "leaveamessage.Message" */
@@ -32891,6 +32965,7 @@ export const enum leaveamessage_Message_select_column {
 	created_at = "created_at",
 	id = "id",
 	location = "location",
+	recipient_id = "recipient_id",
 	text = "text"
 }
 /** update columns of table "leaveamessage.Message" */
@@ -32899,6 +32974,7 @@ export const enum leaveamessage_Message_update_column {
 	created_at = "created_at",
 	id = "id",
 	location = "location",
+	recipient_id = "recipient_id",
 	text = "text"
 }
 /** column ordering options */

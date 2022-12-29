@@ -1305,6 +1305,7 @@ export const AllTypesProps: Record<string,any> = {
 		created_at:"bigint_comparison_exp",
 		email:"String_comparison_exp",
 		id:"uuid_comparison_exp",
+		name:"String_comparison_exp",
 		verified:"Boolean_comparison_exp"
 	},
 	leaveamessage_Human_constraint: "enum" as const,
@@ -1332,6 +1333,7 @@ export const AllTypesProps: Record<string,any> = {
 		created_at:"order_by",
 		email:"order_by",
 		id:"order_by",
+		name:"order_by",
 		verified:"order_by"
 	},
 	leaveamessage_Human_pk_columns_input:{
@@ -1398,6 +1400,7 @@ export const AllTypesProps: Record<string,any> = {
 		created_at:"bigint_comparison_exp",
 		id:"uuid_comparison_exp",
 		location:"geography_comparison_exp",
+		recipient_id:"uuid_comparison_exp",
 		text:"String_comparison_exp"
 	},
 	leaveamessage_Message_constraint: "enum" as const,
@@ -1409,18 +1412,21 @@ export const AllTypesProps: Record<string,any> = {
 		author_id:"uuid",
 		created_at:"bigint",
 		id:"uuid",
-		location:"geography"
+		location:"geography",
+		recipient_id:"uuid"
 	},
 	leaveamessage_Message_max_order_by:{
 		author_id:"order_by",
 		created_at:"order_by",
 		id:"order_by",
+		recipient_id:"order_by",
 		text:"order_by"
 	},
 	leaveamessage_Message_min_order_by:{
 		author_id:"order_by",
 		created_at:"order_by",
 		id:"order_by",
+		recipient_id:"order_by",
 		text:"order_by"
 	},
 	leaveamessage_Message_on_conflict:{
@@ -1434,6 +1440,7 @@ export const AllTypesProps: Record<string,any> = {
 		created_at:"order_by",
 		id:"order_by",
 		location:"order_by",
+		recipient_id:"order_by",
 		text:"order_by"
 	},
 	leaveamessage_Message_pk_columns_input:{
@@ -1444,7 +1451,8 @@ export const AllTypesProps: Record<string,any> = {
 		author_id:"uuid",
 		created_at:"bigint",
 		id:"uuid",
-		location:"geography"
+		location:"geography",
+		recipient_id:"uuid"
 	},
 	leaveamessage_Message_stddev_order_by:{
 		created_at:"order_by"
@@ -1463,7 +1471,8 @@ export const AllTypesProps: Record<string,any> = {
 		author_id:"uuid",
 		created_at:"bigint",
 		id:"uuid",
-		location:"geography"
+		location:"geography",
+		recipient_id:"uuid"
 	},
 	leaveamessage_Message_sum_order_by:{
 		created_at:"order_by"
@@ -5865,6 +5874,7 @@ export const ReturnTypes: Record<string,any> = {
 		created_at:"bigint",
 		email:"String",
 		id:"uuid",
+		name:"String",
 		verified:"Boolean"
 	},
 	leaveamessage_Human_aggregate:{
@@ -5890,12 +5900,14 @@ export const ReturnTypes: Record<string,any> = {
 	leaveamessage_Human_max_fields:{
 		created_at:"bigint",
 		email:"String",
-		id:"uuid"
+		id:"uuid",
+		name:"String"
 	},
 	leaveamessage_Human_min_fields:{
 		created_at:"bigint",
 		email:"String",
-		id:"uuid"
+		id:"uuid",
+		name:"String"
 	},
 	leaveamessage_Human_mutation_response:{
 		affected_rows:"Int",
@@ -5928,6 +5940,7 @@ export const ReturnTypes: Record<string,any> = {
 		created_at:"bigint",
 		id:"uuid",
 		location:"geography",
+		recipient_id:"uuid",
 		text:"String"
 	},
 	leaveamessage_Message_aggregate:{
@@ -5954,12 +5967,14 @@ export const ReturnTypes: Record<string,any> = {
 		author_id:"uuid",
 		created_at:"bigint",
 		id:"uuid",
+		recipient_id:"uuid",
 		text:"String"
 	},
 	leaveamessage_Message_min_fields:{
 		author_id:"uuid",
 		created_at:"bigint",
 		id:"uuid",
+		recipient_id:"uuid",
 		text:"String"
 	},
 	leaveamessage_Message_mutation_response:{

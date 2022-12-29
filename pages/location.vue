@@ -394,7 +394,6 @@ function addMarkers(map: google.map.Map, messages: Message[]) {
       map,
       title: message.text,
       label: `${index + 1}`,
-      optimzed: false,
     });
     marker.addListener("click", () => {
       infoWindow.close();
