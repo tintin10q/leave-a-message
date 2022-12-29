@@ -2,6 +2,7 @@
 import { useCookie } from "#imports";
 import { z } from "zod";
 import { showNotify } from "vant";
+import { useMe } from "~/stores/me";
 
 const emailValidator = z.string().email();
 const emailCheck = (email: string) => {
@@ -41,6 +42,8 @@ async function onSubmit() {
 
 onBeforeMount(() => {
   if (!!hastokencookie.value) {
+    const Me = useMe();
+    Me.downloadMe();
     const Router = useRouter();
     Router.replace("/location");
   }
