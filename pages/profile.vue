@@ -122,6 +122,15 @@ const onScan = async (result: string) => {
 </script>
 
 <template>
+  <client-only>
+    <!--    {{ Me.public_key.x }}-->
+
+    secret: {{ Me.secret_key }}
+    <br />
+    <br />
+    public: {{ Me.public_key }}
+  </client-only>
+
   <div style="justify-content: space-around; display: flex">
     <client-only>
       <div v-if="!showing">
@@ -223,9 +232,11 @@ const onScan = async (result: string) => {
       clickable
       @click="Me.downloadMe()"
     />
-    <van-cell title="Stored public keys:">
-      {{ Human.all().length }}
-    </van-cell>
+    <client-only>
+      <van-cell title="Stored public keys:">
+        {{ Human.all().length }}
+      </van-cell>
+    </client-only>
   </van-cell-group>
   <van-cell-group title="Danger Zone" inset>
     <van-cell

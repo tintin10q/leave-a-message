@@ -2,13 +2,22 @@ import { z } from "zod";
 import { useCookie } from "#imports";
 import { useRepo } from "pinia-orm";
 import LeaveAMessage_Human from "~/stores/models/Human";
-const KeyValidator = z.object({
-  crv: z.literal("P-384"),
+const PublicKeyValidator = z.object({
+  crv: z.literal("P-256"),
   ext: z.literal(true),
   key_ops: z.array(z.literal("deriveKey")),
   kty: z.literal("EC"),
   x: z.string(), // do length
   y: z.string(),
+});
+const PrivateKeyValidator = z.object({
+  crv: z.literal("P-256"),
+  ext: z.literal(true),
+  key_ops: z.array(z.literal("deriveKey")),
+  kty: z.literal("EC"),
+  x: z.string(), // do length
+  y: z.string(),
+  d: z.string(), // the private thing I think?
 });
 const meValidator = z.object({
   id: z.string().uuid(),
@@ -19,7 +28,8 @@ const meValidator = z.object({
   // y: z.optional(z.string()),
 });
 
-type LamKey = z.infer<typeof KeyValidator>;
+type EcPublicKey = z.infer<typeof PublicKeyValidator>;
+type EcPrivateKey = z.infer<typeof PrivateKeyValidator>;
 
 export const useMe = defineStore("me", {
   state(): {
@@ -27,8 +37,8 @@ export const useMe = defineStore("me", {
     name: string;
     email: string;
     verified: boolean;
-    public_key: LamKey | null;
-    secret_key: LamKey | null;
+    public_key: EcPublicKey | null;
+    secret_key: EcPrivateKey | null;
   } {
     return {
       id: null,
@@ -74,10 +84,11 @@ export const useMe = defineStore("me", {
     },
     async generateKey(replace: boolean = false) {
       if (!this.hasKeyPair || replace) {
+        console.log("generating key");
         const key = await window.crypto.subtle.generateKey(
           {
             name: "ECDH",
-            namedCurve: "P-384",
+            namedCurve: "P-256",
           },
           true,
           ["deriveKey"]
@@ -90,9 +101,12 @@ export const useMe = defineStore("me", {
           "jwk",
           key.privateKey
         );
-        this.public_key = KeyValidator.parse(public_k);
+        console.log(public_k, secret_k, public_k === secret_k);
+        this.public_key = PublicKeyValidator.parse(public_k);
+        this.public_key.key_ops.push("deriveKey");
         console.log("secret_k", secret_k);
-        this.secret_key = KeyValidator.parse(secret_k);
+        this.secret_key = PrivateKeyValidator.parse(secret_k);
+        this.secret_key.key_ops.push("deriveKey");
       }
     },
     async uploadPublicKey() {
@@ -125,7 +139,7 @@ export const useMe = defineStore("me", {
             "jwk",
             {
               kty: "EC",
-              crv: "P-384",
+              crv: "P-256",
               x: human.x,
               y: human.y,
             },
