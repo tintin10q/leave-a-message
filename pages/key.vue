@@ -1,8 +1,25 @@
 <template>
-  secret: {{ Me.secret_key }}
   <br />
-  <br />
-  public: {{ Me.public_key }}
+  <client-only>
+    <van-checkbox-group
+      v-show="Humans.all().length > 0"
+      direction="horizontal"
+      v-model="private_message_checked"
+      style="
+        margin-inline: 1rem;
+        border-bottom: #3a3a3c 1px solid;
+        padding-bottom: 0.5rem;
+      "
+    >
+      <van-checkbox
+        v-for="human in Humans.all()"
+        :key="human.id"
+        :name="JSON.stringify({ id: human.id, x: human.x, y: human.y })"
+      >
+        {{ human.name }}
+      </van-checkbox>
+    </van-checkbox-group>
+  </client-only>
   <van-field label="Message" colon type="textarea" autosize v-model="message" />
   <van-field label="iv" disabled colon type="textarea" autosize v-model="iv" />
   <van-field
@@ -14,16 +31,31 @@
     disabled
   />
   <van-button @click="generate">Generate key</van-button>
-  <van-button @click="sendPrivateMessages">Send</van-button>
-  <van-button @click="changeIv">ChangeIv</van-button>
-  {{ Me.public_key }}
+  <van-button
+    @click="
+      sendPrivateMessages(
+        message,
+        { lati: 32.32, long: 21.32 },
+        private_message_checked.map(JSON.parse)
+      )
+    "
+    >Send</van-button
+  >
 </template>
 
 <script setup lang="ts">
-import { useRepo } from "pinia-orm";
+import { Repository, useRepo } from "pinia-orm";
 import LeaveAMessage_Human from "~/stores/models/Human";
 import { useMe } from "~/stores/me";
-import { Ref } from "vue";
+let Humans: Repository<LeaveAMessage_Human>;
+
+if (process.client) {
+  Humans = useRepo(LeaveAMessage_Human);
+  const HumansWithKey = Humans.query()
+    .where("x", (x: string) => x !== null)
+    .get();
+}
+const private_message_checked = ref<{ id: string; y: string; x: string }[]>([]);
 
 const Me = useMe();
 
@@ -35,16 +67,7 @@ const MyPublicKey = ref<CryptoKey>();
 
 const newmessagecounter = ref<number>(0);
 
-const Humans = useRepo(LeaveAMessage_Human);
-const HumansWithKey = Humans.query()
-  .where("x", (x: string) => x !== null)
-  .get();
-
-const iv = ref<Uint8Array>();
-
-function changeIv() {
-  iv.value = crypto.getRandomValues(new Uint8Array(16));
-}
+const iv = ref<string>();
 
 async function generate() {
   console.log("New key");
@@ -73,47 +96,39 @@ function arrayBufferToBase64(buffer: ArrayBuffer): string {
   return window.btoa(binary);
 }
 
-// watch(newmessagecounter, async () => {
-//   console.log("message changed");
-//   const ciphertext = await encrypt(message);
-//   ciphtertext.value = arrayBufferToBase64(ciphertext);
-// });
-
 watch(message, async () => {
   console.log("message changed");
-  if (!iv.value) {
-    iv.value = crypto.getRandomValues(new Uint8Array(16));
-  }
-  iv.value = crypto.getRandomValues(new Uint8Array(16));
   if (!Me.secret_key) throw new Error("No secret key");
   if (!Me.public_key) throw new Error("No public key");
+
   const ciphertext = await encrypt(message.value, {
     their_public_key: {
       x: Me.public_key.x,
       y: Me.public_key.y,
     },
-    my_private_key: {
+    my_secret_key: {
       x: Me.secret_key.x,
       y: Me.secret_key.y,
       d: Me.secret_key.d,
     },
   });
-  ciphtertext.value = arrayBufferToBase64(ciphertext);
+  ciphtertext.value = arrayBufferToBase64(ciphertext.c);
+  iv.value = arrayBufferToBase64(ciphertext.iv);
 });
+
+/**
+ * Encrypts a message
+ * @param text
+ * @param keys
+ */
 async function encrypt(
   text: string,
   keys: {
     their_public_key: { x: string; y: string };
-    my_private_key: { x: string; y: string; d: string };
+    my_secret_key: { x: string; y: string; d: string };
   }
-): Promise<ArrayBuffer> {
-  console.log("encrypting", text);
-  if (!MyPrivateKey.value) {
-    await generate();
-  }
-  if (!MyPrivateKey.value) {
-    throw new Error("no private key");
-  }
+): Promise<{ c: ArrayBuffer; iv: ArrayBuffer }> {
+  console.log("encrypting", text, "with", keys);
   const their_public_key = await crypto.subtle.importKey(
     "jwk",
     {
@@ -129,28 +144,30 @@ async function encrypt(
     false,
     ["deriveKey"]
   );
-  const my_private_key = await crypto.subtle.importKey(
+  console.log("Imported public key!");
+  const my_secret_key = await crypto.subtle.importKey(
     "jwk",
     {
       crv: "P-256",
       ext: true,
       key_ops: ["deriveKey"],
       kty: "EC",
-      x: keys.my_private_key.x,
-      y: keys.my_private_key.y,
-      d: keys.my_private_key.d,
+      x: keys.my_secret_key.x,
+      y: keys.my_secret_key.y,
+      d: keys.my_secret_key.d,
     },
     { name: "ECDH", namedCurve: "P-256" },
     false,
     ["deriveKey"]
   );
   // deriving key
+  console.log("IMPORTED KEYS!");
   const aesKey = await crypto.subtle.deriveKey(
     {
       name: "ECDH",
-      public: MyPublicKey.value,
+      public: their_public_key,
     },
-    my_private_key,
+    my_secret_key,
     { name: "AES-GCM", length: 256 },
     false,
     ["encrypt"]
@@ -164,8 +181,9 @@ async function encrypt(
     aesKey,
     new TextEncoder().encode(text)
   );
-  return ciphertext;
+  return { c: ciphertext, iv };
 }
+
 async function encrypt_with_own_iv(
   text: string,
   iv: Uint8Array,
@@ -242,72 +260,20 @@ async function encrypt_with_own_iv(
 async function sendPrivateMessages(
   text: string,
   location: { lati: number; long: number },
-  receiver_ids: string[]
+  receivers: { id: string; x: string; y: string }[]
 ) {
-  const Humans = useRepo(LeaveAMessage_Human);
+  const send_promises = receivers.map(async ({ x, y, id }) => {
+    if (!Me.secret_key)
+      throw "No private key, generate a key in the profile screen";
+    const { c, iv } = await encrypt(text, {
+      my_secret_key: Me.secret_key,
+      their_public_key: { y, x },
+    });
 
-  const send_promises = receiver_ids.map(async (recipient_id) => {
-    const human = Humans.find(recipient_id);
-    if (human === null) return null;
-    if (human.x === null) return "No x key on human";
-    if (human.y === null) return "No y key on human";
+    const c_str = arrayBufferToBase64(c);
+    const iv_str = arrayBufferToBase64(iv);
 
-    const [their_key, my_key] = await Promise.all([
-      crypto.subtle.importKey(
-        "jwk",
-        {
-          kty: "EC",
-          crv: "P-384",
-          x: human.x,
-          y: human.y,
-        },
-        {
-          name: "ECDH",
-          namedCurve: "P-384",
-        },
-        false,
-        ["deriveKey"]
-      ),
-      crypto.subtle.importKey(
-        "jwk",
-        this.secret_key,
-        { name: "ECDH", namedCurve: "P-384" },
-        false,
-        ["deriveKey"]
-      ),
-    ]);
-
-    console.log(their_key, my_key);
-
-    const aesKey = await crypto.subtle.deriveKey(
-      {
-        name: "ECDH",
-        public: their_key,
-      },
-      my_key,
-      { name: "AES-GCM", length: 256 },
-      false,
-      ["encrypt"]
-    );
-    const iv = crypto.getRandomValues(new Uint8Array(16));
-    const ciphertext = await crypto.subtle.encrypt(
-      {
-        name: "AES-GCM",
-        iv,
-      },
-      aesKey,
-      new TextEncoder().encode(text)
-    );
-    console.log("ciphertext", ciphertext);
-    // return $fetch("/api/message", {
-    //   method: "POST",
-    //   body: JSON.stringify({
-    //     text: ciphertext,
-    //     location,
-    //     recipient_id,
-    //     iv: new TextDecoder().decode(iv),
-    //   }),
-    // });
+    // save messages
   });
 
   return send_promises;
