@@ -27,27 +27,10 @@ const tokenParser = z.object({
 type JWTTokenPayload = z.infer<typeof tokenParser>;
 
 export default defineEventHandler(async (event) => {
-  const cookies = parseCookies(event);
-  if (!("token" in cookies)) {
-    event.node.res.statusCode = 400;
-    return "No token cookie";
-  }
-
-  const token = cookies.token;
-  let verify_result: JWTVerifyResult;
-  try {
-    verify_result = await jose.jwtVerify(token, publickey, {
-      algorithms: [alg],
-      issuer: "leaveamessage.app",
-    });
-  } catch (e) {
-    console.error(e);
+  if (!event.context.authenticated) {
     event.node.res.statusCode = 401;
-    return "Invalid token";
+    return { message: event.context.notauthenticatedreason };
   }
-
-  const jwt_payload: JWTTokenPayload = tokenParser.parse(verify_result.payload);
-  // const human_id = jwt_payload.aud;
 
   // verify that this human id is real?
 

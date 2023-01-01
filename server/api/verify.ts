@@ -78,7 +78,7 @@ MC4CAQAwBQYDK2VwBCIEIOfSKOUge2cwgStvGHaNy24qwn5PxpGhGSkHwK0XLSCM
   const jwt = await new jose.SignJWT({})
     .setProtectedHeader({ alg })
     .setIssuedAt()
-    .setExpirationTime("1h")
+    .setExpirationTime("6h")
     .setIssuer("leaveamessage.app")
     .setAudience(r.human_id)
     .sign(secretKey);

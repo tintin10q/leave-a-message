@@ -87,6 +87,19 @@ export default defineEventHandler(async (event) => {
       "Required long parameter missing from request body.location"
     );
   }
+
+  // its encrypted if we have BOTH iv and receiver_id
+  if ("receiver_id" in body && !("iv" in body)) {
+    event.node.res.statusCode = 400;
+    return make_error_json_response("Reciever id was provided without an iv");
+  }
+  if (!("receiver_id" in body) && "iv" in body) {
+    event.node.res.statusCode = 400;
+    return make_error_json_response(
+      "IV parameter was provided wihout reciever_id"
+    );
+  }
+
   console.log(body);
 
   const message = inputvalidator.parse(body);
@@ -101,6 +114,8 @@ export default defineEventHandler(async (event) => {
             coordinates: [body.location.lati, body.location.long],
           }),
           text: body.text,
+          iv: body.iv,
+          receiver_id: body.receiver_id,
         },
       },
       {
