@@ -55,3 +55,9 @@ export function timesince(date: number | Date, lang?: string) {
 
   return rtf.format(totalSecDiff, "seconds");
 }
+
+export function isToday(date: Date): boolean {
+  const today = new Date();
+
+  return today.toDateString() === date.toDateString();
+}

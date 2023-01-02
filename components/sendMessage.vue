@@ -1,6 +1,54 @@
 <template>
   <van-cell-group title="Leave a message:" round>
     <van-cell
+      clickable
+      title="Set expiration time"
+      @click="show_experiation_date = true"
+    >
+      <!--     todo vant also has date range! For planning messages in the future -->
+      <template #right-icon>
+        <div>
+          <span v-if="experiation_date">
+            <van-icon
+              name="cross"
+              style="margin-right: 1rem"
+              @click.stop="
+                experiation_date = null;
+                show_experiation_time = false;
+              "
+            />
+            {{ time_formatter.format(experiation_date) }} -
+            {{ experiation_time[0] }}:{{ experiation_time[1] }}
+          </span>
+          <span v-else style="color: gray; font-size: small">Never</span>
+        </div>
+      </template>
+    </van-cell>
+    <van-calendar
+      title="Set expiration"
+      teleport="body"
+      allow-same-day
+      v-model:show="show_experiation_date"
+      @confirm="onConfirmExperationDate"
+      @cancel="show_experiation_date = false"
+      :confirm-text="`Choose this day`"
+    />
+    <van-popup v-model:show="show_experiation_time" round position="bottom">
+      <van-time-picker
+        v-model="experiation_time"
+        title="Choose Time"
+        cancel-button-text="Set date"
+        confirm-button-text="Confirm"
+        @confirm="show_experiation_time = false"
+        @cancel="
+          show_experiation_time = false;
+          show_experiation_date = true;
+        "
+        :min-hour="min_hour"
+        :min-minute="min_minute"
+      />
+    </van-popup>
+    <van-cell
       :title="`Private Message ${private_message ? '🔒' : '🔓'}`"
       :border="false"
     >
@@ -10,7 +58,7 @@
     </van-cell>
     <client-only>
       <van-checkbox-group
-        v-show="Humans.all().length > 0"
+        v-show="Humans.all().length > 0 && private_message"
         direction="horizontal"
         v-model="private_message_checked"
         style="
@@ -71,83 +119,39 @@ import LeaveAMessage_Human from "~/stores/models/Human";
 import { showNotify } from "vant";
 import { useMe } from "~/stores/me";
 import { z } from "zod";
+import { Ref } from "vue";
+import { isToday } from "~/utils/time";
+
+let time_formatter = new Intl.DateTimeFormat("en");
 
 const private_message = ref<boolean>(false);
 const private_message_checked = ref<string[]>([]);
 const message = ref<string>("");
 
-let Humans: Repository<LeaveAMessage_Human>;
-if (process.client) {
-  Humans = useRepo(LeaveAMessage_Human);
-  const HumansWithKey = Humans.query()
-    .where("x", (x: string) => x !== null)
-    .get();
-}
-async function sendMessage() {
-  console.log(location.value);
-  loadingMsgSend.value = true;
+const experiation_time = ref<[string, string]>(["12", "00"]);
+const experiation_date = ref<Date | null>();
+const min_hour = ref<number>(0);
+const min_minute = ref<number>(0);
+const show_experiation_date = ref<boolean>(false);
+const show_experiation_time = ref<boolean>(false);
 
-  console.log("sending message", private_message_checked.value);
+function onConfirmExperationDate(date: Date) {
+  experiation_date.value = date;
+  show_experiation_date.value = false;
 
-  if (private_message.value && private_message_checked.value.length === 0) {
-    showNotify({
-      message:
-        "You need to select at least one person to send a private message to",
-      type: "warning",
-    });
-    loadingMsgSend.value = false;
-    return;
-  }
-  // private message
-  else if (private_message.value && private_message_checked.value.length > 0) {
-    showNotify({
-      message: "Send message to " + private_message_checked.value.join(", "),
-      type: "success",
-    });
-
-    const message_p = await Me.sendPrivateMessages(
-      message.value,
-      {
-        lati: location.value?.coords.latitude,
-        long: location.value?.coords.longitude,
-      },
-      private_message_checked.value
-    );
-    console.log(message_p);
-
-    loadingMsgSend.value = false;
-    return;
-    // public message
+  if (isToday(date)) {
+    console.log("today");
+    experiation_time.value[0] = String(new Date().getHours());
+    min_hour.value = new Date().getHours();
+    min_minute.value = new Date().getMinutes() + 2;
   } else {
-    try {
-      const r = await $fetch("/api/message", {
-        method: "POST",
-        body: JSON.stringify({
-          text: message.value,
-          location: {
-            lati: coords.value?.latitude,
-            long: coords.value?.longitude,
-          },
-        }),
-      });
-      showNotify({
-        message: r?.message ?? "Message sent",
-        type: "success",
-      });
-      message.value = "";
-    } catch {
-      showNotify({
-        message: `Something went wrong while saving your message, try again`,
-        type: "danger",
-      });
-    } finally {
-      loadingMsgSend.value = false;
-    }
+    min_hour.value = 0;
+    min_minute.value = 0;
+    experiation_time.value[0] = "12";
+    experiation_time.value[1] = "00";
   }
-  await getMessages();
+  show_experiation_time.value = true;
 }
-
-const Me = useMe();
 
 const messageValidator = z.object({
   id: z.string().uuid(),
@@ -166,9 +170,158 @@ const messageValidator = z.object({
 const MessagesValidator = z.array(messageValidator);
 type Message = z.infer<typeof messageValidator>;
 
+const props = defineProps<{
+  coords: { latitude: number; longitude: number };
+}>();
 
+const emit = defineEmits<{
+  (e: "sended", msg: Message): void;
+}>();
 
+let Humans: Repository<LeaveAMessage_Human>;
+if (process.client) {
+  Humans = useRepo(LeaveAMessage_Human);
+  const HumansWithKey = Humans.query()
+    .where("x", (x: string) => x !== null)
+    .get();
+}
 
+async function send_public_message(
+  text: string,
+  coords: { latitude: number; longitude: number }
+): Promise<string | undefined> {
+  if (!Me.id) throw new Error("You are not logged in");
+  let expires_at: number | undefined = undefined;
+  if (experiation_date.value) {
+    expires_at =
+      new Date(
+        experiation_date.value.getFullYear(),
+        experiation_date.value.getMonth(),
+        experiation_date.value.getDate(),
+        Number(experiation_time.value[0]),
+        Number(experiation_time.value[1])
+      ).getTime() / 1000;
+  }
+  try {
+    const r = await $fetch("/api/message", {
+      method: "POST",
+      body: JSON.stringify({
+        text,
+        coords: {
+          latitude: coords.latitude,
+          longitude: coords.longitude,
+        },
+        expires_at,
+      }),
+    });
+    if ("error" in r) {
+      showNotify({ message: r.error, type: "danger" });
+      return;
+    } else if ("message" in r && r.message === "Message saved!") {
+      showNotify({
+        message: r.message ?? "Message sent",
+        type: "success",
+      });
+      return r.id;
+    }
+  } catch (e) {
+    try {
+      const errorParser = z.object({
+        data: z.object({ error: z.string() }),
+      });
+      const p_e = errorParser.parse(e);
+      showNotify({ message: p_e.data.error, type: "danger" });
+      return;
+    } catch (e) {
+      showNotify({
+        message: `Something went wrong while saving your message, try again`,
+        type: "danger",
+      });
+    }
+  } finally {
+    loadingMsgSend.value = false;
+  }
+}
+
+/**
+ * Returns message id of creator if send
+ * @param text
+ * @param coords
+ */
+async function send_private_message(
+  text: string | Ref<string>,
+  coords: { latitude: number; longitude: number }
+): Promise<string | undefined> {
+  // if we don't have recipients, complain about it
+  if (private_message.value && private_message_checked.value.length === 0) {
+    showNotify({
+      message:
+        "You need to select at least one person to send a private message to",
+      type: "warning",
+    });
+    loadingMsgSend.value = false;
+    return;
+  }
+  // if we have recipients, send the message to them
+  // Add yourself to the recipients list
+  const parsed_receivers = private_message_checked.value.map(JSON.parse);
+  if (!parsed_receivers.find((item) => item.id === Me.id)) {
+    console.log("Adding yourself into list of receivers!");
+    parsed_receivers.push({ id: Me.id, x: Me.x, y: Me.y });
+  }
+  const message_p = await Me.sendPrivateMessages(
+    message.value,
+    { longitude: props.coords.longitude, latitude: props.coords.latitude },
+    parsed_receivers // validate
+  );
+
+  loadingMsgSend.value = false;
+  showNotify({
+    message:
+      "Send message to " + private_message_checked.value.length + " people",
+    type: "success",
+  });
+  return message_p;
+}
+
+async function sendMessage() {
+  loadingMsgSend.value = true;
+
+  if (!Me.id) {
+    showNotify({
+      message: "You need to be logged in to send a message",
+      type: "warning",
+    });
+    loadingMsgSend.value = false;
+    return;
+  }
+
+  console.log("sending message", private_message_checked.value);
+
+  // private message
+  let id: string | undefined;
+  if (private_message.value) {
+    // public message
+    id = await send_private_message(message, props.coords);
+  } else {
+    id = await send_public_message(message.value, props.coords);
+  }
+  if (id) {
+    emit("sended", {
+      id,
+      created_at: utcsec(),
+      text: message.value,
+      location: {
+        type: "Point",
+        coordinates: [props.coords.latitude, props.coords.longitude],
+      },
+      Human: { id: Me.id, name: Me.name, verified: Me.verified },
+    });
+    message.value = "";
+  }
+}
+
+const Me = useMe();
 
 const loadingMsgSend = ref<boolean>(false);
 </script>

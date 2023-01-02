@@ -5,6 +5,7 @@ import { useRepo } from "pinia-orm";
 import LeaveAMessage_Human from "~/stores/models/Human";
 import { z } from "zod";
 import { useThey } from "~/stores/they";
+import { loading } from "@nuxt/ui-templates";
 
 const Me = useMe();
 const They = useThey();
@@ -69,13 +70,13 @@ const onScan = async (result: string) => {
         "jwk",
         {
           kty: "EC",
-          crv: "P-384",
+          crv: "P-256",
           x: parsed.x,
           y: parsed.y,
         },
         {
           name: "ECDH",
-          namedCurve: "P-384",
+          namedCurve: "P-256",
         },
         false,
         []
@@ -119,18 +120,27 @@ const onScan = async (result: string) => {
     showing.value = false;
   }
 };
+const loadingSendEmail = ref<boolean>(false);
+function startverify() {
+  showConfirmDialog({
+    title: "Start Verification",
+    message: "Are you sure you want to start verification?",
+    confirmButtonText: "Yes",
+    cancelButtonText: "No",
+  }).then(async () => {
+    loadingSendEmail.value = true;
+    await Me.startverify();
+    loadingSendEmail.value = false;
+  });
+}
+
+const storedHumans = computed(() => Human.all());
+const hasOneHuman = computed(() => {
+  return storedHumans.value.length ?? 0 > 0;
+});
 </script>
 
 <template>
-  <client-only>
-    <!--    {{ Me.public_key.x }}-->
-
-    secret: {{ Me.secret_key }}
-    <br />
-    <br />
-    public: {{ Me.public_key }}
-  </client-only>
-
   <div style="justify-content: space-around; display: flex">
     <client-only>
       <div v-if="!showing">
@@ -172,12 +182,12 @@ const onScan = async (result: string) => {
         "
       >
         <qr-code
-          width="300"
-          height="300"
+          :width="300"
+          :height="300"
           :value="
             JSON.stringify({
-              x: Me.public_key.x,
-              y: Me.public_key.y,
+              x: Me.x,
+              y: Me.y,
               id: Me.id,
             })
           "
@@ -234,9 +244,22 @@ const onScan = async (result: string) => {
     />
     <client-only>
       <van-cell title="Stored public keys:">
-        {{ Human.all().length }}
+        {{ storedHumans.length }}
       </van-cell>
     </client-only>
+  </van-cell-group>
+
+  <van-cell-group title="Management" inset>
+    <van-cell
+      title="Send authentication email"
+      :clickable="!loadingSendEmail"
+      @click="loadingSendEmail ? null : startverify()"
+    >
+      <template #right-icon>
+        <van-loading v-if="loadingSendEmail" />
+        <van-icon v-else name="arrow" />
+      </template>
+    </van-cell>
   </van-cell-group>
   <van-cell-group title="Danger Zone" inset>
     <van-cell
@@ -269,6 +292,22 @@ const onScan = async (result: string) => {
       title="Upload Public Key"
       @click="Me.uploadPublicKey()"
       v-if="Me.hasPublicKey"
+    />
+    <van-cell
+      v-if="hasOneHuman"
+      clickable
+      is-link
+      title="Delete all stored public keys"
+      @click="
+        showConfirmDialog({
+          title: 'Are you sure?',
+          message: 'This will delete all stored public keys',
+          confirmButtonText: 'Yes',
+          cancelButtonText: 'No',
+        })
+          .then(() => Human?.flush())
+          .catch(void 0)
+      "
     />
   </van-cell-group>
 </template>

@@ -8,3 +8,4 @@ export const tokenParser = z.object({
 });
 
 export type JWTTokenPayload = z.infer<typeof tokenParser>;
+

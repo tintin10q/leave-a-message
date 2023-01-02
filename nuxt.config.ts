@@ -12,7 +12,7 @@ export default defineNuxtConfig({
         ],
       },
     ],
-    "@pinia-orm/nuxt",
+    '@pinia-orm/nuxt'
   ],
   experimental: {
     externalVue: true,

@@ -41,14 +41,81 @@
     "
     >Send</van-button
   >
+  {{ MyPublicKey }}
+  <br />
+  <van-field label="Message" colon type="textarea" autosize v-model="message" />
+  <van-field
+    label="Ciphertext"
+    disabled
+    colon
+    type="textarea"
+    autosize
+    v-model="encodedrawciphertext"
+  />
+  <van-field
+    label="base64"
+    disabled
+    colon
+    type="textarea"
+    autosize
+    v-model="cipertext_base64"
+  />
+  <van-field
+    label="base64URL"
+    disabled
+    colon
+    type="textarea"
+    autosize
+    v-model="cipertext_base64url"
+  />
+  <van-field
+    label="back to base64"
+    disabled
+    colon
+    type="textarea"
+    autosize
+    v-model="cipertext_base642"
+  />
+  <van-field
+    label="back to ciphertext"
+    disabled
+    colon
+    type="textarea"
+    autosize
+    v-model="ciphertext2encoded"
+  />
 </template>
 
 <script setup lang="ts">
 import { Repository, useRepo } from "pinia-orm";
 import LeaveAMessage_Human from "~/stores/models/Human";
 import { useMe } from "~/stores/me";
-let Humans: Repository<LeaveAMessage_Human>;
+import {
+  encode as base64encode,
+  decode as base64decode,
+} from "base64-arraybuffer";
 
+let Humans: Repository<LeaveAMessage_Human>;
+const encodedrawciphertext = computed(() => {
+  return new TextDecoder().decode(ciphtertextraw.value);
+});
+
+const cipertext_base64 = computed(() =>
+  ciphtertextarray ? base64encode(ciphtertextarray.value) : ""
+);
+const cipertext_base64url = computed(() =>
+  base64toBase64Url(cipertext_base64.value)
+);
+const cipertext_base642 = computed(() =>
+  base64UrlToBase64(cipertext_base64url.value)
+);
+const ciphertext2 = computed(() => base64decode(cipertext_base642.value));
+const ciphertext2encoded = computed(() =>
+  new TextDecoder().decode(ciphertext2.value)
+);
+onMounted(() => {
+  generate();
+});
 if (process.client) {
   Humans = useRepo(LeaveAMessage_Human);
   const HumansWithKey = Humans.query()
@@ -61,6 +128,8 @@ const Me = useMe();
 
 const message = ref<string>("Message");
 const ciphtertext = ref<string>("");
+const ciphtertextraw = ref<ArrayBuffer | undefined>();
+const ciphtertextarray = ref<ArrayBuffer | undefined>();
 
 const MyPrivateKey = ref<CryptoKey>();
 const MyPublicKey = ref<CryptoKey>();
@@ -76,8 +145,8 @@ async function generate() {
     true,
     ["deriveKey", "deriveBits"]
   );
-  MyPrivateKey.value = privateKey;
-  MyPublicKey.value = publicKey;
+  MyPrivateKey.value = await crypto.subtle.exportKey("jwk", privateKey);
+  MyPublicKey.value = await crypto.subtle.exportKey("jwk", publicKey);
   newmessagecounter.value++;
 }
 
@@ -98,28 +167,57 @@ function arrayBufferToBase64(buffer: ArrayBuffer): string {
 
 watch(message, async () => {
   console.log("message changed");
-  if (!Me.secret_key) throw new Error("No secret key");
-  if (!Me.public_key) throw new Error("No public key");
+  if (!Me.d) throw new Error("No secret key");
+  if (!Me.x) throw new Error("No public key");
+  if (!Me.y) throw new Error("No public key");
 
   const ciphertext = await encrypt(message.value, {
     their_public_key: {
-      x: Me.public_key.x,
-      y: Me.public_key.y,
+      x: MyPublicKey.value.x,
+      y: MyPublicKey.value.y,
     },
     my_secret_key: {
-      x: Me.secret_key.x,
-      y: Me.secret_key.y,
-      d: Me.secret_key.d,
+      x: MyPrivateKey.value.x,
+      y: MyPrivateKey.value.y,
+      d: MyPrivateKey.value.d,
     },
   });
   ciphtertext.value = arrayBufferToBase64(ciphertext.c);
+  ciphtertextraw.value = ciphertext.c;
+  ciphtertextarray.value = ciphertext.c;
   iv.value = arrayBufferToBase64(ciphertext.iv);
 });
 
+function base64UrlToBase64(base64Url: string): string {
+  // Replace characters according to the base64 character set
+  base64Url = base64Url.replace(/-/g, "+");
+  base64Url = base64Url.replace(/_/g, "/");
+
+  // Add padding characters
+  const padding = "=".repeat((4 - (base64Url.length % 4)) % 4);
+  base64Url = base64Url + padding;
+
+  return base64Url;
+}
+
+function base64toBase64Url(base64: string): string {
+  // Remove padding characters
+  base64 = base64.replace(/=+$/, "");
+
+  // Replace characters according to the base64url character set
+  base64 = base64.replace(/\+/g, "-");
+  base64 = base64.replace(/\//g, "_");
+
+  return base64;
+}
+
 /**
  * Encrypts a message
- * @param text
+ * @param {string} text
  * @param keys
+ *     their_public_key: { x: string; y: string };
+ *     my_secret_key: { x: string; y: string; d: string };
+ *   } keys
  */
 async function encrypt(
   text: string,
@@ -129,27 +227,13 @@ async function encrypt(
   }
 ): Promise<{ c: ArrayBuffer; iv: ArrayBuffer }> {
   console.log("encrypting", text, "with", keys);
-  const their_public_key = await crypto.subtle.importKey(
-    "jwk",
-    {
-      crv: "P-256",
-      ext: true,
-      key_ops: ["deriveKey"],
-      kty: "EC",
-      x: keys.their_public_key.x,
-      y: keys.their_public_key.y,
-    },
 
-    { name: "ECDH", namedCurve: "P-256" },
-    false,
-    ["deriveKey"]
-  );
-  console.log("Imported public key!");
+  console.log("Importing private key");
   const my_secret_key = await crypto.subtle.importKey(
     "jwk",
     {
       crv: "P-256",
-      ext: true,
+      ext: false,
       key_ops: ["deriveKey"],
       kty: "EC",
       x: keys.my_secret_key.x,
@@ -160,6 +244,26 @@ async function encrypt(
     false,
     ["deriveKey"]
   );
+  console.log("Imported private key");
+  console.log(
+    "importing public key key",
+    keys.their_public_key,
+    keys.their_public_key.x.length
+  );
+  const their_public_key = await crypto.subtle.importKey(
+    "jwk",
+    {
+      kty: "EC",
+      crv: "P-256",
+      ext: true,
+      x: "mRBuuxrvM7xy2oc4xZkw_i0JyIiIp_b0Zmnb1RYKZcg",
+      y: "emhIhswnvIHICDtkWx4LLWy3HcN-is2l1oN9-r4_ChQ",
+    }, // the public key just doesn't have usages
+    { name: "ECDH", namedCurve: "P-256" },
+    false,
+    [] // the public key just doesn't have usages
+  );
+  console.log("Imported public key!");
   // deriving key
   console.log("IMPORTED KEYS!");
   const aesKey = await crypto.subtle.deriveKey(

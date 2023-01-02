@@ -45,7 +45,7 @@ export default defineEventHandler(async (event) => {
     email = emailParser.parse(query.email);
   } catch (e) {
     event.node.res.statusCode = 400;
-    return { error: "Invalid email" };
+    return "Invalid email";
   }
 
   const token = keccak256(`${email}@@${utcms()}@:${tokensecret}`);
@@ -78,10 +78,10 @@ export default defineEventHandler(async (event) => {
   try {
     await sendAuthEmail(email, token_url);
     event.node.res.statusCode = 201;
-    return { message: "Email send successfully" };
+    return "Email send successfully";
   } catch (error) {
     event.node.res.statusCode = 500;
     console.log(error);
-    return { message: "Email send failed", error };
+    return "Email send failed";
   }
 });

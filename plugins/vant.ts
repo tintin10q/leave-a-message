@@ -15,15 +15,22 @@ import {
   PullRefresh,
   Checkbox,
   CheckboxGroup,
+  Loading,
+  Calendar,
+  TimePicker,
+  Popup,
 } from "vant";
 import "vant/lib/index.css";
 import { use } from "h3";
 
 export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp
+    .use(Popup)
     .use(Row)
     .use(Col)
     .use(Image)
+    .use(Calendar)
+    .use(TimePicker)
     .use(Icon)
     .use(Cell)
     .use(CellGroup)
@@ -35,5 +42,6 @@ export default defineNuxtPlugin((nuxtApp) => {
     .use(Button)
     .use(Checkbox)
     .use(CheckboxGroup)
-    .use(PullRefresh);
+    .use(PullRefresh)
+    .use(Loading);
 });

@@ -20,8 +20,19 @@
 </template>
 
 <script setup lang="ts">
+import { onErrorCaptured } from "#imports";
+import { showNotify } from "vant";
+import "@vant/touch-emulator";
+
 const router = useRouter();
 const hasToken = useCookie("has-token");
+
+const text = ref("");
+
+onErrorCaptured((err) => {
+  showNotify({ type: "danger", message: err.message ?? String(err) });
+});
+
 function logout() {
   hasToken.value = false;
   const token = useCookie("token");

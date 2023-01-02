@@ -1393,7 +1393,8 @@ export const AllTypesProps: Record<string,any> = {
 		on_conflict:"leaveamessage_Message_on_conflict"
 	},
 	leaveamessage_Message_avg_order_by:{
-		created_at:"order_by"
+		created_at:"order_by",
+		expires_at:"order_by"
 	},
 	leaveamessage_Message_bool_exp:{
 		Human:"leaveamessage_Human_bool_exp",
@@ -1402,35 +1403,43 @@ export const AllTypesProps: Record<string,any> = {
 		_or:"leaveamessage_Message_bool_exp",
 		author_id:"uuid_comparison_exp",
 		created_at:"bigint_comparison_exp",
+		expires_at:"bigint_comparison_exp",
 		id:"uuid_comparison_exp",
+		iv:"String_comparison_exp",
 		location:"geography_comparison_exp",
-		recipient_id:"uuid_comparison_exp",
+		receiver_id:"uuid_comparison_exp",
 		text:"String_comparison_exp"
 	},
 	leaveamessage_Message_constraint: "enum" as const,
 	leaveamessage_Message_inc_input:{
-		created_at:"bigint"
+		created_at:"bigint",
+		expires_at:"bigint"
 	},
 	leaveamessage_Message_insert_input:{
 		Human:"leaveamessage_Human_obj_rel_insert_input",
 		author_id:"uuid",
 		created_at:"bigint",
+		expires_at:"bigint",
 		id:"uuid",
 		location:"geography",
-		recipient_id:"uuid"
+		receiver_id:"uuid"
 	},
 	leaveamessage_Message_max_order_by:{
 		author_id:"order_by",
 		created_at:"order_by",
+		expires_at:"order_by",
 		id:"order_by",
-		recipient_id:"order_by",
+		iv:"order_by",
+		receiver_id:"order_by",
 		text:"order_by"
 	},
 	leaveamessage_Message_min_order_by:{
 		author_id:"order_by",
 		created_at:"order_by",
+		expires_at:"order_by",
 		id:"order_by",
-		recipient_id:"order_by",
+		iv:"order_by",
+		receiver_id:"order_by",
 		text:"order_by"
 	},
 	leaveamessage_Message_on_conflict:{
@@ -1442,9 +1451,11 @@ export const AllTypesProps: Record<string,any> = {
 		Human:"leaveamessage_Human_order_by",
 		author_id:"order_by",
 		created_at:"order_by",
+		expires_at:"order_by",
 		id:"order_by",
+		iv:"order_by",
 		location:"order_by",
-		recipient_id:"order_by",
+		receiver_id:"order_by",
 		text:"order_by"
 	},
 	leaveamessage_Message_pk_columns_input:{
@@ -1454,18 +1465,22 @@ export const AllTypesProps: Record<string,any> = {
 	leaveamessage_Message_set_input:{
 		author_id:"uuid",
 		created_at:"bigint",
+		expires_at:"bigint",
 		id:"uuid",
 		location:"geography",
-		recipient_id:"uuid"
+		receiver_id:"uuid"
 	},
 	leaveamessage_Message_stddev_order_by:{
-		created_at:"order_by"
+		created_at:"order_by",
+		expires_at:"order_by"
 	},
 	leaveamessage_Message_stddev_pop_order_by:{
-		created_at:"order_by"
+		created_at:"order_by",
+		expires_at:"order_by"
 	},
 	leaveamessage_Message_stddev_samp_order_by:{
-		created_at:"order_by"
+		created_at:"order_by",
+		expires_at:"order_by"
 	},
 	leaveamessage_Message_stream_cursor_input:{
 		initial_value:"leaveamessage_Message_stream_cursor_value_input",
@@ -1474,12 +1489,14 @@ export const AllTypesProps: Record<string,any> = {
 	leaveamessage_Message_stream_cursor_value_input:{
 		author_id:"uuid",
 		created_at:"bigint",
+		expires_at:"bigint",
 		id:"uuid",
 		location:"geography",
-		recipient_id:"uuid"
+		receiver_id:"uuid"
 	},
 	leaveamessage_Message_sum_order_by:{
-		created_at:"order_by"
+		created_at:"order_by",
+		expires_at:"order_by"
 	},
 	leaveamessage_Message_update_column: "enum" as const,
 	leaveamessage_Message_updates:{
@@ -1488,13 +1505,16 @@ export const AllTypesProps: Record<string,any> = {
 		where:"leaveamessage_Message_bool_exp"
 	},
 	leaveamessage_Message_var_pop_order_by:{
-		created_at:"order_by"
+		created_at:"order_by",
+		expires_at:"order_by"
 	},
 	leaveamessage_Message_var_samp_order_by:{
-		created_at:"order_by"
+		created_at:"order_by",
+		expires_at:"order_by"
 	},
 	leaveamessage_Message_variance_order_by:{
-		created_at:"order_by"
+		created_at:"order_by",
+		expires_at:"order_by"
 	},
 	mutation_root:{
 		delete_bighead_Accessory:{
@@ -5948,9 +5968,11 @@ export const ReturnTypes: Record<string,any> = {
 		Human:"leaveamessage_Human",
 		author_id:"uuid",
 		created_at:"bigint",
+		expires_at:"bigint",
 		id:"uuid",
+		iv:"String",
 		location:"geography",
-		recipient_id:"uuid",
+		receiver_id:"uuid",
 		text:"String"
 	},
 	leaveamessage_Message_aggregate:{
@@ -5971,20 +5993,25 @@ export const ReturnTypes: Record<string,any> = {
 		variance:"leaveamessage_Message_variance_fields"
 	},
 	leaveamessage_Message_avg_fields:{
-		created_at:"Float"
+		created_at:"Float",
+		expires_at:"Float"
 	},
 	leaveamessage_Message_max_fields:{
 		author_id:"uuid",
 		created_at:"bigint",
+		expires_at:"bigint",
 		id:"uuid",
-		recipient_id:"uuid",
+		iv:"String",
+		receiver_id:"uuid",
 		text:"String"
 	},
 	leaveamessage_Message_min_fields:{
 		author_id:"uuid",
 		created_at:"bigint",
+		expires_at:"bigint",
 		id:"uuid",
-		recipient_id:"uuid",
+		iv:"String",
+		receiver_id:"uuid",
 		text:"String"
 	},
 	leaveamessage_Message_mutation_response:{
@@ -5992,25 +6019,32 @@ export const ReturnTypes: Record<string,any> = {
 		returning:"leaveamessage_Message"
 	},
 	leaveamessage_Message_stddev_fields:{
-		created_at:"Float"
+		created_at:"Float",
+		expires_at:"Float"
 	},
 	leaveamessage_Message_stddev_pop_fields:{
-		created_at:"Float"
+		created_at:"Float",
+		expires_at:"Float"
 	},
 	leaveamessage_Message_stddev_samp_fields:{
-		created_at:"Float"
+		created_at:"Float",
+		expires_at:"Float"
 	},
 	leaveamessage_Message_sum_fields:{
-		created_at:"bigint"
+		created_at:"bigint",
+		expires_at:"bigint"
 	},
 	leaveamessage_Message_var_pop_fields:{
-		created_at:"Float"
+		created_at:"Float",
+		expires_at:"Float"
 	},
 	leaveamessage_Message_var_samp_fields:{
-		created_at:"Float"
+		created_at:"Float",
+		expires_at:"Float"
 	},
 	leaveamessage_Message_variance_fields:{
-		created_at:"Float"
+		created_at:"Float",
+		expires_at:"Float"
 	},
 	mutation_root:{
 		delete_bighead_Accessory:"bighead_Accessory_mutation_response",

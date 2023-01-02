@@ -32,93 +32,34 @@
       <van-cell v-if="coords?.longitude" title="Longitude:">
         {{ coords.longitude }}
       </van-cell>
-      <van-cell v-if="coords?.altitude" title="Altitude:">{{
-        coords.altitude
-      }}</van-cell>
-      <van-cell v-if="coords?.heading" title="Heading:">{{
-        coords.heading
-      }}</van-cell>
-      <van-cell v-if="coords?.speed" title="Speed:">{{
-        coords.speed
-      }}</van-cell>
-      <van-cell v-if="coords?.accuracy" title="Accuracy:">{{
-        coords.accuracy
-      }}</van-cell>
+      <van-cell v-if="coords?.altitude" title="Altitude:">
+        {{ coords.altitude }}
+      </van-cell>
+      <van-cell v-if="coords?.heading" title="Heading:">
+        {{ coords.heading }}
+      </van-cell>
+      <van-cell v-if="coords?.speed" title="Speed:">
+        {{ coords.speed }}
+      </van-cell>
+      <van-cell v-if="coords?.accuracy" title="Accuracy:">
+        {{ coords.accuracy }}
+      </van-cell>
       <van-cell v-if="coords?.altitudeAccuracy" title="Altitude Accuracy:">
         {{ coords.altitudeAccuracy }}
       </van-cell>
-      <van-cell v-if="locTimestamp" title="Recorded at:">{{
-        locTimestamp
-      }}</van-cell>
+      <van-cell v-if="locTimestamp" title="Recorded at:">
+        {{ locTimestamp }}
+      </van-cell>
     </div>
   </van-cell-group>
-  <van-divider />
-  <van-cell-group title="Leave a message:" round>
-    <van-cell
-      :title="`Private Message ${private_message ? '🔒' : '🔓'}`"
-      :border="false"
-    >
-      <template #right-icon>
-        <van-switch v-model="private_message"></van-switch>
-      </template>
-    </van-cell>
-    <van-checkbox-group
-      v-show="private_message && LamHuman.all().length > 0"
-      direction="horizontal"
-      v-model="private_message_checked"
-      style="
-        margin-inline: 1rem;
-        border-bottom: #3a3a3c 1px solid;
-        padding-bottom: 0.5rem;
-      "
-    >
-      <van-checkbox
-        v-for="human in LamHuman.all()"
-        :key="human.id"
-        :name="human.id"
-      >
-        {{ human.name }}
-      </van-checkbox>
-    </van-checkbox-group>
-    <van-row
-      justify="center"
-      v-show="private_message && LamHuman.all().length === 0"
-    >
-      <span style="color: gray; font-size: smaller">
-        <i>No public keys on keychain</i>
-      </span>
-    </van-row>
-    <van-form>
-      <van-field
-        :disabled="loadingMsgSend"
-        label-align="top"
-        colon
-        v-model="message"
-        type="textarea"
-        autosize
-        rows="2"
-        placeholder="What is happening around you? (message)"
-      ></van-field>
-    </van-form>
-    <van-row justify="center">
-      <van-button
-        loading-text="Saving message"
-        :loading="loadingMsgSend"
-        type="primary"
-        v-show="message"
-        native-type="submit"
-        @click="sendMessage"
-        block
-      >
-        Leave your message
-      </van-button>
-    </van-row>
-  </van-cell-group>
-  <van-divider />
-  <!--    v-model="loadingGetMessages"-->
-  <!--  <van-pull-refresh loading-text="Loading messages" @refresh="getMessages">-->
+
+  <send-message
+    v-if="hasLocation"
+    :coords="coords"
+    @sended="(m:Message) =>  messages.push(m)"
+  />
   <van-pull-refresh
-    @refresh="handleLocationPermissionChange(true)"
+    @refresh="getMessages(coords.longitude, coords.latitude)"
     loading-text="Checking messages in this area"
     pulling-text="Pull down to check messages in this area"
     success-text="Refreshed"
@@ -137,8 +78,7 @@
       >
         <template #title>
           {{ message.text }}
-        </template>
-        <template #value>
+          <br />
           <span style="font-size: smaller">
             By {{ message.Human.name }} {{ timesince(message.created_at) }}
           </span>
@@ -152,17 +92,6 @@
       <i>No messages yet around here</i>
     </van-cell>
   </van-pull-refresh>
-
-  <!--    <van-button @click="getMessages" :loading="loadingGetMessages">-->
-  <!--      refresh messages-->
-  <!--    </van-button>-->
-  <!--  <van-button-->
-  <!--    @click="handleLocationPermissionChange(true)"-->
-  <!--    :loading="loadingLocation"-->
-  <!--  >-->
-  <!--    refresh location-->
-  <!--  </van-button>-->
-  <!--  </van-pull-refresh>-->
   <div id="map" ref="map"></div>
 </template>
 
@@ -170,11 +99,9 @@
 import { computed, ref } from "@vue/reactivity";
 import { is_error, NotSupported } from "@/utils/NamedError";
 import { showNotify } from "vant";
-import { z } from "zod";
 import { timesince } from "~/utils/time";
-
-const private_message = ref<boolean>(false);
-const private_message_checked = ref<string[]>([]);
+import type { Message } from "~/utils/types.d";
+import { MessagesValidator } from "~/utils/types.d";
 
 const showLocation = ref<boolean>(false);
 const loadingLocation = ref<boolean>(false);
@@ -185,8 +112,6 @@ const locTimestamp = computed(() => location.value?.timestamp);
 const coords = computed(() => location.value?.coords);
 
 const hasLocation = ref<boolean>(false);
-const message = ref<string>("");
-let first = true;
 
 let MAP: google.maps.Map;
 
@@ -279,7 +204,7 @@ async function handleLocationPermissionChange(value: boolean) {
   }
   loadingLocation.value = false;
 }
-const loadingMsgSend = ref<boolean>(false);
+
 const router = useRouter();
 
 const hastokenCookie = useCookie("has-token");
@@ -289,111 +214,37 @@ onBeforeMount(async () => {
   }
 });
 
-const Me = useMe();
-async function sendMessage() {
-  console.log(location.value);
-  loadingMsgSend.value = true;
-
-  console.log("sending message", private_message_checked.value);
-
-  if (private_message.value && private_message_checked.value.length === 0) {
-    showNotify({
-      message:
-        "You need to select at least one person to send a private message to",
-      type: "warning",
-    });
-    loadingMsgSend.value = false;
-    return;
-  }
-  // private message
-  else if (private_message.value && private_message_checked.value.length > 0) {
-    showNotify({
-      message: "Send message to " + private_message_checked.value.join(", "),
-      type: "success",
-    });
-
-    const message_p = await Me.sendPrivateMessages(
-      message.value,
-      {
-        lati: location.value?.coords.latitude,
-        long: location.value?.coords.longitude,
-      },
-      private_message_checked.value
-    );
-    console.log(message_p)
-
-    loadingMsgSend.value = false;
-    return;
-    // public message
-  } else {
-    try {
-      const r = await $fetch("/api/message", {
-        method: "POST",
-        body: JSON.stringify({
-          text: message.value,
-          location: {
-            lati: coords.value?.latitude,
-            long: coords.value?.longitude,
-          },
-        }),
-      });
-      showNotify({
-        message: r?.message ?? "Message sent",
-        type: "success",
-      });
-      message.value = "";
-    } catch {
-      showNotify({
-        message: `Something went wrong while saving your message, try again`,
-        type: "danger",
-      });
-    } finally {
-      loadingMsgSend.value = false;
-    }
-  }
-  await getMessages();
-}
-
-const messageValidator = z.object({
-  id: z.string().uuid(),
-  text: z.string().min(1).max(1000),
-  location: z.object({
-    type: z.literal("Point"),
-    coordinates: z.array(z.number().min(-200).max(200)),
-  }),
-  created_at: z.number().int(),
-  Human: z.object({
-    name: z.string(),
-    id: z.string(),
-    verified: z.boolean(),
-  }),
-});
-const MessagesValidator = z.array(messageValidator);
-type Message = z.infer<typeof messageValidator>;
-
-const messages = reactive<Message[]>([]);
-
 const loadingGetMessages = ref<boolean>(false);
 
-async function getMessages() {
+const messages = reactive<Message[]>([]);
+const Me = useMe();
+
+async function getMessages(longitude: number, latitude: number) {
   loadingGetMessages.value = true;
   try {
     const messagesResponse = await $fetch("/api/message", {
       method: "GET",
       query: {
-        lati: location.value?.coords.latitude,
-        long: location.value?.coords.longitude,
+        latitude,
+        longitude,
       },
     });
+    if ("error" in messagesResponse) {
+      throw new Error(messagesResponse.error);
+    }
     const messages_result = MessagesValidator.parse(messagesResponse);
+    const decrypted_messages = await Me.decryptMessages(messages_result);
+
     messages.length = 0;
-    messages.push(...messages_result);
+
+    messages.push(...decrypted_messages);
     // if (first) {
-    first = false;
-    MAP = await createMap(
-      location.value?.coords.latitude,
-      location.value?.coords.longitude
-    );
+
+    if (!location.value) {
+      throw new Error("Location is not set");
+    }
+
+    MAP = await createMap(latitude, longitude);
     console.log("map created", MAP);
     // }
     addMarkers(MAP, messages);
@@ -421,7 +272,11 @@ watch(location, async (new_location, old_location) => {
     ) {
       console.log(6);
       console.log("location changed");
-      await getMessages();
+      await getMessages(
+        new_location.coords.longitude,
+        new_location.coords.latitude
+      );
+      console.log("Got messages");
     }
   } finally {
     loadingGetMessages.value = false;
@@ -430,12 +285,11 @@ watch(location, async (new_location, old_location) => {
 
 import * as pkgmaps from "@googlemaps/js-api-loader";
 import { useCookie } from "#app";
-import { useRepo } from "pinia-orm";
-import LeaveAMessage_Human from "~/stores/models/Human";
+import SendMessage from "~/components/sendMessage.vue";
 import { useMe } from "~/stores/me";
 const { Loader } = pkgmaps;
 
-async function createMap(lati: number, long: number) {
+async function createMap(latitude: number, longitude: number) {
   console.log("mounted", process.client);
   // if (process.client) {
   const loader = new Loader({
@@ -450,7 +304,7 @@ async function createMap(lati: number, long: number) {
 
   await loader.load();
   MAP = new google.maps.Map(document.getElementById("map") as HTMLElement, {
-    center: { lat: lati, lng: long },
+    center: { lat: latitude, lng: longitude },
     zoom: 15,
   });
 
@@ -477,14 +331,7 @@ function addMarkers(map: google.map.Map, messages: Message[]) {
       infoWindow.open(marker.getMap(), marker);
     });
   });
-
-  // const marker = new google.maps.Marker({
-  //   position: uluru,
-  //   map: map,
-  // });
 }
-
-const LamHuman = useRepo(LeaveAMessage_Human);
 </script>
 
 <style scoped>

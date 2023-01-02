@@ -1,29 +1,17 @@
 import { defineEventHandler, readBody } from "h3";
-import {
-  make_error_json_response,
-  make_json_response,
-} from "~/server/utils/response";
 import { z } from "zod";
 import * as jose from "jose";
 import { defaultServerChain } from "~/server/utils/defaultServerChain.server";
-import { JWTVerifyResult } from "jose";
+
+import { utcsec } from "~/utils/time";
 
 const inputvalidator = z.object({
   text: z.string(),
-  location: z.object({
-    lati: z.number(),
-    long: z.number(),
+  coords: z.object({
+    latitude: z.number(),
+    longitude: z.number(),
   }),
 });
-
-const alg = "EdDSA" as const;
-const publickey = await jose.importSPKI(
-  `-----BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEA2B5OP38/BffdaTblKAoVVV/U2NxMJLzUoRLI73mkvjM=
------END PUBLIC KEY-----
-`,
-  alg
-);
 
 const tokenParser = z.object({
   iat: z.number(),
@@ -35,72 +23,70 @@ const tokenParser = z.object({
 type JWTTokenPayload = z.infer<typeof tokenParser>;
 
 export default defineEventHandler(async (event) => {
-  const cookies = parseCookies(event);
-  if (!("token" in cookies)) {
-    event.node.res.statusCode = 400;
-    return "No token cookie";
-  }
-
-  const token = cookies.token;
-  let verify_result: JWTVerifyResult;
-  try {
-    verify_result = await jose.jwtVerify(token, publickey, {
-      algorithms: [alg],
-      issuer: "leaveamessage.app",
-    });
-  } catch (e) {
-    console.error(e);
+  if (!event.context.authenticated) {
     event.node.res.statusCode = 401;
-    return "Invalid token";
+    return { error: event.context.notauthenticatedreason as string };
   }
 
-  const jwt_payload: JWTTokenPayload = tokenParser.parse(verify_result.payload);
-  const human_id = jwt_payload.aud;
+  const human_id = event.context.human_id;
 
   const body = await readBody(event);
   if (!(typeof body === "object")) {
     event.node.res.statusCode = 400;
-    return make_error_json_response("Could not parse body as json");
+    return { error: "Could not parse body as json" as const };
   }
 
   if (!("text" in body)) {
     event.node.res.statusCode = 400;
-    return make_error_json_response(
-      "Required text parameter missing from request body"
-    );
+    return {
+      error: "Required text parameter missing from request body" as const,
+    };
   }
-  if (!("location" in body)) {
+  if (!("coords" in body)) {
     event.node.res.statusCode = 400;
-    return make_error_json_response(
-      "Required location parameter missing from request body"
-    );
+    return {
+      error: "Required coords parameter missing from request body" as const,
+    };
   }
-  if (!("lati" in body.location)) {
+  if (!("latitude" in body.coords)) {
     event.node.res.statusCode = 400;
-    return make_error_json_response(
-      "Required lati parameter missing from request body.location"
-    );
+    return {
+      error:
+        "Required latitude parameter missing from request body.coords" as const,
+    };
   }
-  if (!("long" in body.location)) {
+  if (!("longitude" in body.coords)) {
     event.node.res.statusCode = 400;
-    return make_error_json_response(
-      "Required long parameter missing from request body.location"
-    );
+    return {
+      error:
+        "Required longitude parameter missing from request body.coords" as const,
+    };
   }
 
   // its encrypted if we have BOTH iv and receiver_id
   if ("receiver_id" in body && !("iv" in body)) {
     event.node.res.statusCode = 400;
-    return make_error_json_response("Reciever id was provided without an iv");
+    return { error: "Receiver id was provided without an iv" as const };
   }
   if (!("receiver_id" in body) && "iv" in body) {
     event.node.res.statusCode = 400;
-    return make_error_json_response(
-      "IV parameter was provided wihout reciever_id"
-    );
+    return { error: "IV parameter was provided without receiver_id" as const };
   }
 
-  console.log(body);
+  if ("expires_at" in body) {
+    if (typeof body.expires_at !== "number") {
+      event.node.res.statusCode = 400;
+      return {
+        error: "expires_at parameter was provided but not as number" as const,
+      };
+    }
+    if (body.expires_at < utcsec()) {
+      event.node.res.statusCode = 422;
+      return {
+        error: "You can not send messages in the past" as const,
+      };
+    }
+  }
 
   const message = inputvalidator.parse(body);
 
@@ -111,11 +97,12 @@ export default defineEventHandler(async (event) => {
           author_id: human_id,
           location: JSON.stringify({
             type: "POINT",
-            coordinates: [body.location.lati, body.location.long],
+            coordinates: [message.coords.latitude, message.coords.longitude],
           }),
-          text: body.text,
+          text: message.text,
           iv: body.iv,
           receiver_id: body.receiver_id,
+          expires_at: body.expires_at,
         },
       },
       {
@@ -131,9 +118,9 @@ export default defineEventHandler(async (event) => {
     const response = z
       .object({ id: z.string().uuid() })
       .parse(r.insert_leaveamessage_Message_one);
-    return { message: "Message saved!", id: response.id };
+    return { message: "Message saved!" as const, id: response.id };
   } catch (e) {
     event.node.res.statusCode = 500;
-    return { message: "Could not save message" };
+    return { error: "Could not save message" };
   }
 });

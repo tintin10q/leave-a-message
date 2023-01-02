@@ -3566,10 +3566,12 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	Human?:ValueTypes["leaveamessage_Human"],
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	iv?:boolean | `@${string}`,
 	location?:boolean | `@${string}`,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?:boolean | `@${string}`,
+	receiver_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -3626,11 +3628,13 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	/** aggregate avg on columns */
 ["leaveamessage_Message_avg_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by avg() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_avg_order_by"]: {
-	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** Boolean expression to filter rows from the table "leaveamessage.Message". All fields are combined with a logical 'AND'. */
 ["leaveamessage_Message_bool_exp"]: {
@@ -3640,35 +3644,42 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	_or?: Array<ValueTypes["leaveamessage_Message_bool_exp"]> | undefined | null | Variable<any, string>,
 	author_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
+	iv?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
 	location?: ValueTypes["geography_comparison_exp"] | undefined | null | Variable<any, string>,
-	recipient_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
+	receiver_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
 	text?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>
 };
 	/** unique or primary key constraints on table "leaveamessage.Message" */
 ["leaveamessage_Message_constraint"]:leaveamessage_Message_constraint;
 	/** input type for incrementing numeric columns in table "leaveamessage.Message" */
 ["leaveamessage_Message_inc_input"]: {
-	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
+	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
 };
 	/** input type for inserting data into table "leaveamessage.Message" */
 ["leaveamessage_Message_insert_input"]: {
 	Human?: ValueTypes["leaveamessage_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
 	author_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	iv?: string | undefined | null | Variable<any, string>,
 	location?: ValueTypes["geography"] | undefined | null | Variable<any, string>,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	receiver_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	text?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate max on columns */
 ["leaveamessage_Message_max_fields"]: AliasType<{
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	iv?:boolean | `@${string}`,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?:boolean | `@${string}`,
+	receiver_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -3676,18 +3687,22 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 ["leaveamessage_Message_max_order_by"]: {
 	author_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	iv?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	receiver_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	text?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate min on columns */
 ["leaveamessage_Message_min_fields"]: AliasType<{
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	iv?:boolean | `@${string}`,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?:boolean | `@${string}`,
+	receiver_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -3695,9 +3710,11 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 ["leaveamessage_Message_min_order_by"]: {
 	author_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	iv?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	receiver_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	text?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** response of any mutation on the table "leaveamessage.Message" */
@@ -3719,9 +3736,11 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	Human?: ValueTypes["leaveamessage_Human_order_by"] | undefined | null | Variable<any, string>,
 	author_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	iv?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	location?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	recipient_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	receiver_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	text?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** primary key columns input for table: leaveamessage.Message */
@@ -3734,38 +3753,46 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 ["leaveamessage_Message_set_input"]: {
 	author_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	iv?: string | undefined | null | Variable<any, string>,
 	location?: ValueTypes["geography"] | undefined | null | Variable<any, string>,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	receiver_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	text?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev on columns */
 ["leaveamessage_Message_stddev_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_stddev_order_by"]: {
-	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev_pop on columns */
 ["leaveamessage_Message_stddev_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev_pop() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_stddev_pop_order_by"]: {
-	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev_samp on columns */
 ["leaveamessage_Message_stddev_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev_samp() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_stddev_samp_order_by"]: {
-	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** Streaming cursor of the table "leaveamessage_Message" */
 ["leaveamessage_Message_stream_cursor_input"]: {
@@ -3778,20 +3805,24 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 ["leaveamessage_Message_stream_cursor_value_input"]: {
 	author_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	iv?: string | undefined | null | Variable<any, string>,
 	location?: ValueTypes["geography"] | undefined | null | Variable<any, string>,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	receiver_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	text?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate sum on columns */
 ["leaveamessage_Message_sum_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by sum() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_sum_order_by"]: {
-	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** update columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_update_column"]:leaveamessage_Message_update_column;
@@ -3805,29 +3836,35 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	/** aggregate var_pop on columns */
 ["leaveamessage_Message_var_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by var_pop() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_var_pop_order_by"]: {
-	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate var_samp on columns */
 ["leaveamessage_Message_var_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by var_samp() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_var_samp_order_by"]: {
-	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate variance on columns */
 ["leaveamessage_Message_variance_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by variance() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_variance_order_by"]: {
-	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	expires_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** mutation root */
 ["mutation_root"]: AliasType<{
@@ -12001,10 +12038,12 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	Human?:ResolverInputTypes["leaveamessage_Human"],
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	iv?:boolean | `@${string}`,
 	location?:boolean | `@${string}`,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?:boolean | `@${string}`,
+	receiver_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -12061,11 +12100,13 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	/** aggregate avg on columns */
 ["leaveamessage_Message_avg_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by avg() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_avg_order_by"]: {
-	created_at?: ResolverInputTypes["order_by"] | undefined | null
+	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	expires_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** Boolean expression to filter rows from the table "leaveamessage.Message". All fields are combined with a logical 'AND'. */
 ["leaveamessage_Message_bool_exp"]: {
@@ -12075,35 +12116,42 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	_or?: Array<ResolverInputTypes["leaveamessage_Message_bool_exp"]> | undefined | null,
 	author_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
 	created_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null,
+	expires_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null,
 	id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
+	iv?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
 	location?: ResolverInputTypes["geography_comparison_exp"] | undefined | null,
-	recipient_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
+	receiver_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
 	text?: ResolverInputTypes["String_comparison_exp"] | undefined | null
 };
 	/** unique or primary key constraints on table "leaveamessage.Message" */
 ["leaveamessage_Message_constraint"]:leaveamessage_Message_constraint;
 	/** input type for incrementing numeric columns in table "leaveamessage.Message" */
 ["leaveamessage_Message_inc_input"]: {
-	created_at?: ResolverInputTypes["bigint"] | undefined | null
+	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	expires_at?: ResolverInputTypes["bigint"] | undefined | null
 };
 	/** input type for inserting data into table "leaveamessage.Message" */
 ["leaveamessage_Message_insert_input"]: {
 	Human?: ResolverInputTypes["leaveamessage_Human_obj_rel_insert_input"] | undefined | null,
 	author_id?: ResolverInputTypes["uuid"] | undefined | null,
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	expires_at?: ResolverInputTypes["bigint"] | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
+	iv?: string | undefined | null,
 	location?: ResolverInputTypes["geography"] | undefined | null,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ResolverInputTypes["uuid"] | undefined | null,
+	receiver_id?: ResolverInputTypes["uuid"] | undefined | null,
 	text?: string | undefined | null
 };
 	/** aggregate max on columns */
 ["leaveamessage_Message_max_fields"]: AliasType<{
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	iv?:boolean | `@${string}`,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?:boolean | `@${string}`,
+	receiver_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -12111,18 +12159,22 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 ["leaveamessage_Message_max_order_by"]: {
 	author_id?: ResolverInputTypes["order_by"] | undefined | null,
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	expires_at?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
+	iv?: ResolverInputTypes["order_by"] | undefined | null,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ResolverInputTypes["order_by"] | undefined | null,
+	receiver_id?: ResolverInputTypes["order_by"] | undefined | null,
 	text?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate min on columns */
 ["leaveamessage_Message_min_fields"]: AliasType<{
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	iv?:boolean | `@${string}`,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?:boolean | `@${string}`,
+	receiver_id?:boolean | `@${string}`,
 	text?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -12130,9 +12182,11 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 ["leaveamessage_Message_min_order_by"]: {
 	author_id?: ResolverInputTypes["order_by"] | undefined | null,
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	expires_at?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
+	iv?: ResolverInputTypes["order_by"] | undefined | null,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ResolverInputTypes["order_by"] | undefined | null,
+	receiver_id?: ResolverInputTypes["order_by"] | undefined | null,
 	text?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** response of any mutation on the table "leaveamessage.Message" */
@@ -12154,9 +12208,11 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	Human?: ResolverInputTypes["leaveamessage_Human_order_by"] | undefined | null,
 	author_id?: ResolverInputTypes["order_by"] | undefined | null,
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	expires_at?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
+	iv?: ResolverInputTypes["order_by"] | undefined | null,
 	location?: ResolverInputTypes["order_by"] | undefined | null,
-	recipient_id?: ResolverInputTypes["order_by"] | undefined | null,
+	receiver_id?: ResolverInputTypes["order_by"] | undefined | null,
 	text?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** primary key columns input for table: leaveamessage.Message */
@@ -12169,38 +12225,46 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 ["leaveamessage_Message_set_input"]: {
 	author_id?: ResolverInputTypes["uuid"] | undefined | null,
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	expires_at?: ResolverInputTypes["bigint"] | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
+	iv?: string | undefined | null,
 	location?: ResolverInputTypes["geography"] | undefined | null,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ResolverInputTypes["uuid"] | undefined | null,
+	receiver_id?: ResolverInputTypes["uuid"] | undefined | null,
 	text?: string | undefined | null
 };
 	/** aggregate stddev on columns */
 ["leaveamessage_Message_stddev_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_stddev_order_by"]: {
-	created_at?: ResolverInputTypes["order_by"] | undefined | null
+	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	expires_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate stddev_pop on columns */
 ["leaveamessage_Message_stddev_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev_pop() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_stddev_pop_order_by"]: {
-	created_at?: ResolverInputTypes["order_by"] | undefined | null
+	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	expires_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate stddev_samp on columns */
 ["leaveamessage_Message_stddev_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev_samp() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_stddev_samp_order_by"]: {
-	created_at?: ResolverInputTypes["order_by"] | undefined | null
+	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	expires_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** Streaming cursor of the table "leaveamessage_Message" */
 ["leaveamessage_Message_stream_cursor_input"]: {
@@ -12213,20 +12277,24 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 ["leaveamessage_Message_stream_cursor_value_input"]: {
 	author_id?: ResolverInputTypes["uuid"] | undefined | null,
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	expires_at?: ResolverInputTypes["bigint"] | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
+	iv?: string | undefined | null,
 	location?: ResolverInputTypes["geography"] | undefined | null,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ResolverInputTypes["uuid"] | undefined | null,
+	receiver_id?: ResolverInputTypes["uuid"] | undefined | null,
 	text?: string | undefined | null
 };
 	/** aggregate sum on columns */
 ["leaveamessage_Message_sum_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by sum() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_sum_order_by"]: {
-	created_at?: ResolverInputTypes["order_by"] | undefined | null
+	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	expires_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** update columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_update_column"]:leaveamessage_Message_update_column;
@@ -12240,29 +12308,35 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	/** aggregate var_pop on columns */
 ["leaveamessage_Message_var_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by var_pop() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_var_pop_order_by"]: {
-	created_at?: ResolverInputTypes["order_by"] | undefined | null
+	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	expires_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate var_samp on columns */
 ["leaveamessage_Message_var_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by var_samp() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_var_samp_order_by"]: {
-	created_at?: ResolverInputTypes["order_by"] | undefined | null
+	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	expires_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate variance on columns */
 ["leaveamessage_Message_variance_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by variance() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_variance_order_by"]: {
-	created_at?: ResolverInputTypes["order_by"] | undefined | null
+	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	expires_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** mutation root */
 ["mutation_root"]: AliasType<{
@@ -20199,10 +20273,12 @@ export type ModelTypes = {
 	Human: ModelTypes["leaveamessage_Human"],
 	author_id: ModelTypes["uuid"],
 	created_at: ModelTypes["bigint"],
+	expires_at?: ModelTypes["bigint"] | undefined,
 	id: ModelTypes["uuid"],
+	iv?: string | undefined,
 	location: ModelTypes["geography"],
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ModelTypes["uuid"] | undefined,
+	receiver_id?: ModelTypes["uuid"] | undefined,
 	text: string
 };
 	/** aggregated selection of "leaveamessage.Message" */
@@ -20255,11 +20331,13 @@ export type ModelTypes = {
 };
 	/** aggregate avg on columns */
 ["leaveamessage_Message_avg_fields"]: {
-		created_at?: number | undefined
+		created_at?: number | undefined,
+	expires_at?: number | undefined
 };
 	/** order by avg() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_avg_order_by"]: {
-	created_at?: ModelTypes["order_by"] | undefined
+	created_at?: ModelTypes["order_by"] | undefined,
+	expires_at?: ModelTypes["order_by"] | undefined
 };
 	/** Boolean expression to filter rows from the table "leaveamessage.Message". All fields are combined with a logical 'AND'. */
 ["leaveamessage_Message_bool_exp"]: {
@@ -20269,61 +20347,74 @@ export type ModelTypes = {
 	_or?: Array<ModelTypes["leaveamessage_Message_bool_exp"]> | undefined,
 	author_id?: ModelTypes["uuid_comparison_exp"] | undefined,
 	created_at?: ModelTypes["bigint_comparison_exp"] | undefined,
+	expires_at?: ModelTypes["bigint_comparison_exp"] | undefined,
 	id?: ModelTypes["uuid_comparison_exp"] | undefined,
+	iv?: ModelTypes["String_comparison_exp"] | undefined,
 	location?: ModelTypes["geography_comparison_exp"] | undefined,
-	recipient_id?: ModelTypes["uuid_comparison_exp"] | undefined,
+	receiver_id?: ModelTypes["uuid_comparison_exp"] | undefined,
 	text?: ModelTypes["String_comparison_exp"] | undefined
 };
 	["leaveamessage_Message_constraint"]:leaveamessage_Message_constraint;
 	/** input type for incrementing numeric columns in table "leaveamessage.Message" */
 ["leaveamessage_Message_inc_input"]: {
-	created_at?: ModelTypes["bigint"] | undefined
+	created_at?: ModelTypes["bigint"] | undefined,
+	expires_at?: ModelTypes["bigint"] | undefined
 };
 	/** input type for inserting data into table "leaveamessage.Message" */
 ["leaveamessage_Message_insert_input"]: {
 	Human?: ModelTypes["leaveamessage_Human_obj_rel_insert_input"] | undefined,
 	author_id?: ModelTypes["uuid"] | undefined,
 	created_at?: ModelTypes["bigint"] | undefined,
+	expires_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	iv?: string | undefined,
 	location?: ModelTypes["geography"] | undefined,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ModelTypes["uuid"] | undefined,
+	receiver_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** aggregate max on columns */
 ["leaveamessage_Message_max_fields"]: {
 		author_id?: ModelTypes["uuid"] | undefined,
 	created_at?: ModelTypes["bigint"] | undefined,
+	expires_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	iv?: string | undefined,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ModelTypes["uuid"] | undefined,
+	receiver_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** order by max() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_max_order_by"]: {
 	author_id?: ModelTypes["order_by"] | undefined,
 	created_at?: ModelTypes["order_by"] | undefined,
+	expires_at?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
+	iv?: ModelTypes["order_by"] | undefined,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ModelTypes["order_by"] | undefined,
+	receiver_id?: ModelTypes["order_by"] | undefined,
 	text?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate min on columns */
 ["leaveamessage_Message_min_fields"]: {
 		author_id?: ModelTypes["uuid"] | undefined,
 	created_at?: ModelTypes["bigint"] | undefined,
+	expires_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	iv?: string | undefined,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ModelTypes["uuid"] | undefined,
+	receiver_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** order by min() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_min_order_by"]: {
 	author_id?: ModelTypes["order_by"] | undefined,
 	created_at?: ModelTypes["order_by"] | undefined,
+	expires_at?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
+	iv?: ModelTypes["order_by"] | undefined,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ModelTypes["order_by"] | undefined,
+	receiver_id?: ModelTypes["order_by"] | undefined,
 	text?: ModelTypes["order_by"] | undefined
 };
 	/** response of any mutation on the table "leaveamessage.Message" */
@@ -20344,9 +20435,11 @@ export type ModelTypes = {
 	Human?: ModelTypes["leaveamessage_Human_order_by"] | undefined,
 	author_id?: ModelTypes["order_by"] | undefined,
 	created_at?: ModelTypes["order_by"] | undefined,
+	expires_at?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
+	iv?: ModelTypes["order_by"] | undefined,
 	location?: ModelTypes["order_by"] | undefined,
-	recipient_id?: ModelTypes["order_by"] | undefined,
+	receiver_id?: ModelTypes["order_by"] | undefined,
 	text?: ModelTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: leaveamessage.Message */
@@ -20358,35 +20451,43 @@ export type ModelTypes = {
 ["leaveamessage_Message_set_input"]: {
 	author_id?: ModelTypes["uuid"] | undefined,
 	created_at?: ModelTypes["bigint"] | undefined,
+	expires_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	iv?: string | undefined,
 	location?: ModelTypes["geography"] | undefined,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ModelTypes["uuid"] | undefined,
+	receiver_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** aggregate stddev on columns */
 ["leaveamessage_Message_stddev_fields"]: {
-		created_at?: number | undefined
+		created_at?: number | undefined,
+	expires_at?: number | undefined
 };
 	/** order by stddev() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_stddev_order_by"]: {
-	created_at?: ModelTypes["order_by"] | undefined
+	created_at?: ModelTypes["order_by"] | undefined,
+	expires_at?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate stddev_pop on columns */
 ["leaveamessage_Message_stddev_pop_fields"]: {
-		created_at?: number | undefined
+		created_at?: number | undefined,
+	expires_at?: number | undefined
 };
 	/** order by stddev_pop() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_stddev_pop_order_by"]: {
-	created_at?: ModelTypes["order_by"] | undefined
+	created_at?: ModelTypes["order_by"] | undefined,
+	expires_at?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate stddev_samp on columns */
 ["leaveamessage_Message_stddev_samp_fields"]: {
-		created_at?: number | undefined
+		created_at?: number | undefined,
+	expires_at?: number | undefined
 };
 	/** order by stddev_samp() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_stddev_samp_order_by"]: {
-	created_at?: ModelTypes["order_by"] | undefined
+	created_at?: ModelTypes["order_by"] | undefined,
+	expires_at?: ModelTypes["order_by"] | undefined
 };
 	/** Streaming cursor of the table "leaveamessage_Message" */
 ["leaveamessage_Message_stream_cursor_input"]: {
@@ -20399,19 +20500,23 @@ export type ModelTypes = {
 ["leaveamessage_Message_stream_cursor_value_input"]: {
 	author_id?: ModelTypes["uuid"] | undefined,
 	created_at?: ModelTypes["bigint"] | undefined,
+	expires_at?: ModelTypes["bigint"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	iv?: string | undefined,
 	location?: ModelTypes["geography"] | undefined,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: ModelTypes["uuid"] | undefined,
+	receiver_id?: ModelTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** aggregate sum on columns */
 ["leaveamessage_Message_sum_fields"]: {
-		created_at?: ModelTypes["bigint"] | undefined
+		created_at?: ModelTypes["bigint"] | undefined,
+	expires_at?: ModelTypes["bigint"] | undefined
 };
 	/** order by sum() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_sum_order_by"]: {
-	created_at?: ModelTypes["order_by"] | undefined
+	created_at?: ModelTypes["order_by"] | undefined,
+	expires_at?: ModelTypes["order_by"] | undefined
 };
 	["leaveamessage_Message_update_column"]:leaveamessage_Message_update_column;
 	["leaveamessage_Message_updates"]: {
@@ -20423,27 +20528,33 @@ export type ModelTypes = {
 };
 	/** aggregate var_pop on columns */
 ["leaveamessage_Message_var_pop_fields"]: {
-		created_at?: number | undefined
+		created_at?: number | undefined,
+	expires_at?: number | undefined
 };
 	/** order by var_pop() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_var_pop_order_by"]: {
-	created_at?: ModelTypes["order_by"] | undefined
+	created_at?: ModelTypes["order_by"] | undefined,
+	expires_at?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate var_samp on columns */
 ["leaveamessage_Message_var_samp_fields"]: {
-		created_at?: number | undefined
+		created_at?: number | undefined,
+	expires_at?: number | undefined
 };
 	/** order by var_samp() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_var_samp_order_by"]: {
-	created_at?: ModelTypes["order_by"] | undefined
+	created_at?: ModelTypes["order_by"] | undefined,
+	expires_at?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate variance on columns */
 ["leaveamessage_Message_variance_fields"]: {
-		created_at?: number | undefined
+		created_at?: number | undefined,
+	expires_at?: number | undefined
 };
 	/** order by variance() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_variance_order_by"]: {
-	created_at?: ModelTypes["order_by"] | undefined
+	created_at?: ModelTypes["order_by"] | undefined,
+	expires_at?: ModelTypes["order_by"] | undefined
 };
 	/** mutation root */
 ["mutation_root"]: {
@@ -27569,10 +27680,12 @@ export type GraphQLTypes = {
 	Human: GraphQLTypes["leaveamessage_Human"],
 	author_id: GraphQLTypes["uuid"],
 	created_at: GraphQLTypes["bigint"],
+	expires_at?: GraphQLTypes["bigint"] | undefined,
 	id: GraphQLTypes["uuid"],
+	iv?: string | undefined,
 	location: GraphQLTypes["geography"],
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: GraphQLTypes["uuid"] | undefined,
+	receiver_id?: GraphQLTypes["uuid"] | undefined,
 	text: string
 };
 	/** aggregated selection of "leaveamessage.Message" */
@@ -27628,11 +27741,13 @@ export type GraphQLTypes = {
 	/** aggregate avg on columns */
 ["leaveamessage_Message_avg_fields"]: {
 	__typename: "leaveamessage_Message_avg_fields",
-	created_at?: number | undefined
+	created_at?: number | undefined,
+	expires_at?: number | undefined
 };
 	/** order by avg() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_avg_order_by"]: {
-		created_at?: GraphQLTypes["order_by"] | undefined
+		created_at?: GraphQLTypes["order_by"] | undefined,
+	expires_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** Boolean expression to filter rows from the table "leaveamessage.Message". All fields are combined with a logical 'AND'. */
 ["leaveamessage_Message_bool_exp"]: {
@@ -27642,26 +27757,31 @@ export type GraphQLTypes = {
 	_or?: Array<GraphQLTypes["leaveamessage_Message_bool_exp"]> | undefined,
 	author_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
 	created_at?: GraphQLTypes["bigint_comparison_exp"] | undefined,
+	expires_at?: GraphQLTypes["bigint_comparison_exp"] | undefined,
 	id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
+	iv?: GraphQLTypes["String_comparison_exp"] | undefined,
 	location?: GraphQLTypes["geography_comparison_exp"] | undefined,
-	recipient_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
+	receiver_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
 	text?: GraphQLTypes["String_comparison_exp"] | undefined
 };
 	/** unique or primary key constraints on table "leaveamessage.Message" */
 ["leaveamessage_Message_constraint"]: leaveamessage_Message_constraint;
 	/** input type for incrementing numeric columns in table "leaveamessage.Message" */
 ["leaveamessage_Message_inc_input"]: {
-		created_at?: GraphQLTypes["bigint"] | undefined
+		created_at?: GraphQLTypes["bigint"] | undefined,
+	expires_at?: GraphQLTypes["bigint"] | undefined
 };
 	/** input type for inserting data into table "leaveamessage.Message" */
 ["leaveamessage_Message_insert_input"]: {
 		Human?: GraphQLTypes["leaveamessage_Human_obj_rel_insert_input"] | undefined,
 	author_id?: GraphQLTypes["uuid"] | undefined,
 	created_at?: GraphQLTypes["bigint"] | undefined,
+	expires_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	iv?: string | undefined,
 	location?: GraphQLTypes["geography"] | undefined,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: GraphQLTypes["uuid"] | undefined,
+	receiver_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** aggregate max on columns */
@@ -27669,18 +27789,22 @@ export type GraphQLTypes = {
 	__typename: "leaveamessage_Message_max_fields",
 	author_id?: GraphQLTypes["uuid"] | undefined,
 	created_at?: GraphQLTypes["bigint"] | undefined,
+	expires_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	iv?: string | undefined,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: GraphQLTypes["uuid"] | undefined,
+	receiver_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** order by max() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_max_order_by"]: {
 		author_id?: GraphQLTypes["order_by"] | undefined,
 	created_at?: GraphQLTypes["order_by"] | undefined,
+	expires_at?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
+	iv?: GraphQLTypes["order_by"] | undefined,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: GraphQLTypes["order_by"] | undefined,
+	receiver_id?: GraphQLTypes["order_by"] | undefined,
 	text?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate min on columns */
@@ -27688,18 +27812,22 @@ export type GraphQLTypes = {
 	__typename: "leaveamessage_Message_min_fields",
 	author_id?: GraphQLTypes["uuid"] | undefined,
 	created_at?: GraphQLTypes["bigint"] | undefined,
+	expires_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	iv?: string | undefined,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: GraphQLTypes["uuid"] | undefined,
+	receiver_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** order by min() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_min_order_by"]: {
 		author_id?: GraphQLTypes["order_by"] | undefined,
 	created_at?: GraphQLTypes["order_by"] | undefined,
+	expires_at?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
+	iv?: GraphQLTypes["order_by"] | undefined,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: GraphQLTypes["order_by"] | undefined,
+	receiver_id?: GraphQLTypes["order_by"] | undefined,
 	text?: GraphQLTypes["order_by"] | undefined
 };
 	/** response of any mutation on the table "leaveamessage.Message" */
@@ -27721,9 +27849,11 @@ export type GraphQLTypes = {
 		Human?: GraphQLTypes["leaveamessage_Human_order_by"] | undefined,
 	author_id?: GraphQLTypes["order_by"] | undefined,
 	created_at?: GraphQLTypes["order_by"] | undefined,
+	expires_at?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
+	iv?: GraphQLTypes["order_by"] | undefined,
 	location?: GraphQLTypes["order_by"] | undefined,
-	recipient_id?: GraphQLTypes["order_by"] | undefined,
+	receiver_id?: GraphQLTypes["order_by"] | undefined,
 	text?: GraphQLTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: leaveamessage.Message */
@@ -27736,38 +27866,46 @@ export type GraphQLTypes = {
 ["leaveamessage_Message_set_input"]: {
 		author_id?: GraphQLTypes["uuid"] | undefined,
 	created_at?: GraphQLTypes["bigint"] | undefined,
+	expires_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	iv?: string | undefined,
 	location?: GraphQLTypes["geography"] | undefined,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: GraphQLTypes["uuid"] | undefined,
+	receiver_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** aggregate stddev on columns */
 ["leaveamessage_Message_stddev_fields"]: {
 	__typename: "leaveamessage_Message_stddev_fields",
-	created_at?: number | undefined
+	created_at?: number | undefined,
+	expires_at?: number | undefined
 };
 	/** order by stddev() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_stddev_order_by"]: {
-		created_at?: GraphQLTypes["order_by"] | undefined
+		created_at?: GraphQLTypes["order_by"] | undefined,
+	expires_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate stddev_pop on columns */
 ["leaveamessage_Message_stddev_pop_fields"]: {
 	__typename: "leaveamessage_Message_stddev_pop_fields",
-	created_at?: number | undefined
+	created_at?: number | undefined,
+	expires_at?: number | undefined
 };
 	/** order by stddev_pop() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_stddev_pop_order_by"]: {
-		created_at?: GraphQLTypes["order_by"] | undefined
+		created_at?: GraphQLTypes["order_by"] | undefined,
+	expires_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate stddev_samp on columns */
 ["leaveamessage_Message_stddev_samp_fields"]: {
 	__typename: "leaveamessage_Message_stddev_samp_fields",
-	created_at?: number | undefined
+	created_at?: number | undefined,
+	expires_at?: number | undefined
 };
 	/** order by stddev_samp() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_stddev_samp_order_by"]: {
-		created_at?: GraphQLTypes["order_by"] | undefined
+		created_at?: GraphQLTypes["order_by"] | undefined,
+	expires_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** Streaming cursor of the table "leaveamessage_Message" */
 ["leaveamessage_Message_stream_cursor_input"]: {
@@ -27780,20 +27918,24 @@ export type GraphQLTypes = {
 ["leaveamessage_Message_stream_cursor_value_input"]: {
 		author_id?: GraphQLTypes["uuid"] | undefined,
 	created_at?: GraphQLTypes["bigint"] | undefined,
+	expires_at?: GraphQLTypes["bigint"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	iv?: string | undefined,
 	location?: GraphQLTypes["geography"] | undefined,
 	/** If there is a recipient_id we assume that the message is encrypted! */
-	recipient_id?: GraphQLTypes["uuid"] | undefined,
+	receiver_id?: GraphQLTypes["uuid"] | undefined,
 	text?: string | undefined
 };
 	/** aggregate sum on columns */
 ["leaveamessage_Message_sum_fields"]: {
 	__typename: "leaveamessage_Message_sum_fields",
-	created_at?: GraphQLTypes["bigint"] | undefined
+	created_at?: GraphQLTypes["bigint"] | undefined,
+	expires_at?: GraphQLTypes["bigint"] | undefined
 };
 	/** order by sum() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_sum_order_by"]: {
-		created_at?: GraphQLTypes["order_by"] | undefined
+		created_at?: GraphQLTypes["order_by"] | undefined,
+	expires_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** update columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_update_column"]: leaveamessage_Message_update_column;
@@ -27807,29 +27949,35 @@ export type GraphQLTypes = {
 	/** aggregate var_pop on columns */
 ["leaveamessage_Message_var_pop_fields"]: {
 	__typename: "leaveamessage_Message_var_pop_fields",
-	created_at?: number | undefined
+	created_at?: number | undefined,
+	expires_at?: number | undefined
 };
 	/** order by var_pop() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_var_pop_order_by"]: {
-		created_at?: GraphQLTypes["order_by"] | undefined
+		created_at?: GraphQLTypes["order_by"] | undefined,
+	expires_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate var_samp on columns */
 ["leaveamessage_Message_var_samp_fields"]: {
 	__typename: "leaveamessage_Message_var_samp_fields",
-	created_at?: number | undefined
+	created_at?: number | undefined,
+	expires_at?: number | undefined
 };
 	/** order by var_samp() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_var_samp_order_by"]: {
-		created_at?: GraphQLTypes["order_by"] | undefined
+		created_at?: GraphQLTypes["order_by"] | undefined,
+	expires_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate variance on columns */
 ["leaveamessage_Message_variance_fields"]: {
 	__typename: "leaveamessage_Message_variance_fields",
-	created_at?: number | undefined
+	created_at?: number | undefined,
+	expires_at?: number | undefined
 };
 	/** order by variance() on columns of table "leaveamessage.Message" */
 ["leaveamessage_Message_variance_order_by"]: {
-		created_at?: GraphQLTypes["order_by"] | undefined
+		created_at?: GraphQLTypes["order_by"] | undefined,
+	expires_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** mutation root */
 ["mutation_root"]: {
@@ -33063,18 +33211,22 @@ export const enum leaveamessage_Message_constraint {
 export const enum leaveamessage_Message_select_column {
 	author_id = "author_id",
 	created_at = "created_at",
+	expires_at = "expires_at",
 	id = "id",
+	iv = "iv",
 	location = "location",
-	recipient_id = "recipient_id",
+	receiver_id = "receiver_id",
 	text = "text"
 }
 /** update columns of table "leaveamessage.Message" */
 export const enum leaveamessage_Message_update_column {
 	author_id = "author_id",
 	created_at = "created_at",
+	expires_at = "expires_at",
 	id = "id",
+	iv = "iv",
 	location = "location",
-	recipient_id = "recipient_id",
+	receiver_id = "receiver_id",
 	text = "text"
 }
 /** column ordering options */

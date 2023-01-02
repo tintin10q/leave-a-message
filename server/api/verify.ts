@@ -5,8 +5,8 @@ import * as jose from "jose";
 import { utcsec } from "~/utils/time";
 
 const authParser = z.object({
-  created_at: z.number(),
   human_id: z.string().uuid(),
+  created_at: z.number().positive(),
 });
 
 type AuthResponse = z.infer<typeof authParser>;
@@ -27,7 +27,7 @@ export default defineEventHandler(async (event) => {
   const query = getQuery(event);
   if (!query.token) {
     event.node.res.statusCode = 400;
-    return { message: "Token query parameter missing" };
+    return "Token query parameter missing";
   }
 
   let token: string;
@@ -35,20 +35,19 @@ export default defineEventHandler(async (event) => {
     token = z.string().parse(query.token);
   } catch {
     event.node.res.statusCode = 400;
-    return { message: "Token query parameter invalid" };
+    return "Token query parameter invalid";
   }
 
   let value = await defaultServerChain("query")({
     leaveamessage_AuthLinks_by_pk: [
       { secret: token },
-      { created_at: true, human_id: true },
+      { human_id: true, created_at: true },
     ],
   });
 
-  console.log(value);
   if (!value.leaveamessage_AuthLinks_by_pk) {
     event.node.res.statusCode = 403;
-    return { message: "Token not found" };
+    return "Token not found";
   }
 
   let r: AuthResponse;
@@ -56,17 +55,18 @@ export default defineEventHandler(async (event) => {
     r = authParser.parse(value.leaveamessage_AuthLinks_by_pk);
   } catch {
     event.node.res.statusCode = 500;
-    return { message: "Could not parse response from the database" };
+    return "Could not parse response from the database";
   }
-  console.log("parsed respones");
-  await deleteToken(token);
-  console.log("deleted token");
+
+  console.log("parsed response");
+  await deleteToken(token, r.human_id);
 
   if (r.created_at < utcsec() - 60 * 10) {
     event.node.res.statusCode = 403;
-    return { message: "Token expired" };
+    return "Token expired";
   }
-  // if we got here we got a valid authenic token for human id
+
+  // if we got here we got a valid authentic token for human id
   const secretKey = await jose.importPKCS8(
     `-----BEGIN PRIVATE KEY-----
 MC4CAQAwBQYDK2VwBCIEIOfSKOUge2cwgStvGHaNy24qwn5PxpGhGSkHwK0XLSCM
@@ -94,17 +94,37 @@ MC4CAQAwBQYDK2VwBCIEIOfSKOUge2cwgStvGHaNy24qwn5PxpGhGSkHwK0XLSCM
   const redirect_url = new URL(host);
   redirect_url.searchParams.append("token", jwt);
 
+  verifyHuman(r.human_id);
+
   return sendRedirect(event, redirect_url.toString());
 });
 
 /*
  * Delete the token from the database
+ * and verify the human with the human id
  */
-function deleteToken(secret: string) {
+function deleteToken(secret: string, human_id: string) {
   return defaultServerChain("mutation")({
+    update_leaveamessage_Human_by_pk: [
+      { pk_columns: { id: human_id }, _set: { verified: true } },
+      {
+        verified: true,
+      },
+    ],
     delete_leaveamessage_AuthLinks_by_pk: [
       { secret: secret },
       { __typename: true },
+    ],
+  });
+}
+
+function verifyHuman(human_id: string) {
+  return defaultServerChain("mutation")({
+    update_leaveamessage_Human_by_pk: [
+      { pk_columns: { id: human_id }, _set: { verified: true } },
+      {
+        __typename: true,
+      },
     ],
   });
 }
