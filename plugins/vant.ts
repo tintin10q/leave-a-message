@@ -22,8 +22,11 @@ import {
 } from "vant";
 import "vant/lib/index.css";
 import { use } from "h3";
+import { Locale } from "vant";
+import enUS from "vant/es/locale/lang/en-US";
 
 export default defineNuxtPlugin((nuxtApp) => {
+  Locale.use("en-US", enUS);
   nuxtApp.vueApp
     .use(Popup)
     .use(Row)
