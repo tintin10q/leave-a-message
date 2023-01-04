@@ -18,22 +18,26 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event);
   if (!body) {
     event.node.res.statusCode = 400;
-    return { message: "No body" };
+    return { error: "No body" } as const;
   }
 
   try {
     const { x, y } = KeyValidator.parse(body);
     // todo verify key further. is it actually on the curve? That representation he talked about
+    // try import the key
+
     await defaultServerChain("mutation")({
       update_leaveamessage_Human_by_pk: [
         { pk_columns: { id: human_id }, _set: { x, y } },
         { __typename: true },
       ],
     });
-    return { message: "Key has been updated" };
+    return { message: "Key has been updated" } as const;
   } catch (e) {
     event.node.res.statusCode = 400;
-    return { message: "Invalid key, we need the x and y on a point of P-384" };
+    return {
+      error: "Invalid key, we need the x and y on a point of P-256",
+    } as const;
   }
 
   // set code to 201

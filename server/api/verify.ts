@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
   console.log(host);
   if (!host) {
     event.node.res.statusCode = 400;
-    return "No url";
+    return {error:"No url"} as const;
   }
 
   if (!host.startsWith("http://") || !host.startsWith("https://")) {
@@ -27,7 +27,7 @@ export default defineEventHandler(async (event) => {
   const query = getQuery(event);
   if (!query.token) {
     event.node.res.statusCode = 400;
-    return "Token query parameter missing";
+    return {error:"Token query parameter missing"} as const;
   }
 
   let token: string;
@@ -35,7 +35,7 @@ export default defineEventHandler(async (event) => {
     token = z.string().parse(query.token);
   } catch {
     event.node.res.statusCode = 400;
-    return "Token query parameter invalid";
+    return {error:"Token query parameter invalid"} as const;
   }
 
   let value = await defaultServerChain("query")({
@@ -47,7 +47,7 @@ export default defineEventHandler(async (event) => {
 
   if (!value.leaveamessage_AuthLinks_by_pk) {
     event.node.res.statusCode = 403;
-    return "Token not found";
+    return {error:"Token not found"} as const ;
   }
 
   let r: AuthResponse;
@@ -55,7 +55,7 @@ export default defineEventHandler(async (event) => {
     r = authParser.parse(value.leaveamessage_AuthLinks_by_pk);
   } catch {
     event.node.res.statusCode = 500;
-    return "Could not parse response from the database";
+    return {error: "Could not parse response from the database"} as const;
   }
 
   console.log("parsed response");
@@ -63,7 +63,7 @@ export default defineEventHandler(async (event) => {
 
   if (r.created_at < utcsec() - 60 * 10) {
     event.node.res.statusCode = 403;
-    return "Token expired";
+    return {error:"Token expired"} as const;
   }
 
   // if we got here we got a valid authentic token for human id
@@ -94,7 +94,7 @@ MC4CAQAwBQYDK2VwBCIEIOfSKOUge2cwgStvGHaNy24qwn5PxpGhGSkHwK0XLSCM
   const redirect_url = new URL(host);
   redirect_url.searchParams.append("token", jwt);
 
-  verifyHuman(r.human_id);
+  await verifyHuman(r.human_id);
 
   return sendRedirect(event, redirect_url.toString());
 });

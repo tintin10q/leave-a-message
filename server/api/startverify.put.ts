@@ -26,14 +26,14 @@ export default defineEventHandler(async (event) => {
 
   if (!query.email) {
     event.node.res.statusCode = 400;
-    return "Email query parameter missing";
+    return { error: "Email query parameter missing" } as const;
   }
 
   let host = event.node.req.headers.host;
   console.log(host);
   if (!host) {
     event.node.res.statusCode = 400;
-    return "No url";
+    return { error: "No url" } as const;
   }
 
   if (!host.startsWith("http://") || !host.startsWith("https://")) {
@@ -45,7 +45,7 @@ export default defineEventHandler(async (event) => {
     email = emailParser.parse(query.email);
   } catch (e) {
     event.node.res.statusCode = 400;
-    return "Invalid email";
+    return { error: "Invalid email" } as const;
   }
 
   const token = keccak256(`${email}@@${utcms()}@:${tokensecret}`);
@@ -78,10 +78,10 @@ export default defineEventHandler(async (event) => {
   try {
     await sendAuthEmail(email, token_url);
     event.node.res.statusCode = 201;
-    return "Email send successfully";
+    return { message: "Email send successfully" } as const;
   } catch (error) {
     event.node.res.statusCode = 500;
     console.log(error);
-    return "Email send failed";
+    return { error: "Email send failed" } as const;
   }
 });

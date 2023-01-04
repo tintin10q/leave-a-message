@@ -3,6 +3,8 @@ import * as jose from "jose";
 import { alg, publickey } from "~/server/utils/ourSecrets.server";
 import { z } from "zod";
 
+export type NotAuthenticatedReason = "Invalid Token" | "Token Expired";
+
 export default defineEventHandler(async (event) => {
   // return;
   if (event.node.req.url?.startsWith("/api/")) {
@@ -25,7 +27,7 @@ export default defineEventHandler(async (event) => {
         console.log("Authenticated as", human_id);
       } catch (e) {
         console.log("invalid", e);
-        event.context.notauthenticatedreason = "Invalid token";
+        event.context.notauthenticatedreason = "Invalid Token";
       }
       console.log("verify_result", verify_result);
     } else {

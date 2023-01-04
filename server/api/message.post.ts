@@ -25,7 +25,7 @@ type JWTTokenPayload = z.infer<typeof tokenParser>;
 export default defineEventHandler(async (event) => {
   if (!event.context.authenticated) {
     event.node.res.statusCode = 401;
-    return { error: event.context.notauthenticatedreason as string } as const;
+    return { error: event.context.notauthenticatedreason };
   }
 
   const human_id = event.context.human_id;

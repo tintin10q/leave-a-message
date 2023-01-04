@@ -58,12 +58,12 @@ export default defineEventHandler(async (event) => {
 
   if (!("latitude" in query)) {
     event.node.res.statusCode = 400;
-    return { error: "No latitude query parameter" };
+    return { error: "No latitude query parameter" } as const;
   }
 
   if (!("longitude" in query)) {
     event.node.res.statusCode = 400;
-    return { error: "No longitude query parameter" };
+    return { error: "No longitude query parameter" } as const;
   }
 
   const latitude = Number(query.latitude);

@@ -8,46 +8,46 @@ export default defineEventHandler(async (event) => {
   console.log("Authenticated as", event.context.human_id);
   if (!event.context.authenticated) {
     event.node.res.statusCode = 401;
-    return { message: event.context.notauthenticatedreason };
+    return { error: event.context.notauthenticatedreason };
   }
   const human_id = event.context.human_id;
   const body = await readBody(event);
   if (!body) {
     event.node.res.statusCode = 400;
-    return { message: "No body" };
+    return { error: "No body" } as const;
   }
   if (!(typeof body === "object")) {
     event.node.res.statusCode = 400;
-    return "Invalid body";
+    return { error: "Invalid body" } as const;
   }
   if (!("name" in body)) {
     event.node.res.statusCode = 400;
-    return { message: 'Name missing in body like: {"name":"...."}' };
+    return { message: "Name missing in json body" } as const;
   }
 
   const name = body.name;
 
   if (name.length > 22) {
     event.node.res.statusCode = 422;
-    return { message: "Name cannot be longer than 22 characters" };
+    return { error: "Name cannot be longer than 22 characters" } as const;
   }
 
   if (name.includes("\n")) {
     event.node.res.statusCode = 422;
-    return { message: "Name cannot contain newlines" };
+    return { error: "Name cannot contain newlines" } as const;
   }
   if (/[	                　]+/.test(name)) {
     event.node.res.statusCode = 422;
-    return { message: "Invalid name" };
+    return { error: "Invalid name" } as const;
   }
 
   if (username_blacklist.has(name)) {
     event.node.res.statusCode = 422;
-    return { message: "Invalid name" };
+    return { error: "Invalid name" } as const;
   }
   if (namefilter.isProfane(name)) {
     event.node.res.statusCode = 422;
-    return { message: "Invalid name" };
+    return { error: "Invalid name" } as const;
   }
 
   await defaultServerChain("mutation")({
@@ -59,5 +59,5 @@ export default defineEventHandler(async (event) => {
 
   // set code to 201
 
-  return { message: "Name has been updated" };
+  return { message: "Name has been updated" } as const;
 });

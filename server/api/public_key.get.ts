@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
   if (!("id" in query || "email" in query)) {
     event.node.res.statusCode = 400;
     // todo make names unique
-    return { message: "No name or email in query" };
+    return { message: "No name or email in query" } as const;
   }
   // id takes priority over email, email takes priority over name
   if ("id" in query) {
@@ -30,14 +30,14 @@ export default defineEventHandler(async (event) => {
     });
     if (!r.leaveamessage_Human_by_pk) {
       event.node.res.statusCode = 404;
-      return { message: "No human with this id" };
+      return { message: "No human with this id" } as const;
     }
     const { x, y } = r.leaveamessage_Human_by_pk;
     if (x && y) {
       return { x, y };
     } else {
       event.node.res.statusCode = 404;
-      return { message: "This human has not yet uploaded public keys!" };
+      return { message: "This human has not yet uploaded public keys!" } as const;
     }
   }
 
@@ -52,18 +52,18 @@ export default defineEventHandler(async (event) => {
       });
       if (r.leaveamessage_Human.length === 0) {
         event.node.res.statusCode = 404;
-        return { message: "No human with that email" };
+        return { error: "No human with that email" } as const;
       }
       const { x, y } = r.leaveamessage_Human[0];
       if (x && y) {
-        return { x, y };
+        return { x, y } as const;
       } else {
         event.node.res.statusCode = 404;
-        return { message: "This human has not yet uploaded public keys!" };
+        return { error: "This human has not yet uploaded public keys!" } as const;
       }
     } catch (e) {
       event.node.res.statusCode = 400;
-      return { message: "Invalid email" };
+      return { error: "Invalid email" } as const;
     }
   }
 
