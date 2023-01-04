@@ -25,7 +25,7 @@ type JWTTokenPayload = z.infer<typeof tokenParser>;
 export default defineEventHandler(async (event) => {
   if (!event.context.authenticated) {
     event.node.res.statusCode = 401;
-    return { error: event.context.notauthenticatedreason as string };
+    return { error: event.context.notauthenticatedreason as string } as const;
   }
 
   const human_id = event.context.human_id;
@@ -33,52 +33,56 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event);
   if (!(typeof body === "object")) {
     event.node.res.statusCode = 400;
-    return { error: "Could not parse body as json" as const };
+    return { error: "Could not parse body as json" } as const;
   }
 
   if (!("text" in body)) {
     event.node.res.statusCode = 400;
     return {
-      error: "Required text parameter missing from request body" as const,
-    };
+      error: "Required text parameter missing from request body",
+    } as const;
   }
   if (!("coords" in body)) {
     event.node.res.statusCode = 400;
     return {
       error: "Required coords parameter missing from request body" as const,
-    };
+    } as const;
+  }
+  if (typeof body.coords !== "object" || body.coords === null || !body.coords) {
+    event.node.res.statusCode = 400;
+    return {
+      error: "Required coords parameter is not object" as const,
+    } as const;
   }
   if (!("latitude" in body.coords)) {
     event.node.res.statusCode = 400;
     return {
-      error:
-        "Required latitude parameter missing from request body.coords" as const,
-    };
+      error: "Required latitude parameter missing from request body.coords",
+    } as const;
   }
   if (!("longitude" in body.coords)) {
     event.node.res.statusCode = 400;
     return {
-      error:
-        "Required longitude parameter missing from request body.coords" as const,
-    };
+      error: "Required longitude parameter missing from request body.coords",
+    } as const;
   }
 
   // its encrypted if we have BOTH iv and receiver_id
   if ("receiver_id" in body && !("iv" in body)) {
     event.node.res.statusCode = 400;
-    return { error: "Receiver id was provided without an iv" as const };
+    return { error: "Receiver id was provided without an iv" } as const;
   }
   if (!("receiver_id" in body) && "iv" in body) {
     event.node.res.statusCode = 400;
-    return { error: "IV parameter was provided without receiver_id" as const };
+    return { error: "IV parameter was provided without receiver_id" } as const;
   }
 
   if ("expires_at" in body) {
     if (typeof body.expires_at !== "number") {
       event.node.res.statusCode = 400;
       return {
-        error: "expires_at parameter was provided but not as number" as const,
-      };
+        error: "expires_at parameter was provided but not as number",
+      } as const;
     }
     if (body.expires_at < utcsec()) {
       event.node.res.statusCode = 422;
@@ -118,9 +122,9 @@ export default defineEventHandler(async (event) => {
     const response = z
       .object({ id: z.string().uuid() })
       .parse(r.insert_leaveamessage_Message_one);
-    return { message: "Message saved!" as const, id: response.id };
+    return { message: "Message saved!" as const, id: response.id } as const;
   } catch (e) {
     event.node.res.statusCode = 500;
-    return { error: "Could not save message" };
+    return { error: "Could not save message" as const } as const;
   }
 });
