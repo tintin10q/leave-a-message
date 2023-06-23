@@ -9,6 +9,7 @@ export const messageValidator = z.object({
     coordinates: z.array(z.number().min(-200).max(200)),
   }),
   created_at: z.number().int(),
+  receiver_id: z.string().uuid().nullable(),
   Human: z.object({
     name: z.string(),
     id: z.string(),

@@ -1,7 +1,7 @@
 import * as jose from "jose";
 
 export const hasura_admin_secret =
-  "16luNOyUDRDyQdECGtP1F7bBcfOIyB6QTYGJhbsNY7lHznj9z5BFAP9PObjLC0k7";
+  "6zWu8Rxf1oCXVzlLkqoffckZmrWNZzjeEuUtWVwnAhjes5J0VlG7q5Jto6k3YOLQ";
 export const tokensecret =
   "fV7TnFsIdBR96r8Lh1ejhmLANN9SOyM08Y+fu3vX9jPHYmT7IP0RvCHlIUP29n6pVYc3T9tJWnOY\n" +
   "YszzluXKa9ZYXj1k2nSdaDfTGuxU/GIx/P4SMPzljJxNfg9sdhCiBKOaMbhieJhID1t/8mems6g4\n" +

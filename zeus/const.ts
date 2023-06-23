@@ -4,6 +4,7 @@ export const AllTypesProps: Record<string,any> = {
 	Boolean_comparison_exp:{
 
 	},
+	EstablishDuomatchMessage: "enum" as const,
 	Int_comparison_exp:{
 
 	},
@@ -1398,6 +1399,7 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	leaveamessage_Message_bool_exp:{
 		Human:"leaveamessage_Human_bool_exp",
+		Receiver:"leaveamessage_Human_bool_exp",
 		_and:"leaveamessage_Message_bool_exp",
 		_not:"leaveamessage_Message_bool_exp",
 		_or:"leaveamessage_Message_bool_exp",
@@ -1417,6 +1419,7 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	leaveamessage_Message_insert_input:{
 		Human:"leaveamessage_Human_obj_rel_insert_input",
+		Receiver:"leaveamessage_Human_obj_rel_insert_input",
 		author_id:"uuid",
 		created_at:"bigint",
 		expires_at:"bigint",
@@ -1449,6 +1452,7 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	leaveamessage_Message_order_by:{
 		Human:"leaveamessage_Human_order_by",
+		Receiver:"leaveamessage_Human_order_by",
 		author_id:"order_by",
 		created_at:"order_by",
 		expires_at:"order_by",
@@ -1517,6 +1521,9 @@ export const AllTypesProps: Record<string,any> = {
 		expires_at:"order_by"
 	},
 	mutation_root:{
+		claim_tobe_invited:{
+			inviter_human_id:"uuid"
+		},
 		delete_bighead_Accessory:{
 			where:"bighead_Accessory_bool_exp"
 		},
@@ -1659,7 +1666,8 @@ export const AllTypesProps: Record<string,any> = {
 			where:"spotify_DeltaPlaylist_bool_exp"
 		},
 		delete_spotify_DeltaPlaylist_by_pk:{
-
+			human_id:"uuid",
+			owner_human_id:"uuid"
 		},
 		delete_spotify_GeneralPlaylist:{
 			where:"spotify_GeneralPlaylist_bool_exp"
@@ -1676,17 +1684,28 @@ export const AllTypesProps: Record<string,any> = {
 		delete_spotify_Like:{
 			where:"spotify_Like_bool_exp"
 		},
+		delete_spotify_Like_by_pk:{
+			wevybe_id:"uuid"
+		},
 		delete_spotify_MatchPlaylist:{
 			where:"spotify_MatchPlaylist_bool_exp"
 		},
 		delete_spotify_MatchPlaylist_by_pk:{
-
+			human_id:"uuid",
+			owner_human_id:"uuid"
 		},
-		delete_spotify_likes:{
-			where:"spotify_likes_bool_exp"
+		delete_wevybe_BlockedHuman:{
+			where:"wevybe_BlockedHuman_bool_exp"
 		},
-		delete_spotify_likes_by_pk:{
-
+		delete_wevybe_BlockedHuman_by_pk:{
+			blocked_id:"uuid",
+			creator_id:"uuid"
+		},
+		delete_wevybe_FarewelledHuman:{
+			where:"wevybe_FarewelledHuman_bool_exp"
+		},
+		delete_wevybe_FarewelledHuman_by_pk:{
+			id:"uuid"
 		},
 		delete_wevybe_Group:{
 			where:"wevybe_Group_bool_exp"
@@ -1723,8 +1742,21 @@ export const AllTypesProps: Record<string,any> = {
 		delete_wevybe_Match:{
 			where:"wevybe_Match_bool_exp"
 		},
+		delete_wevybe_MatchCode:{
+			where:"wevybe_MatchCode_bool_exp"
+		},
+		delete_wevybe_MatchCode_by_pk:{
+
+		},
 		delete_wevybe_Match_by_pk:{
-			id:"bigint"
+			creator_id:"uuid",
+			receiver_id:"uuid"
+		},
+		delete_wevybe_PushDevice:{
+			where:"wevybe_PushDevice_bool_exp"
+		},
+		delete_wevybe_PushDevice_by_pk:{
+
 		},
 		delete_wevybe_ServiceName:{
 			where:"wevybe_ServiceName_bool_exp"
@@ -1744,7 +1776,13 @@ export const AllTypesProps: Record<string,any> = {
 		delete_youtube_Human_by_pk:{
 
 		},
+		establish_duomatch:{
+
+		},
 		google_grant:{
+
+		},
+		increase_spotify_scopes:{
 
 		},
 		insert_bighead_Accessory:{
@@ -1956,10 +1994,12 @@ export const AllTypesProps: Record<string,any> = {
 			on_conflict:"spotify_Human_on_conflict"
 		},
 		insert_spotify_Like:{
-			objects:"spotify_Like_insert_input"
+			objects:"spotify_Like_insert_input",
+			on_conflict:"spotify_Like_on_conflict"
 		},
 		insert_spotify_Like_one:{
-			object:"spotify_Like_insert_input"
+			object:"spotify_Like_insert_input",
+			on_conflict:"spotify_Like_on_conflict"
 		},
 		insert_spotify_MatchPlaylist:{
 			objects:"spotify_MatchPlaylist_insert_input",
@@ -1969,13 +2009,21 @@ export const AllTypesProps: Record<string,any> = {
 			object:"spotify_MatchPlaylist_insert_input",
 			on_conflict:"spotify_MatchPlaylist_on_conflict"
 		},
-		insert_spotify_likes:{
-			objects:"spotify_likes_insert_input",
-			on_conflict:"spotify_likes_on_conflict"
+		insert_wevybe_BlockedHuman:{
+			objects:"wevybe_BlockedHuman_insert_input",
+			on_conflict:"wevybe_BlockedHuman_on_conflict"
 		},
-		insert_spotify_likes_one:{
-			object:"spotify_likes_insert_input",
-			on_conflict:"spotify_likes_on_conflict"
+		insert_wevybe_BlockedHuman_one:{
+			object:"wevybe_BlockedHuman_insert_input",
+			on_conflict:"wevybe_BlockedHuman_on_conflict"
+		},
+		insert_wevybe_FarewelledHuman:{
+			objects:"wevybe_FarewelledHuman_insert_input",
+			on_conflict:"wevybe_FarewelledHuman_on_conflict"
+		},
+		insert_wevybe_FarewelledHuman_one:{
+			object:"wevybe_FarewelledHuman_insert_input",
+			on_conflict:"wevybe_FarewelledHuman_on_conflict"
 		},
 		insert_wevybe_Group:{
 			objects:"wevybe_Group_insert_input",
@@ -2021,9 +2069,25 @@ export const AllTypesProps: Record<string,any> = {
 			objects:"wevybe_Match_insert_input",
 			on_conflict:"wevybe_Match_on_conflict"
 		},
+		insert_wevybe_MatchCode:{
+			objects:"wevybe_MatchCode_insert_input",
+			on_conflict:"wevybe_MatchCode_on_conflict"
+		},
+		insert_wevybe_MatchCode_one:{
+			object:"wevybe_MatchCode_insert_input",
+			on_conflict:"wevybe_MatchCode_on_conflict"
+		},
 		insert_wevybe_Match_one:{
 			object:"wevybe_Match_insert_input",
 			on_conflict:"wevybe_Match_on_conflict"
+		},
+		insert_wevybe_PushDevice:{
+			objects:"wevybe_PushDevice_insert_input",
+			on_conflict:"wevybe_PushDevice_on_conflict"
+		},
+		insert_wevybe_PushDevice_one:{
+			object:"wevybe_PushDevice_insert_input",
+			on_conflict:"wevybe_PushDevice_on_conflict"
 		},
 		insert_wevybe_ServiceName:{
 			objects:"wevybe_ServiceName_insert_input",
@@ -2049,16 +2113,13 @@ export const AllTypesProps: Record<string,any> = {
 			object:"youtube_Human_insert_input",
 			on_conflict:"youtube_Human_on_conflict"
 		},
-		invite:{
+		link_spotify:{
 
 		},
 		onboard:{
 
 		},
 		refresh_google_token:{
-
-		},
-		refresh_spotify_token:{
 
 		},
 		spend_key:{
@@ -2371,6 +2432,11 @@ export const AllTypesProps: Record<string,any> = {
 			_set:"spotify_Like_set_input",
 			where:"spotify_Like_bool_exp"
 		},
+		update_spotify_Like_by_pk:{
+			_inc:"spotify_Like_inc_input",
+			_set:"spotify_Like_set_input",
+			pk_columns:"spotify_Like_pk_columns_input"
+		},
 		update_spotify_Like_many:{
 			updates:"spotify_Like_updates"
 		},
@@ -2387,18 +2453,31 @@ export const AllTypesProps: Record<string,any> = {
 		update_spotify_MatchPlaylist_many:{
 			updates:"spotify_MatchPlaylist_updates"
 		},
-		update_spotify_likes:{
-			_inc:"spotify_likes_inc_input",
-			_set:"spotify_likes_set_input",
-			where:"spotify_likes_bool_exp"
+		update_wevybe_BlockedHuman:{
+			_inc:"wevybe_BlockedHuman_inc_input",
+			_set:"wevybe_BlockedHuman_set_input",
+			where:"wevybe_BlockedHuman_bool_exp"
 		},
-		update_spotify_likes_by_pk:{
-			_inc:"spotify_likes_inc_input",
-			_set:"spotify_likes_set_input",
-			pk_columns:"spotify_likes_pk_columns_input"
+		update_wevybe_BlockedHuman_by_pk:{
+			_inc:"wevybe_BlockedHuman_inc_input",
+			_set:"wevybe_BlockedHuman_set_input",
+			pk_columns:"wevybe_BlockedHuman_pk_columns_input"
 		},
-		update_spotify_likes_many:{
-			updates:"spotify_likes_updates"
+		update_wevybe_BlockedHuman_many:{
+			updates:"wevybe_BlockedHuman_updates"
+		},
+		update_wevybe_FarewelledHuman:{
+			_inc:"wevybe_FarewelledHuman_inc_input",
+			_set:"wevybe_FarewelledHuman_set_input",
+			where:"wevybe_FarewelledHuman_bool_exp"
+		},
+		update_wevybe_FarewelledHuman_by_pk:{
+			_inc:"wevybe_FarewelledHuman_inc_input",
+			_set:"wevybe_FarewelledHuman_set_input",
+			pk_columns:"wevybe_FarewelledHuman_pk_columns_input"
+		},
+		update_wevybe_FarewelledHuman_many:{
+			updates:"wevybe_FarewelledHuman_updates"
 		},
 		update_wevybe_Group:{
 			_inc:"wevybe_Group_inc_input",
@@ -2470,6 +2549,19 @@ export const AllTypesProps: Record<string,any> = {
 			_set:"wevybe_Match_set_input",
 			where:"wevybe_Match_bool_exp"
 		},
+		update_wevybe_MatchCode:{
+			_inc:"wevybe_MatchCode_inc_input",
+			_set:"wevybe_MatchCode_set_input",
+			where:"wevybe_MatchCode_bool_exp"
+		},
+		update_wevybe_MatchCode_by_pk:{
+			_inc:"wevybe_MatchCode_inc_input",
+			_set:"wevybe_MatchCode_set_input",
+			pk_columns:"wevybe_MatchCode_pk_columns_input"
+		},
+		update_wevybe_MatchCode_many:{
+			updates:"wevybe_MatchCode_updates"
+		},
 		update_wevybe_Match_by_pk:{
 			_inc:"wevybe_Match_inc_input",
 			_set:"wevybe_Match_set_input",
@@ -2477,6 +2569,17 @@ export const AllTypesProps: Record<string,any> = {
 		},
 		update_wevybe_Match_many:{
 			updates:"wevybe_Match_updates"
+		},
+		update_wevybe_PushDevice:{
+			_set:"wevybe_PushDevice_set_input",
+			where:"wevybe_PushDevice_bool_exp"
+		},
+		update_wevybe_PushDevice_by_pk:{
+			_set:"wevybe_PushDevice_set_input",
+			pk_columns:"wevybe_PushDevice_pk_columns_input"
+		},
+		update_wevybe_PushDevice_many:{
+			updates:"wevybe_PushDevice_updates"
 		},
 		update_wevybe_ServiceName:{
 			_set:"wevybe_ServiceName_set_input",
@@ -2826,6 +2929,9 @@ export const AllTypesProps: Record<string,any> = {
 		leaveamessage_Message_by_pk:{
 			id:"uuid"
 		},
+		refresh_wevybe_token:{
+
+		},
 		spotify_DeltaPlaylist:{
 			distinct_on:"spotify_DeltaPlaylist_select_column",
 			order_by:"spotify_DeltaPlaylist_order_by",
@@ -2837,7 +2943,8 @@ export const AllTypesProps: Record<string,any> = {
 			where:"spotify_DeltaPlaylist_bool_exp"
 		},
 		spotify_DeltaPlaylist_by_pk:{
-
+			human_id:"uuid",
+			owner_human_id:"uuid"
 		},
 		spotify_GeneralPlaylist:{
 			distinct_on:"spotify_GeneralPlaylist_select_column",
@@ -2875,6 +2982,9 @@ export const AllTypesProps: Record<string,any> = {
 			order_by:"spotify_Like_order_by",
 			where:"spotify_Like_bool_exp"
 		},
+		spotify_Like_by_pk:{
+			wevybe_id:"uuid"
+		},
 		spotify_MatchPlaylist:{
 			distinct_on:"spotify_MatchPlaylist_select_column",
 			order_by:"spotify_MatchPlaylist_order_by",
@@ -2886,20 +2996,35 @@ export const AllTypesProps: Record<string,any> = {
 			where:"spotify_MatchPlaylist_bool_exp"
 		},
 		spotify_MatchPlaylist_by_pk:{
-
+			human_id:"uuid",
+			owner_human_id:"uuid"
 		},
-		spotify_likes:{
-			distinct_on:"spotify_likes_select_column",
-			order_by:"spotify_likes_order_by",
-			where:"spotify_likes_bool_exp"
+		wevybe_BlockedHuman:{
+			distinct_on:"wevybe_BlockedHuman_select_column",
+			order_by:"wevybe_BlockedHuman_order_by",
+			where:"wevybe_BlockedHuman_bool_exp"
 		},
-		spotify_likes_aggregate:{
-			distinct_on:"spotify_likes_select_column",
-			order_by:"spotify_likes_order_by",
-			where:"spotify_likes_bool_exp"
+		wevybe_BlockedHuman_aggregate:{
+			distinct_on:"wevybe_BlockedHuman_select_column",
+			order_by:"wevybe_BlockedHuman_order_by",
+			where:"wevybe_BlockedHuman_bool_exp"
 		},
-		spotify_likes_by_pk:{
-
+		wevybe_BlockedHuman_by_pk:{
+			blocked_id:"uuid",
+			creator_id:"uuid"
+		},
+		wevybe_FarewelledHuman:{
+			distinct_on:"wevybe_FarewelledHuman_select_column",
+			order_by:"wevybe_FarewelledHuman_order_by",
+			where:"wevybe_FarewelledHuman_bool_exp"
+		},
+		wevybe_FarewelledHuman_aggregate:{
+			distinct_on:"wevybe_FarewelledHuman_select_column",
+			order_by:"wevybe_FarewelledHuman_order_by",
+			where:"wevybe_FarewelledHuman_bool_exp"
+		},
+		wevybe_FarewelledHuman_by_pk:{
+			id:"uuid"
 		},
 		wevybe_Group:{
 			distinct_on:"wevybe_Group_select_column",
@@ -2973,13 +3098,40 @@ export const AllTypesProps: Record<string,any> = {
 			order_by:"wevybe_Match_order_by",
 			where:"wevybe_Match_bool_exp"
 		},
+		wevybe_MatchCode:{
+			distinct_on:"wevybe_MatchCode_select_column",
+			order_by:"wevybe_MatchCode_order_by",
+			where:"wevybe_MatchCode_bool_exp"
+		},
+		wevybe_MatchCode_aggregate:{
+			distinct_on:"wevybe_MatchCode_select_column",
+			order_by:"wevybe_MatchCode_order_by",
+			where:"wevybe_MatchCode_bool_exp"
+		},
+		wevybe_MatchCode_by_pk:{
+
+		},
 		wevybe_Match_aggregate:{
 			distinct_on:"wevybe_Match_select_column",
 			order_by:"wevybe_Match_order_by",
 			where:"wevybe_Match_bool_exp"
 		},
 		wevybe_Match_by_pk:{
-			id:"bigint"
+			creator_id:"uuid",
+			receiver_id:"uuid"
+		},
+		wevybe_PushDevice:{
+			distinct_on:"wevybe_PushDevice_select_column",
+			order_by:"wevybe_PushDevice_order_by",
+			where:"wevybe_PushDevice_bool_exp"
+		},
+		wevybe_PushDevice_aggregate:{
+			distinct_on:"wevybe_PushDevice_select_column",
+			order_by:"wevybe_PushDevice_order_by",
+			where:"wevybe_PushDevice_bool_exp"
+		},
+		wevybe_PushDevice_by_pk:{
+
 		},
 		wevybe_ServiceName:{
 			distinct_on:"wevybe_ServiceName_select_column",
@@ -3033,9 +3185,9 @@ export const AllTypesProps: Record<string,any> = {
 		created_at:"numeric_comparison_exp",
 		human_id:"uuid_comparison_exp",
 		id:"String_comparison_exp",
-		owner_streaming_id:"String_comparison_exp",
+		owner_human_id:"uuid_comparison_exp",
 		snapshot_id:"String_comparison_exp",
-		streaming_id:"String_comparison_exp"
+		uri:"String_comparison_exp"
 	},
 	spotify_DeltaPlaylist_constraint: "enum" as const,
 	spotify_DeltaPlaylist_inc_input:{
@@ -3043,7 +3195,8 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	spotify_DeltaPlaylist_insert_input:{
 		created_at:"numeric",
-		human_id:"uuid"
+		human_id:"uuid",
+		owner_human_id:"uuid"
 	},
 	spotify_DeltaPlaylist_on_conflict:{
 		constraint:"spotify_DeltaPlaylist_constraint",
@@ -3054,17 +3207,19 @@ export const AllTypesProps: Record<string,any> = {
 		created_at:"order_by",
 		human_id:"order_by",
 		id:"order_by",
-		owner_streaming_id:"order_by",
+		owner_human_id:"order_by",
 		snapshot_id:"order_by",
-		streaming_id:"order_by"
+		uri:"order_by"
 	},
 	spotify_DeltaPlaylist_pk_columns_input:{
-
+		human_id:"uuid",
+		owner_human_id:"uuid"
 	},
 	spotify_DeltaPlaylist_select_column: "enum" as const,
 	spotify_DeltaPlaylist_set_input:{
 		created_at:"numeric",
-		human_id:"uuid"
+		human_id:"uuid",
+		owner_human_id:"uuid"
 	},
 	spotify_DeltaPlaylist_stream_cursor_input:{
 		initial_value:"spotify_DeltaPlaylist_stream_cursor_value_input",
@@ -3072,7 +3227,8 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	spotify_DeltaPlaylist_stream_cursor_value_input:{
 		created_at:"numeric",
-		human_id:"uuid"
+		human_id:"uuid",
+		owner_human_id:"uuid"
 	},
 	spotify_DeltaPlaylist_update_column: "enum" as const,
 	spotify_DeltaPlaylist_updates:{
@@ -3091,15 +3247,17 @@ export const AllTypesProps: Record<string,any> = {
 		_or:"spotify_GeneralPlaylist_bool_exp",
 		created_at:"numeric_comparison_exp",
 		id:"String_comparison_exp",
-		owner_streaming_id:"String_comparison_exp",
-		snapshot_id:"String_comparison_exp"
+		owner_human_id:"uuid_comparison_exp",
+		snapshot_id:"String_comparison_exp",
+		uri:"String_comparison_exp"
 	},
 	spotify_GeneralPlaylist_constraint: "enum" as const,
 	spotify_GeneralPlaylist_inc_input:{
 		created_at:"numeric"
 	},
 	spotify_GeneralPlaylist_insert_input:{
-		created_at:"numeric"
+		created_at:"numeric",
+		owner_human_id:"uuid"
 	},
 	spotify_GeneralPlaylist_on_conflict:{
 		constraint:"spotify_GeneralPlaylist_constraint",
@@ -3109,22 +3267,25 @@ export const AllTypesProps: Record<string,any> = {
 	spotify_GeneralPlaylist_order_by:{
 		created_at:"order_by",
 		id:"order_by",
-		owner_streaming_id:"order_by",
-		snapshot_id:"order_by"
+		owner_human_id:"order_by",
+		snapshot_id:"order_by",
+		uri:"order_by"
 	},
 	spotify_GeneralPlaylist_pk_columns_input:{
 
 	},
 	spotify_GeneralPlaylist_select_column: "enum" as const,
 	spotify_GeneralPlaylist_set_input:{
-		created_at:"numeric"
+		created_at:"numeric",
+		owner_human_id:"uuid"
 	},
 	spotify_GeneralPlaylist_stream_cursor_input:{
 		initial_value:"spotify_GeneralPlaylist_stream_cursor_value_input",
 		ordering:"cursor_ordering"
 	},
 	spotify_GeneralPlaylist_stream_cursor_value_input:{
-		created_at:"numeric"
+		created_at:"numeric",
+		owner_human_id:"uuid"
 	},
 	spotify_GeneralPlaylist_update_column: "enum" as const,
 	spotify_GeneralPlaylist_updates:{
@@ -3142,6 +3303,7 @@ export const AllTypesProps: Record<string,any> = {
 		_not:"spotify_Human_bool_exp",
 		_or:"spotify_Human_bool_exp",
 		access_token:"String_comparison_exp",
+		country:"bpchar_comparison_exp",
 		expires_at:"bigint_comparison_exp",
 		owner:"wevybe_Human_bool_exp",
 		owner_id:"uuid_comparison_exp",
@@ -3157,6 +3319,7 @@ export const AllTypesProps: Record<string,any> = {
 		updated_at:"bigint"
 	},
 	spotify_Human_insert_input:{
+		country:"bpchar",
 		expires_at:"bigint",
 		owner:"wevybe_Human_obj_rel_insert_input",
 		owner_id:"uuid",
@@ -3173,6 +3336,7 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	spotify_Human_order_by:{
 		access_token:"order_by",
+		country:"order_by",
 		expires_at:"order_by",
 		owner:"wevybe_Human_order_by",
 		owner_id:"order_by",
@@ -3187,6 +3351,7 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	spotify_Human_select_column: "enum" as const,
 	spotify_Human_set_input:{
+		country:"bpchar",
 		expires_at:"bigint",
 		owner_id:"uuid",
 		updated_at:"bigint"
@@ -3196,6 +3361,7 @@ export const AllTypesProps: Record<string,any> = {
 		ordering:"cursor_ordering"
 	},
 	spotify_Human_stream_cursor_value_input:{
+		country:"bpchar",
 		expires_at:"bigint",
 		owner_id:"uuid",
 		updated_at:"bigint"
@@ -3224,6 +3390,7 @@ export const AllTypesProps: Record<string,any> = {
 		streaming_id:"String_comparison_exp",
 		wevybe_id:"uuid_comparison_exp"
 	},
+	spotify_Like_constraint: "enum" as const,
 	spotify_Like_inc_input:{
 		created_at:"bigint"
 	},
@@ -3232,6 +3399,11 @@ export const AllTypesProps: Record<string,any> = {
 		WeVybeHuman:"wevybe_Human_obj_rel_insert_input",
 		created_at:"bigint",
 		wevybe_id:"uuid"
+	},
+	spotify_Like_on_conflict:{
+		constraint:"spotify_Like_constraint",
+		update_columns:"spotify_Like_update_column",
+		where:"spotify_Like_bool_exp"
 	},
 	spotify_Like_order_by:{
 		SpotifyHuman:"spotify_Human_order_by",
@@ -3242,6 +3414,9 @@ export const AllTypesProps: Record<string,any> = {
 		item_type:"order_by",
 		streaming_id:"order_by",
 		wevybe_id:"order_by"
+	},
+	spotify_Like_pk_columns_input:{
+		wevybe_id:"uuid"
 	},
 	spotify_Like_select_column: "enum" as const,
 	spotify_Like_set_input:{
@@ -3256,6 +3431,7 @@ export const AllTypesProps: Record<string,any> = {
 		created_at:"bigint",
 		wevybe_id:"uuid"
 	},
+	spotify_Like_update_column: "enum" as const,
 	spotify_Like_updates:{
 		_inc:"spotify_Like_inc_input",
 		_set:"spotify_Like_set_input",
@@ -3273,9 +3449,9 @@ export const AllTypesProps: Record<string,any> = {
 		created_at:"numeric_comparison_exp",
 		human_id:"uuid_comparison_exp",
 		id:"String_comparison_exp",
-		owner_streaming_id:"String_comparison_exp",
+		owner_human_id:"uuid_comparison_exp",
 		snapshot_id:"String_comparison_exp",
-		streaming_id:"String_comparison_exp"
+		uri:"String_comparison_exp"
 	},
 	spotify_MatchPlaylist_constraint: "enum" as const,
 	spotify_MatchPlaylist_inc_input:{
@@ -3283,7 +3459,8 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	spotify_MatchPlaylist_insert_input:{
 		created_at:"numeric",
-		human_id:"uuid"
+		human_id:"uuid",
+		owner_human_id:"uuid"
 	},
 	spotify_MatchPlaylist_on_conflict:{
 		constraint:"spotify_MatchPlaylist_constraint",
@@ -3294,17 +3471,19 @@ export const AllTypesProps: Record<string,any> = {
 		created_at:"order_by",
 		human_id:"order_by",
 		id:"order_by",
-		owner_streaming_id:"order_by",
+		owner_human_id:"order_by",
 		snapshot_id:"order_by",
-		streaming_id:"order_by"
+		uri:"order_by"
 	},
 	spotify_MatchPlaylist_pk_columns_input:{
-
+		human_id:"uuid",
+		owner_human_id:"uuid"
 	},
 	spotify_MatchPlaylist_select_column: "enum" as const,
 	spotify_MatchPlaylist_set_input:{
 		created_at:"numeric",
-		human_id:"uuid"
+		human_id:"uuid",
+		owner_human_id:"uuid"
 	},
 	spotify_MatchPlaylist_stream_cursor_input:{
 		initial_value:"spotify_MatchPlaylist_stream_cursor_value_input",
@@ -3312,71 +3491,14 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	spotify_MatchPlaylist_stream_cursor_value_input:{
 		created_at:"numeric",
-		human_id:"uuid"
+		human_id:"uuid",
+		owner_human_id:"uuid"
 	},
 	spotify_MatchPlaylist_update_column: "enum" as const,
 	spotify_MatchPlaylist_updates:{
 		_inc:"spotify_MatchPlaylist_inc_input",
 		_set:"spotify_MatchPlaylist_set_input",
 		where:"spotify_MatchPlaylist_bool_exp"
-	},
-	spotify_likes_aggregate_fields:{
-		count:{
-			columns:"spotify_likes_select_column"
-		}
-	},
-	spotify_likes_bool_exp:{
-		SpotifyHuman:"spotify_Human_bool_exp",
-		WeVybeHuman:"wevybe_Human_bool_exp",
-		_and:"spotify_likes_bool_exp",
-		_not:"spotify_likes_bool_exp",
-		_or:"spotify_likes_bool_exp",
-		human_id:"uuid_comparison_exp",
-		id:"Int_comparison_exp",
-		streaming_id:"String_comparison_exp",
-		track_id:"Int_comparison_exp"
-	},
-	spotify_likes_constraint: "enum" as const,
-	spotify_likes_inc_input:{
-
-	},
-	spotify_likes_insert_input:{
-		SpotifyHuman:"spotify_Human_obj_rel_insert_input",
-		WeVybeHuman:"wevybe_Human_obj_rel_insert_input",
-		human_id:"uuid"
-	},
-	spotify_likes_on_conflict:{
-		constraint:"spotify_likes_constraint",
-		update_columns:"spotify_likes_update_column",
-		where:"spotify_likes_bool_exp"
-	},
-	spotify_likes_order_by:{
-		SpotifyHuman:"spotify_Human_order_by",
-		WeVybeHuman:"wevybe_Human_order_by",
-		human_id:"order_by",
-		id:"order_by",
-		streaming_id:"order_by",
-		track_id:"order_by"
-	},
-	spotify_likes_pk_columns_input:{
-
-	},
-	spotify_likes_select_column: "enum" as const,
-	spotify_likes_set_input:{
-		human_id:"uuid"
-	},
-	spotify_likes_stream_cursor_input:{
-		initial_value:"spotify_likes_stream_cursor_value_input",
-		ordering:"cursor_ordering"
-	},
-	spotify_likes_stream_cursor_value_input:{
-		human_id:"uuid"
-	},
-	spotify_likes_update_column: "enum" as const,
-	spotify_likes_updates:{
-		_inc:"spotify_likes_inc_input",
-		_set:"spotify_likes_set_input",
-		where:"spotify_likes_bool_exp"
 	},
 	st_d_within_geography_input:{
 		from:"geography"
@@ -3787,7 +3909,8 @@ export const AllTypesProps: Record<string,any> = {
 			where:"spotify_DeltaPlaylist_bool_exp"
 		},
 		spotify_DeltaPlaylist_by_pk:{
-
+			human_id:"uuid",
+			owner_human_id:"uuid"
 		},
 		spotify_DeltaPlaylist_stream:{
 			cursor:"spotify_DeltaPlaylist_stream_cursor_input",
@@ -3837,6 +3960,9 @@ export const AllTypesProps: Record<string,any> = {
 			order_by:"spotify_Like_order_by",
 			where:"spotify_Like_bool_exp"
 		},
+		spotify_Like_by_pk:{
+			wevybe_id:"uuid"
+		},
 		spotify_Like_stream:{
 			cursor:"spotify_Like_stream_cursor_input",
 			where:"spotify_Like_bool_exp"
@@ -3852,28 +3978,47 @@ export const AllTypesProps: Record<string,any> = {
 			where:"spotify_MatchPlaylist_bool_exp"
 		},
 		spotify_MatchPlaylist_by_pk:{
-
+			human_id:"uuid",
+			owner_human_id:"uuid"
 		},
 		spotify_MatchPlaylist_stream:{
 			cursor:"spotify_MatchPlaylist_stream_cursor_input",
 			where:"spotify_MatchPlaylist_bool_exp"
 		},
-		spotify_likes:{
-			distinct_on:"spotify_likes_select_column",
-			order_by:"spotify_likes_order_by",
-			where:"spotify_likes_bool_exp"
+		wevybe_BlockedHuman:{
+			distinct_on:"wevybe_BlockedHuman_select_column",
+			order_by:"wevybe_BlockedHuman_order_by",
+			where:"wevybe_BlockedHuman_bool_exp"
 		},
-		spotify_likes_aggregate:{
-			distinct_on:"spotify_likes_select_column",
-			order_by:"spotify_likes_order_by",
-			where:"spotify_likes_bool_exp"
+		wevybe_BlockedHuman_aggregate:{
+			distinct_on:"wevybe_BlockedHuman_select_column",
+			order_by:"wevybe_BlockedHuman_order_by",
+			where:"wevybe_BlockedHuman_bool_exp"
 		},
-		spotify_likes_by_pk:{
-
+		wevybe_BlockedHuman_by_pk:{
+			blocked_id:"uuid",
+			creator_id:"uuid"
 		},
-		spotify_likes_stream:{
-			cursor:"spotify_likes_stream_cursor_input",
-			where:"spotify_likes_bool_exp"
+		wevybe_BlockedHuman_stream:{
+			cursor:"wevybe_BlockedHuman_stream_cursor_input",
+			where:"wevybe_BlockedHuman_bool_exp"
+		},
+		wevybe_FarewelledHuman:{
+			distinct_on:"wevybe_FarewelledHuman_select_column",
+			order_by:"wevybe_FarewelledHuman_order_by",
+			where:"wevybe_FarewelledHuman_bool_exp"
+		},
+		wevybe_FarewelledHuman_aggregate:{
+			distinct_on:"wevybe_FarewelledHuman_select_column",
+			order_by:"wevybe_FarewelledHuman_order_by",
+			where:"wevybe_FarewelledHuman_bool_exp"
+		},
+		wevybe_FarewelledHuman_by_pk:{
+			id:"uuid"
+		},
+		wevybe_FarewelledHuman_stream:{
+			cursor:"wevybe_FarewelledHuman_stream_cursor_input",
+			where:"wevybe_FarewelledHuman_bool_exp"
 		},
 		wevybe_Group:{
 			distinct_on:"wevybe_Group_select_column",
@@ -3967,17 +4112,52 @@ export const AllTypesProps: Record<string,any> = {
 			order_by:"wevybe_Match_order_by",
 			where:"wevybe_Match_bool_exp"
 		},
+		wevybe_MatchCode:{
+			distinct_on:"wevybe_MatchCode_select_column",
+			order_by:"wevybe_MatchCode_order_by",
+			where:"wevybe_MatchCode_bool_exp"
+		},
+		wevybe_MatchCode_aggregate:{
+			distinct_on:"wevybe_MatchCode_select_column",
+			order_by:"wevybe_MatchCode_order_by",
+			where:"wevybe_MatchCode_bool_exp"
+		},
+		wevybe_MatchCode_by_pk:{
+
+		},
+		wevybe_MatchCode_stream:{
+			cursor:"wevybe_MatchCode_stream_cursor_input",
+			where:"wevybe_MatchCode_bool_exp"
+		},
 		wevybe_Match_aggregate:{
 			distinct_on:"wevybe_Match_select_column",
 			order_by:"wevybe_Match_order_by",
 			where:"wevybe_Match_bool_exp"
 		},
 		wevybe_Match_by_pk:{
-			id:"bigint"
+			creator_id:"uuid",
+			receiver_id:"uuid"
 		},
 		wevybe_Match_stream:{
 			cursor:"wevybe_Match_stream_cursor_input",
 			where:"wevybe_Match_bool_exp"
+		},
+		wevybe_PushDevice:{
+			distinct_on:"wevybe_PushDevice_select_column",
+			order_by:"wevybe_PushDevice_order_by",
+			where:"wevybe_PushDevice_bool_exp"
+		},
+		wevybe_PushDevice_aggregate:{
+			distinct_on:"wevybe_PushDevice_select_column",
+			order_by:"wevybe_PushDevice_order_by",
+			where:"wevybe_PushDevice_bool_exp"
+		},
+		wevybe_PushDevice_by_pk:{
+
+		},
+		wevybe_PushDevice_stream:{
+			cursor:"wevybe_PushDevice_stream_cursor_input",
+			where:"wevybe_PushDevice_bool_exp"
 		},
 		wevybe_ServiceName:{
 			distinct_on:"wevybe_ServiceName_select_column",
@@ -4042,6 +4222,190 @@ export const AllTypesProps: Record<string,any> = {
 		_neq:"uuid",
 		_nin:"uuid"
 	},
+	wevybe_BlockedHuman_aggregate_bool_exp:{
+		count:"wevybe_BlockedHuman_aggregate_bool_exp_count"
+	},
+	wevybe_BlockedHuman_aggregate_bool_exp_count:{
+		arguments:"wevybe_BlockedHuman_select_column",
+		filter:"wevybe_BlockedHuman_bool_exp",
+		predicate:"Int_comparison_exp"
+	},
+	wevybe_BlockedHuman_aggregate_fields:{
+		count:{
+			columns:"wevybe_BlockedHuman_select_column"
+		}
+	},
+	wevybe_BlockedHuman_aggregate_order_by:{
+		avg:"wevybe_BlockedHuman_avg_order_by",
+		count:"order_by",
+		max:"wevybe_BlockedHuman_max_order_by",
+		min:"wevybe_BlockedHuman_min_order_by",
+		stddev:"wevybe_BlockedHuman_stddev_order_by",
+		stddev_pop:"wevybe_BlockedHuman_stddev_pop_order_by",
+		stddev_samp:"wevybe_BlockedHuman_stddev_samp_order_by",
+		sum:"wevybe_BlockedHuman_sum_order_by",
+		var_pop:"wevybe_BlockedHuman_var_pop_order_by",
+		var_samp:"wevybe_BlockedHuman_var_samp_order_by",
+		variance:"wevybe_BlockedHuman_variance_order_by"
+	},
+	wevybe_BlockedHuman_arr_rel_insert_input:{
+		data:"wevybe_BlockedHuman_insert_input",
+		on_conflict:"wevybe_BlockedHuman_on_conflict"
+	},
+	wevybe_BlockedHuman_avg_order_by:{
+		created_at:"order_by"
+	},
+	wevybe_BlockedHuman_bool_exp:{
+		_and:"wevybe_BlockedHuman_bool_exp",
+		_not:"wevybe_BlockedHuman_bool_exp",
+		_or:"wevybe_BlockedHuman_bool_exp",
+		blocked_id:"uuid_comparison_exp",
+		created_at:"bigint_comparison_exp",
+		creator_id:"uuid_comparison_exp"
+	},
+	wevybe_BlockedHuman_constraint: "enum" as const,
+	wevybe_BlockedHuman_inc_input:{
+		created_at:"bigint"
+	},
+	wevybe_BlockedHuman_insert_input:{
+		blocked_id:"uuid",
+		created_at:"bigint",
+		creator_id:"uuid"
+	},
+	wevybe_BlockedHuman_max_order_by:{
+		blocked_id:"order_by",
+		created_at:"order_by",
+		creator_id:"order_by"
+	},
+	wevybe_BlockedHuman_min_order_by:{
+		blocked_id:"order_by",
+		created_at:"order_by",
+		creator_id:"order_by"
+	},
+	wevybe_BlockedHuman_on_conflict:{
+		constraint:"wevybe_BlockedHuman_constraint",
+		update_columns:"wevybe_BlockedHuman_update_column",
+		where:"wevybe_BlockedHuman_bool_exp"
+	},
+	wevybe_BlockedHuman_order_by:{
+		blocked_id:"order_by",
+		created_at:"order_by",
+		creator_id:"order_by"
+	},
+	wevybe_BlockedHuman_pk_columns_input:{
+		blocked_id:"uuid",
+		creator_id:"uuid"
+	},
+	wevybe_BlockedHuman_select_column: "enum" as const,
+	wevybe_BlockedHuman_set_input:{
+		blocked_id:"uuid",
+		created_at:"bigint",
+		creator_id:"uuid"
+	},
+	wevybe_BlockedHuman_stddev_order_by:{
+		created_at:"order_by"
+	},
+	wevybe_BlockedHuman_stddev_pop_order_by:{
+		created_at:"order_by"
+	},
+	wevybe_BlockedHuman_stddev_samp_order_by:{
+		created_at:"order_by"
+	},
+	wevybe_BlockedHuman_stream_cursor_input:{
+		initial_value:"wevybe_BlockedHuman_stream_cursor_value_input",
+		ordering:"cursor_ordering"
+	},
+	wevybe_BlockedHuman_stream_cursor_value_input:{
+		blocked_id:"uuid",
+		created_at:"bigint",
+		creator_id:"uuid"
+	},
+	wevybe_BlockedHuman_sum_order_by:{
+		created_at:"order_by"
+	},
+	wevybe_BlockedHuman_update_column: "enum" as const,
+	wevybe_BlockedHuman_updates:{
+		_inc:"wevybe_BlockedHuman_inc_input",
+		_set:"wevybe_BlockedHuman_set_input",
+		where:"wevybe_BlockedHuman_bool_exp"
+	},
+	wevybe_BlockedHuman_var_pop_order_by:{
+		created_at:"order_by"
+	},
+	wevybe_BlockedHuman_var_samp_order_by:{
+		created_at:"order_by"
+	},
+	wevybe_BlockedHuman_variance_order_by:{
+		created_at:"order_by"
+	},
+	wevybe_FarewelledHuman_aggregate_fields:{
+		count:{
+			columns:"wevybe_FarewelledHuman_select_column"
+		}
+	},
+	wevybe_FarewelledHuman_bool_exp:{
+		_and:"wevybe_FarewelledHuman_bool_exp",
+		_not:"wevybe_FarewelledHuman_bool_exp",
+		_or:"wevybe_FarewelledHuman_bool_exp",
+		created_at:"numeric_comparison_exp",
+		deleted_at:"numeric_comparison_exp",
+		id:"uuid_comparison_exp",
+		invited_by:"uuid_comparison_exp",
+		together_since:"numeric_comparison_exp"
+	},
+	wevybe_FarewelledHuman_constraint: "enum" as const,
+	wevybe_FarewelledHuman_inc_input:{
+		created_at:"numeric",
+		deleted_at:"numeric",
+		together_since:"numeric"
+	},
+	wevybe_FarewelledHuman_insert_input:{
+		created_at:"numeric",
+		deleted_at:"numeric",
+		id:"uuid",
+		invited_by:"uuid",
+		together_since:"numeric"
+	},
+	wevybe_FarewelledHuman_on_conflict:{
+		constraint:"wevybe_FarewelledHuman_constraint",
+		update_columns:"wevybe_FarewelledHuman_update_column",
+		where:"wevybe_FarewelledHuman_bool_exp"
+	},
+	wevybe_FarewelledHuman_order_by:{
+		created_at:"order_by",
+		deleted_at:"order_by",
+		id:"order_by",
+		invited_by:"order_by",
+		together_since:"order_by"
+	},
+	wevybe_FarewelledHuman_pk_columns_input:{
+		id:"uuid"
+	},
+	wevybe_FarewelledHuman_select_column: "enum" as const,
+	wevybe_FarewelledHuman_set_input:{
+		created_at:"numeric",
+		deleted_at:"numeric",
+		id:"uuid",
+		invited_by:"uuid",
+		together_since:"numeric"
+	},
+	wevybe_FarewelledHuman_stream_cursor_input:{
+		initial_value:"wevybe_FarewelledHuman_stream_cursor_value_input",
+		ordering:"cursor_ordering"
+	},
+	wevybe_FarewelledHuman_stream_cursor_value_input:{
+		created_at:"numeric",
+		deleted_at:"numeric",
+		id:"uuid",
+		invited_by:"uuid",
+		together_since:"numeric"
+	},
+	wevybe_FarewelledHuman_update_column: "enum" as const,
+	wevybe_FarewelledHuman_updates:{
+		_inc:"wevybe_FarewelledHuman_inc_input",
+		_set:"wevybe_FarewelledHuman_set_input",
+		where:"wevybe_FarewelledHuman_bool_exp"
+	},
 	wevybe_Group:{
 		members:{
 			distinct_on:"wevybe_GroupMember_select_column",
@@ -4065,7 +4429,19 @@ export const AllTypesProps: Record<string,any> = {
 		}
 	},
 	wevybe_GroupMember_aggregate_bool_exp:{
+		bool_and:"wevybe_GroupMember_aggregate_bool_exp_bool_and",
+		bool_or:"wevybe_GroupMember_aggregate_bool_exp_bool_or",
 		count:"wevybe_GroupMember_aggregate_bool_exp_count"
+	},
+	wevybe_GroupMember_aggregate_bool_exp_bool_and:{
+		arguments:"wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns",
+		filter:"wevybe_GroupMember_bool_exp",
+		predicate:"Boolean_comparison_exp"
+	},
+	wevybe_GroupMember_aggregate_bool_exp_bool_or:{
+		arguments:"wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns",
+		filter:"wevybe_GroupMember_bool_exp",
+		predicate:"Boolean_comparison_exp"
 	},
 	wevybe_GroupMember_aggregate_bool_exp_count:{
 		arguments:"wevybe_GroupMember_select_column",
@@ -4102,11 +4478,11 @@ export const AllTypesProps: Record<string,any> = {
 		_not:"wevybe_GroupMember_bool_exp",
 		_or:"wevybe_GroupMember_bool_exp",
 		created_at:"bigint_comparison_exp",
+		deleted:"Boolean_comparison_exp",
 		group:"wevybe_Group_bool_exp",
 		group_id:"uuid_comparison_exp",
 		human:"wevybe_Human_bool_exp",
-		human_id:"uuid_comparison_exp",
-		id:"uuid_comparison_exp"
+		human_id:"uuid_comparison_exp"
 	},
 	wevybe_GroupMember_constraint: "enum" as const,
 	wevybe_GroupMember_inc_input:{
@@ -4117,20 +4493,17 @@ export const AllTypesProps: Record<string,any> = {
 		group:"wevybe_Group_obj_rel_insert_input",
 		group_id:"uuid",
 		human:"wevybe_Human_obj_rel_insert_input",
-		human_id:"uuid",
-		id:"uuid"
+		human_id:"uuid"
 	},
 	wevybe_GroupMember_max_order_by:{
 		created_at:"order_by",
 		group_id:"order_by",
-		human_id:"order_by",
-		id:"order_by"
+		human_id:"order_by"
 	},
 	wevybe_GroupMember_min_order_by:{
 		created_at:"order_by",
 		group_id:"order_by",
-		human_id:"order_by",
-		id:"order_by"
+		human_id:"order_by"
 	},
 	wevybe_GroupMember_obj_rel_insert_input:{
 		data:"wevybe_GroupMember_insert_input",
@@ -4143,22 +4516,23 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	wevybe_GroupMember_order_by:{
 		created_at:"order_by",
+		deleted:"order_by",
 		group:"wevybe_Group_order_by",
 		group_id:"order_by",
 		human:"wevybe_Human_order_by",
-		human_id:"order_by",
-		id:"order_by"
+		human_id:"order_by"
 	},
 	wevybe_GroupMember_pk_columns_input:{
 		group_id:"uuid",
 		human_id:"uuid"
 	},
 	wevybe_GroupMember_select_column: "enum" as const,
+	wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns: "enum" as const,
+	wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns: "enum" as const,
 	wevybe_GroupMember_set_input:{
 		created_at:"bigint",
 		group_id:"uuid",
-		human_id:"uuid",
-		id:"uuid"
+		human_id:"uuid"
 	},
 	wevybe_GroupMember_stddev_order_by:{
 		created_at:"order_by"
@@ -4176,8 +4550,7 @@ export const AllTypesProps: Record<string,any> = {
 	wevybe_GroupMember_stream_cursor_value_input:{
 		created_at:"bigint",
 		group_id:"uuid",
-		human_id:"uuid",
-		id:"uuid"
+		human_id:"uuid"
 	},
 	wevybe_GroupMember_sum_order_by:{
 		created_at:"order_by"
@@ -4355,6 +4728,7 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	wevybe_Group_avg_order_by:{
 		created_at:"order_by",
+		members_updated_at:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Group_bool_exp:{
@@ -4365,17 +4739,19 @@ export const AllTypesProps: Record<string,any> = {
 		creator:"wevybe_Human_bool_exp",
 		creator_id:"uuid_comparison_exp",
 		id:"uuid_comparison_exp",
-		image:"String_comparison_exp",
+		member_count:"Int_comparison_exp",
 		members:"wevybe_GroupMember_bool_exp",
 		members_aggregate:"wevybe_GroupMember_aggregate_bool_exp",
+		members_updated_at:"bigint_comparison_exp",
 		moderators:"wevybe_GroupModerator_bool_exp",
 		moderators_aggregate:"wevybe_GroupModerator_aggregate_bool_exp",
-		name:"bpchar_comparison_exp",
+		name:"String_comparison_exp",
 		updated_at:"bigint_comparison_exp"
 	},
 	wevybe_Group_constraint: "enum" as const,
 	wevybe_Group_inc_input:{
 		created_at:"bigint",
+		members_updated_at:"bigint",
 		updated_at:"bigint"
 	},
 	wevybe_Group_insert_input:{
@@ -4384,15 +4760,15 @@ export const AllTypesProps: Record<string,any> = {
 		creator_id:"uuid",
 		id:"uuid",
 		members:"wevybe_GroupMember_arr_rel_insert_input",
+		members_updated_at:"bigint",
 		moderators:"wevybe_GroupModerator_arr_rel_insert_input",
-		name:"bpchar",
 		updated_at:"bigint"
 	},
 	wevybe_Group_max_order_by:{
 		created_at:"order_by",
 		creator_id:"order_by",
 		id:"order_by",
-		image:"order_by",
+		members_updated_at:"order_by",
 		name:"order_by",
 		updated_at:"order_by"
 	},
@@ -4400,7 +4776,7 @@ export const AllTypesProps: Record<string,any> = {
 		created_at:"order_by",
 		creator_id:"order_by",
 		id:"order_by",
-		image:"order_by",
+		members_updated_at:"order_by",
 		name:"order_by",
 		updated_at:"order_by"
 	},
@@ -4418,8 +4794,9 @@ export const AllTypesProps: Record<string,any> = {
 		creator:"wevybe_Human_order_by",
 		creator_id:"order_by",
 		id:"order_by",
-		image:"order_by",
+		member_count:"order_by",
 		members_aggregate:"wevybe_GroupMember_aggregate_order_by",
+		members_updated_at:"order_by",
 		moderators_aggregate:"wevybe_GroupModerator_aggregate_order_by",
 		name:"order_by",
 		updated_at:"order_by"
@@ -4432,19 +4809,22 @@ export const AllTypesProps: Record<string,any> = {
 		created_at:"bigint",
 		creator_id:"uuid",
 		id:"uuid",
-		name:"bpchar",
+		members_updated_at:"bigint",
 		updated_at:"bigint"
 	},
 	wevybe_Group_stddev_order_by:{
 		created_at:"order_by",
+		members_updated_at:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Group_stddev_pop_order_by:{
 		created_at:"order_by",
+		members_updated_at:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Group_stddev_samp_order_by:{
 		created_at:"order_by",
+		members_updated_at:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Group_stream_cursor_input:{
@@ -4455,11 +4835,12 @@ export const AllTypesProps: Record<string,any> = {
 		created_at:"bigint",
 		creator_id:"uuid",
 		id:"uuid",
-		name:"bpchar",
+		members_updated_at:"bigint",
 		updated_at:"bigint"
 	},
 	wevybe_Group_sum_order_by:{
 		created_at:"order_by",
+		members_updated_at:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Group_update_column: "enum" as const,
@@ -4470,14 +4851,17 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	wevybe_Group_var_pop_order_by:{
 		created_at:"order_by",
+		members_updated_at:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Group_var_samp_order_by:{
 		created_at:"order_by",
+		members_updated_at:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Group_variance_order_by:{
 		created_at:"order_by",
+		members_updated_at:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Human:{
@@ -4501,6 +4885,16 @@ export const AllTypesProps: Record<string,any> = {
 			order_by:"wevybe_GroupMember_order_by",
 			where:"wevybe_GroupMember_bool_exp"
 		},
+		has_blocked:{
+			distinct_on:"wevybe_BlockedHuman_select_column",
+			order_by:"wevybe_BlockedHuman_order_by",
+			where:"wevybe_BlockedHuman_bool_exp"
+		},
+		has_blocked_aggregate:{
+			distinct_on:"wevybe_BlockedHuman_select_column",
+			order_by:"wevybe_BlockedHuman_order_by",
+			where:"wevybe_BlockedHuman_bool_exp"
+		},
 		invited_humans:{
 			distinct_on:"wevybe_Human_select_column",
 			order_by:"wevybe_Human_order_by",
@@ -4516,17 +4910,17 @@ export const AllTypesProps: Record<string,any> = {
 			order_by:"wevybe_Key_order_by",
 			where:"wevybe_Key_bool_exp"
 		},
-		keysBySpendOn:{
-			distinct_on:"wevybe_Key_select_column",
-			order_by:"wevybe_Key_order_by",
-			where:"wevybe_Key_bool_exp"
-		},
-		keysBySpendOn_aggregate:{
-			distinct_on:"wevybe_Key_select_column",
-			order_by:"wevybe_Key_order_by",
-			where:"wevybe_Key_bool_exp"
-		},
 		keys_aggregate:{
+			distinct_on:"wevybe_Key_select_column",
+			order_by:"wevybe_Key_order_by",
+			where:"wevybe_Key_bool_exp"
+		},
+		keys_by_spend_on:{
+			distinct_on:"wevybe_Key_select_column",
+			order_by:"wevybe_Key_order_by",
+			where:"wevybe_Key_bool_exp"
+		},
+		keys_by_spend_on_aggregate:{
 			distinct_on:"wevybe_Key_select_column",
 			order_by:"wevybe_Key_order_by",
 			where:"wevybe_Key_bool_exp"
@@ -4614,6 +5008,8 @@ export const AllTypesProps: Record<string,any> = {
 		email_notifications:"Boolean_comparison_exp",
 		groups:"wevybe_GroupMember_bool_exp",
 		groups_aggregate:"wevybe_GroupMember_aggregate_bool_exp",
+		has_blocked:"wevybe_BlockedHuman_bool_exp",
+		has_blocked_aggregate:"wevybe_BlockedHuman_aggregate_bool_exp",
 		id:"uuid_comparison_exp",
 		invite_code:"Int_comparison_exp",
 		invited_by:"uuid_comparison_exp",
@@ -4621,9 +5017,9 @@ export const AllTypesProps: Record<string,any> = {
 		invited_humans:"wevybe_Human_bool_exp",
 		invited_humans_aggregate:"wevybe_Human_aggregate_bool_exp",
 		keys:"wevybe_Key_bool_exp",
-		keysBySpendOn:"wevybe_Key_bool_exp",
-		keysBySpendOn_aggregate:"wevybe_Key_aggregate_bool_exp",
 		keys_aggregate:"wevybe_Key_aggregate_bool_exp",
+		keys_by_spend_on:"wevybe_Key_bool_exp",
+		keys_by_spend_on_aggregate:"wevybe_Key_aggregate_bool_exp",
 		matched_with:"wevybe_Match_bool_exp",
 		matched_with_aggregate:"wevybe_Match_aggregate_bool_exp",
 		matched_with_me:"wevybe_Match_bool_exp",
@@ -4635,6 +5031,7 @@ export const AllTypesProps: Record<string,any> = {
 		push_notifications:"Boolean_comparison_exp",
 		push_p256dh:"String_comparison_exp",
 		spotify:"spotify_Human_bool_exp",
+		status:"String_comparison_exp",
 		stripe_id:"String_comparison_exp",
 		timezone_offset:"Int_comparison_exp",
 		together_member:"Boolean_comparison_exp",
@@ -4654,12 +5051,13 @@ export const AllTypesProps: Record<string,any> = {
 		created_at:"bigint",
 		created_groups:"wevybe_Group_arr_rel_insert_input",
 		groups:"wevybe_GroupMember_arr_rel_insert_input",
+		has_blocked:"wevybe_BlockedHuman_arr_rel_insert_input",
 		id:"uuid",
 		invited_by:"uuid",
 		invited_by_human:"wevybe_Human_obj_rel_insert_input",
 		invited_humans:"wevybe_Human_arr_rel_insert_input",
 		keys:"wevybe_Key_arr_rel_insert_input",
-		keysBySpendOn:"wevybe_Key_arr_rel_insert_input",
+		keys_by_spend_on:"wevybe_Key_arr_rel_insert_input",
 		matched_with:"wevybe_Match_arr_rel_insert_input",
 		matched_with_me:"wevybe_Match_arr_rel_insert_input",
 		phone:"bpchar",
@@ -4680,6 +5078,7 @@ export const AllTypesProps: Record<string,any> = {
 		push_auth:"order_by",
 		push_endpoint:"order_by",
 		push_p256dh:"order_by",
+		status:"order_by",
 		stripe_id:"order_by",
 		timezone_offset:"order_by",
 		together_since:"order_by",
@@ -4698,6 +5097,7 @@ export const AllTypesProps: Record<string,any> = {
 		push_auth:"order_by",
 		push_endpoint:"order_by",
 		push_p256dh:"order_by",
+		status:"order_by",
 		stripe_id:"order_by",
 		timezone_offset:"order_by",
 		together_since:"order_by",
@@ -4721,13 +5121,14 @@ export const AllTypesProps: Record<string,any> = {
 		email:"order_by",
 		email_notifications:"order_by",
 		groups_aggregate:"wevybe_GroupMember_aggregate_order_by",
+		has_blocked_aggregate:"wevybe_BlockedHuman_aggregate_order_by",
 		id:"order_by",
 		invite_code:"order_by",
 		invited_by:"order_by",
 		invited_by_human:"wevybe_Human_order_by",
 		invited_humans_aggregate:"wevybe_Human_aggregate_order_by",
-		keysBySpendOn_aggregate:"wevybe_Key_aggregate_order_by",
 		keys_aggregate:"wevybe_Key_aggregate_order_by",
+		keys_by_spend_on_aggregate:"wevybe_Key_aggregate_order_by",
 		matched_with_aggregate:"wevybe_Match_aggregate_order_by",
 		matched_with_me_aggregate:"wevybe_Match_aggregate_order_by",
 		name:"order_by",
@@ -4737,6 +5138,7 @@ export const AllTypesProps: Record<string,any> = {
 		push_notifications:"order_by",
 		push_p256dh:"order_by",
 		spotify:"spotify_Human_order_by",
+		status:"order_by",
 		stripe_id:"order_by",
 		timezone_offset:"order_by",
 		together_member:"order_by",
@@ -4877,8 +5279,10 @@ export const AllTypesProps: Record<string,any> = {
 		_not:"wevybe_Key_bool_exp",
 		_or:"wevybe_Key_bool_exp",
 		created_at:"bigint_comparison_exp",
+		disabled:"Boolean_comparison_exp",
 		id:"uuid_comparison_exp",
 		invited:"uuid_comparison_exp",
+		muted:"Boolean_comparison_exp",
 		owner:"wevybe_Human_bool_exp",
 		owner_id:"uuid_comparison_exp",
 		spent_on:"wevybe_Human_bool_exp",
@@ -4924,8 +5328,10 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	wevybe_Key_order_by:{
 		created_at:"order_by",
+		disabled:"order_by",
 		id:"order_by",
 		invited:"order_by",
+		muted:"order_by",
 		owner:"wevybe_Human_order_by",
 		owner_id:"order_by",
 		spent_on:"wevybe_Human_order_by",
@@ -4993,8 +5399,86 @@ export const AllTypesProps: Record<string,any> = {
 		created_at:"order_by",
 		updated_at:"order_by"
 	},
+	wevybe_MatchCode_aggregate_fields:{
+		count:{
+			columns:"wevybe_MatchCode_select_column"
+		}
+	},
+	wevybe_MatchCode_bool_exp:{
+		_and:"wevybe_MatchCode_bool_exp",
+		_not:"wevybe_MatchCode_bool_exp",
+		_or:"wevybe_MatchCode_bool_exp",
+		clicks:"Int_comparison_exp",
+		code:"String_comparison_exp",
+		created_at:"bigint_comparison_exp",
+		creator:"wevybe_Human_bool_exp",
+		creator_id:"uuid_comparison_exp",
+		forever:"Boolean_comparison_exp",
+		used_at:"bigint_comparison_exp"
+	},
+	wevybe_MatchCode_constraint: "enum" as const,
+	wevybe_MatchCode_inc_input:{
+		created_at:"bigint",
+		used_at:"bigint"
+	},
+	wevybe_MatchCode_insert_input:{
+		created_at:"bigint",
+		creator:"wevybe_Human_obj_rel_insert_input",
+		creator_id:"uuid",
+		used_at:"bigint"
+	},
+	wevybe_MatchCode_on_conflict:{
+		constraint:"wevybe_MatchCode_constraint",
+		update_columns:"wevybe_MatchCode_update_column",
+		where:"wevybe_MatchCode_bool_exp"
+	},
+	wevybe_MatchCode_order_by:{
+		clicks:"order_by",
+		code:"order_by",
+		created_at:"order_by",
+		creator:"wevybe_Human_order_by",
+		creator_id:"order_by",
+		forever:"order_by",
+		used_at:"order_by"
+	},
+	wevybe_MatchCode_pk_columns_input:{
+
+	},
+	wevybe_MatchCode_select_column: "enum" as const,
+	wevybe_MatchCode_set_input:{
+		created_at:"bigint",
+		creator_id:"uuid",
+		used_at:"bigint"
+	},
+	wevybe_MatchCode_stream_cursor_input:{
+		initial_value:"wevybe_MatchCode_stream_cursor_value_input",
+		ordering:"cursor_ordering"
+	},
+	wevybe_MatchCode_stream_cursor_value_input:{
+		created_at:"bigint",
+		creator_id:"uuid",
+		used_at:"bigint"
+	},
+	wevybe_MatchCode_update_column: "enum" as const,
+	wevybe_MatchCode_updates:{
+		_inc:"wevybe_MatchCode_inc_input",
+		_set:"wevybe_MatchCode_set_input",
+		where:"wevybe_MatchCode_bool_exp"
+	},
 	wevybe_Match_aggregate_bool_exp:{
+		bool_and:"wevybe_Match_aggregate_bool_exp_bool_and",
+		bool_or:"wevybe_Match_aggregate_bool_exp_bool_or",
 		count:"wevybe_Match_aggregate_bool_exp_count"
+	},
+	wevybe_Match_aggregate_bool_exp_bool_and:{
+		arguments:"wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns",
+		filter:"wevybe_Match_bool_exp",
+		predicate:"Boolean_comparison_exp"
+	},
+	wevybe_Match_aggregate_bool_exp_bool_or:{
+		arguments:"wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns",
+		filter:"wevybe_Match_bool_exp",
+		predicate:"Boolean_comparison_exp"
 	},
 	wevybe_Match_aggregate_bool_exp_count:{
 		arguments:"wevybe_Match_select_column",
@@ -5025,47 +5509,45 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	wevybe_Match_avg_order_by:{
 		created_at:"order_by",
-		id:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Match_bool_exp:{
 		_and:"wevybe_Match_bool_exp",
 		_not:"wevybe_Match_bool_exp",
 		_or:"wevybe_Match_bool_exp",
+		code:"String_comparison_exp",
 		created_at:"bigint_comparison_exp",
 		creator:"wevybe_Human_bool_exp",
 		creator_id:"uuid_comparison_exp",
-		id:"bigint_comparison_exp",
+		hidden:"Boolean_comparison_exp",
+		receiver:"wevybe_Human_bool_exp",
 		receiver_id:"uuid_comparison_exp",
-		reciever:"wevybe_Human_bool_exp",
 		updated_at:"bigint_comparison_exp"
 	},
 	wevybe_Match_constraint: "enum" as const,
 	wevybe_Match_inc_input:{
 		created_at:"bigint",
-		id:"bigint",
 		updated_at:"bigint"
 	},
 	wevybe_Match_insert_input:{
 		created_at:"bigint",
 		creator:"wevybe_Human_obj_rel_insert_input",
 		creator_id:"uuid",
-		id:"bigint",
+		receiver:"wevybe_Human_obj_rel_insert_input",
 		receiver_id:"uuid",
-		reciever:"wevybe_Human_obj_rel_insert_input",
 		updated_at:"bigint"
 	},
 	wevybe_Match_max_order_by:{
+		code:"order_by",
 		created_at:"order_by",
 		creator_id:"order_by",
-		id:"order_by",
 		receiver_id:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Match_min_order_by:{
+		code:"order_by",
 		created_at:"order_by",
 		creator_id:"order_by",
-		id:"order_by",
 		receiver_id:"order_by",
 		updated_at:"order_by"
 	},
@@ -5075,38 +5557,38 @@ export const AllTypesProps: Record<string,any> = {
 		where:"wevybe_Match_bool_exp"
 	},
 	wevybe_Match_order_by:{
+		code:"order_by",
 		created_at:"order_by",
 		creator:"wevybe_Human_order_by",
 		creator_id:"order_by",
-		id:"order_by",
+		hidden:"order_by",
+		receiver:"wevybe_Human_order_by",
 		receiver_id:"order_by",
-		reciever:"wevybe_Human_order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Match_pk_columns_input:{
-		id:"bigint"
+		creator_id:"uuid",
+		receiver_id:"uuid"
 	},
 	wevybe_Match_select_column: "enum" as const,
+	wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns: "enum" as const,
+	wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns: "enum" as const,
 	wevybe_Match_set_input:{
 		created_at:"bigint",
 		creator_id:"uuid",
-		id:"bigint",
 		receiver_id:"uuid",
 		updated_at:"bigint"
 	},
 	wevybe_Match_stddev_order_by:{
 		created_at:"order_by",
-		id:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Match_stddev_pop_order_by:{
 		created_at:"order_by",
-		id:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Match_stddev_samp_order_by:{
 		created_at:"order_by",
-		id:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Match_stream_cursor_input:{
@@ -5116,13 +5598,11 @@ export const AllTypesProps: Record<string,any> = {
 	wevybe_Match_stream_cursor_value_input:{
 		created_at:"bigint",
 		creator_id:"uuid",
-		id:"bigint",
 		receiver_id:"uuid",
 		updated_at:"bigint"
 	},
 	wevybe_Match_sum_order_by:{
 		created_at:"order_by",
-		id:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Match_update_column: "enum" as const,
@@ -5133,18 +5613,65 @@ export const AllTypesProps: Record<string,any> = {
 	},
 	wevybe_Match_var_pop_order_by:{
 		created_at:"order_by",
-		id:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Match_var_samp_order_by:{
 		created_at:"order_by",
-		id:"order_by",
 		updated_at:"order_by"
 	},
 	wevybe_Match_variance_order_by:{
 		created_at:"order_by",
-		id:"order_by",
 		updated_at:"order_by"
+	},
+	wevybe_PushDevice_aggregate_fields:{
+		count:{
+			columns:"wevybe_PushDevice_select_column"
+		}
+	},
+	wevybe_PushDevice_bool_exp:{
+		_and:"wevybe_PushDevice_bool_exp",
+		_not:"wevybe_PushDevice_bool_exp",
+		_or:"wevybe_PushDevice_bool_exp",
+		auth:"String_comparison_exp",
+		endpoint:"String_comparison_exp",
+		owner_id:"uuid_comparison_exp",
+		p256ph:"String_comparison_exp",
+		subbed:"Boolean_comparison_exp"
+	},
+	wevybe_PushDevice_constraint: "enum" as const,
+	wevybe_PushDevice_insert_input:{
+		owner_id:"uuid"
+	},
+	wevybe_PushDevice_on_conflict:{
+		constraint:"wevybe_PushDevice_constraint",
+		update_columns:"wevybe_PushDevice_update_column",
+		where:"wevybe_PushDevice_bool_exp"
+	},
+	wevybe_PushDevice_order_by:{
+		auth:"order_by",
+		endpoint:"order_by",
+		owner_id:"order_by",
+		p256ph:"order_by",
+		subbed:"order_by"
+	},
+	wevybe_PushDevice_pk_columns_input:{
+
+	},
+	wevybe_PushDevice_select_column: "enum" as const,
+	wevybe_PushDevice_set_input:{
+		owner_id:"uuid"
+	},
+	wevybe_PushDevice_stream_cursor_input:{
+		initial_value:"wevybe_PushDevice_stream_cursor_value_input",
+		ordering:"cursor_ordering"
+	},
+	wevybe_PushDevice_stream_cursor_value_input:{
+		owner_id:"uuid"
+	},
+	wevybe_PushDevice_update_column: "enum" as const,
+	wevybe_PushDevice_updates:{
+		_set:"wevybe_PushDevice_set_input",
+		where:"wevybe_PushDevice_bool_exp"
 	},
 	wevybe_ServiceName_aggregate_fields:{
 		count:{
@@ -5238,12 +5765,12 @@ export const AllTypesProps: Record<string,any> = {
 		}
 	},
 	youtube_Human_bool_exp:{
-		Owner:"wevybe_Human_bool_exp",
 		_and:"youtube_Human_bool_exp",
 		_not:"youtube_Human_bool_exp",
 		_or:"youtube_Human_bool_exp",
 		access_token:"String_comparison_exp",
 		created_at:"bigint_comparison_exp",
+		dontusethis:"wevybe_Human_bool_exp",
 		expires_at:"bigint_comparison_exp",
 		owner:"wevybe_Human_bool_exp",
 		owner_id:"uuid_comparison_exp",
@@ -5261,8 +5788,8 @@ export const AllTypesProps: Record<string,any> = {
 		updated_at:"bigint"
 	},
 	youtube_Human_insert_input:{
-		Owner:"wevybe_Human_obj_rel_insert_input",
 		created_at:"bigint",
+		dontusethis:"wevybe_Human_obj_rel_insert_input",
 		expires_at:"bigint",
 		owner:"wevybe_Human_obj_rel_insert_input",
 		owner_id:"uuid",
@@ -5278,9 +5805,9 @@ export const AllTypesProps: Record<string,any> = {
 		where:"youtube_Human_bool_exp"
 	},
 	youtube_Human_order_by:{
-		Owner:"wevybe_Human_order_by",
 		access_token:"order_by",
 		created_at:"order_by",
+		dontusethis:"wevybe_Human_order_by",
 		expires_at:"order_by",
 		owner:"wevybe_Human_order_by",
 		owner_id:"order_by",
@@ -5324,6 +5851,36 @@ export const ReturnTypes: Record<string,any> = {
 		ttl:"Int",
 		refresh:"Boolean"
 	},
+	EstablishDuomatchOutput:{
+		human:"wevybe_Human",
+		message:"EstablishDuomatchMessage",
+		success:"Boolean",
+		their_human_id:"uuid"
+	},
+	FarewellOutput:{
+		message:"String",
+		success:"Boolean"
+	},
+	IncreaseSpotifyScopesOutput:{
+		access_token:"String",
+		expires_at:"Int",
+		message:"String",
+		scope:"String",
+		success:"Boolean",
+		token_type:"String"
+	},
+	LinkSpotifyOutput:{
+		access_token:"String",
+		country:"String",
+		display_name:"String",
+		expires_at:"Int",
+		message:"String",
+		product:"String",
+		scope:"String",
+		streaming_id:"String",
+		success:"Boolean",
+		token_type:"String"
+	},
 	OAuthOutput:{
 		access_token:"String",
 		expires_in:"Int",
@@ -5341,13 +5898,13 @@ export const ReturnTypes: Record<string,any> = {
 	},
 	OnboardOutput:{
 		WeVybeId:"uuid",
+		expires_at:"Int",
 		human:"wevybe_Human",
 		message:"String",
 		success:"Boolean",
 		token:"String"
 	},
 	SendVerifyCodeOutput:{
-		code:"String",
 		message:"String",
 		success:"Boolean"
 	},
@@ -5356,6 +5913,12 @@ export const ReturnTypes: Record<string,any> = {
 		key_id:"String",
 		message:"String",
 		success:"Boolean"
+	},
+	WeVybeTokenRefreshOutput:{
+		expires_at:"Int",
+		message:"String",
+		success:"Boolean",
+		token:"String"
 	},
 	bighead_Accessory:{
 		value:"String"
@@ -5966,6 +6529,7 @@ export const ReturnTypes: Record<string,any> = {
 	},
 	leaveamessage_Message:{
 		Human:"leaveamessage_Human",
+		Receiver:"leaveamessage_Human",
 		author_id:"uuid",
 		created_at:"bigint",
 		expires_at:"bigint",
@@ -6047,6 +6611,7 @@ export const ReturnTypes: Record<string,any> = {
 		expires_at:"Float"
 	},
 	mutation_root:{
+		claim_tobe_invited:"inviteOutput",
 		delete_bighead_Accessory:"bighead_Accessory_mutation_response",
 		delete_bighead_Accessory_by_pk:"bighead_Accessory",
 		delete_bighead_BigHead:"bighead_BigHead_mutation_response",
@@ -6100,10 +6665,13 @@ export const ReturnTypes: Record<string,any> = {
 		delete_spotify_Human:"spotify_Human_mutation_response",
 		delete_spotify_Human_by_pk:"spotify_Human",
 		delete_spotify_Like:"spotify_Like_mutation_response",
+		delete_spotify_Like_by_pk:"spotify_Like",
 		delete_spotify_MatchPlaylist:"spotify_MatchPlaylist_mutation_response",
 		delete_spotify_MatchPlaylist_by_pk:"spotify_MatchPlaylist",
-		delete_spotify_likes:"spotify_likes_mutation_response",
-		delete_spotify_likes_by_pk:"spotify_likes",
+		delete_wevybe_BlockedHuman:"wevybe_BlockedHuman_mutation_response",
+		delete_wevybe_BlockedHuman_by_pk:"wevybe_BlockedHuman",
+		delete_wevybe_FarewelledHuman:"wevybe_FarewelledHuman_mutation_response",
+		delete_wevybe_FarewelledHuman_by_pk:"wevybe_FarewelledHuman",
 		delete_wevybe_Group:"wevybe_Group_mutation_response",
 		delete_wevybe_GroupMember:"wevybe_GroupMember_mutation_response",
 		delete_wevybe_GroupMember_by_pk:"wevybe_GroupMember",
@@ -6115,14 +6683,21 @@ export const ReturnTypes: Record<string,any> = {
 		delete_wevybe_Key:"wevybe_Key_mutation_response",
 		delete_wevybe_Key_by_pk:"wevybe_Key",
 		delete_wevybe_Match:"wevybe_Match_mutation_response",
+		delete_wevybe_MatchCode:"wevybe_MatchCode_mutation_response",
+		delete_wevybe_MatchCode_by_pk:"wevybe_MatchCode",
 		delete_wevybe_Match_by_pk:"wevybe_Match",
+		delete_wevybe_PushDevice:"wevybe_PushDevice_mutation_response",
+		delete_wevybe_PushDevice_by_pk:"wevybe_PushDevice",
 		delete_wevybe_ServiceName:"wevybe_ServiceName_mutation_response",
 		delete_wevybe_ServiceName_by_pk:"wevybe_ServiceName",
 		delete_wevybe_Vars:"wevybe_Vars_mutation_response",
 		delete_wevybe_Vars_by_pk:"wevybe_Vars",
 		delete_youtube_Human:"youtube_Human_mutation_response",
 		delete_youtube_Human_by_pk:"youtube_Human",
+		establish_duomatch:"EstablishDuomatchOutput",
+		farewell:"FarewellOutput",
 		google_grant:"OAuthOutput",
+		increase_spotify_scopes:"IncreaseSpotifyScopesOutput",
 		insert_bighead_Accessory:"bighead_Accessory_mutation_response",
 		insert_bighead_Accessory_one:"bighead_Accessory",
 		insert_bighead_BigHead:"bighead_BigHead_mutation_response",
@@ -6179,8 +6754,10 @@ export const ReturnTypes: Record<string,any> = {
 		insert_spotify_Like_one:"spotify_Like",
 		insert_spotify_MatchPlaylist:"spotify_MatchPlaylist_mutation_response",
 		insert_spotify_MatchPlaylist_one:"spotify_MatchPlaylist",
-		insert_spotify_likes:"spotify_likes_mutation_response",
-		insert_spotify_likes_one:"spotify_likes",
+		insert_wevybe_BlockedHuman:"wevybe_BlockedHuman_mutation_response",
+		insert_wevybe_BlockedHuman_one:"wevybe_BlockedHuman",
+		insert_wevybe_FarewelledHuman:"wevybe_FarewelledHuman_mutation_response",
+		insert_wevybe_FarewelledHuman_one:"wevybe_FarewelledHuman",
 		insert_wevybe_Group:"wevybe_Group_mutation_response",
 		insert_wevybe_GroupMember:"wevybe_GroupMember_mutation_response",
 		insert_wevybe_GroupMember_one:"wevybe_GroupMember",
@@ -6192,14 +6769,18 @@ export const ReturnTypes: Record<string,any> = {
 		insert_wevybe_Key:"wevybe_Key_mutation_response",
 		insert_wevybe_Key_one:"wevybe_Key",
 		insert_wevybe_Match:"wevybe_Match_mutation_response",
+		insert_wevybe_MatchCode:"wevybe_MatchCode_mutation_response",
+		insert_wevybe_MatchCode_one:"wevybe_MatchCode",
 		insert_wevybe_Match_one:"wevybe_Match",
+		insert_wevybe_PushDevice:"wevybe_PushDevice_mutation_response",
+		insert_wevybe_PushDevice_one:"wevybe_PushDevice",
 		insert_wevybe_ServiceName:"wevybe_ServiceName_mutation_response",
 		insert_wevybe_ServiceName_one:"wevybe_ServiceName",
 		insert_wevybe_Vars:"wevybe_Vars_mutation_response",
 		insert_wevybe_Vars_one:"wevybe_Vars",
 		insert_youtube_Human:"youtube_Human_mutation_response",
 		insert_youtube_Human_one:"youtube_Human",
-		invite:"inviteOutput",
+		link_spotify:"LinkSpotifyOutput",
 		onboard:"OnboardOutput",
 		refresh_google_token:"OAuthRefreshOutputGoogle",
 		refresh_spotify_token:"refreshOutput",
@@ -6284,13 +6865,17 @@ export const ReturnTypes: Record<string,any> = {
 		update_spotify_Human_by_pk:"spotify_Human",
 		update_spotify_Human_many:"spotify_Human_mutation_response",
 		update_spotify_Like:"spotify_Like_mutation_response",
+		update_spotify_Like_by_pk:"spotify_Like",
 		update_spotify_Like_many:"spotify_Like_mutation_response",
 		update_spotify_MatchPlaylist:"spotify_MatchPlaylist_mutation_response",
 		update_spotify_MatchPlaylist_by_pk:"spotify_MatchPlaylist",
 		update_spotify_MatchPlaylist_many:"spotify_MatchPlaylist_mutation_response",
-		update_spotify_likes:"spotify_likes_mutation_response",
-		update_spotify_likes_by_pk:"spotify_likes",
-		update_spotify_likes_many:"spotify_likes_mutation_response",
+		update_wevybe_BlockedHuman:"wevybe_BlockedHuman_mutation_response",
+		update_wevybe_BlockedHuman_by_pk:"wevybe_BlockedHuman",
+		update_wevybe_BlockedHuman_many:"wevybe_BlockedHuman_mutation_response",
+		update_wevybe_FarewelledHuman:"wevybe_FarewelledHuman_mutation_response",
+		update_wevybe_FarewelledHuman_by_pk:"wevybe_FarewelledHuman",
+		update_wevybe_FarewelledHuman_many:"wevybe_FarewelledHuman_mutation_response",
 		update_wevybe_Group:"wevybe_Group_mutation_response",
 		update_wevybe_GroupMember:"wevybe_GroupMember_mutation_response",
 		update_wevybe_GroupMember_by_pk:"wevybe_GroupMember",
@@ -6307,8 +6892,14 @@ export const ReturnTypes: Record<string,any> = {
 		update_wevybe_Key_by_pk:"wevybe_Key",
 		update_wevybe_Key_many:"wevybe_Key_mutation_response",
 		update_wevybe_Match:"wevybe_Match_mutation_response",
+		update_wevybe_MatchCode:"wevybe_MatchCode_mutation_response",
+		update_wevybe_MatchCode_by_pk:"wevybe_MatchCode",
+		update_wevybe_MatchCode_many:"wevybe_MatchCode_mutation_response",
 		update_wevybe_Match_by_pk:"wevybe_Match",
 		update_wevybe_Match_many:"wevybe_Match_mutation_response",
+		update_wevybe_PushDevice:"wevybe_PushDevice_mutation_response",
+		update_wevybe_PushDevice_by_pk:"wevybe_PushDevice",
+		update_wevybe_PushDevice_many:"wevybe_PushDevice_mutation_response",
 		update_wevybe_ServiceName:"wevybe_ServiceName_mutation_response",
 		update_wevybe_ServiceName_by_pk:"wevybe_ServiceName",
 		update_wevybe_ServiceName_many:"wevybe_ServiceName_mutation_response",
@@ -6390,6 +6981,7 @@ export const ReturnTypes: Record<string,any> = {
 		leaveamessage_Message:"leaveamessage_Message",
 		leaveamessage_Message_aggregate:"leaveamessage_Message_aggregate",
 		leaveamessage_Message_by_pk:"leaveamessage_Message",
+		refresh_wevybe_token:"WeVybeTokenRefreshOutput",
 		spotify_DeltaPlaylist:"spotify_DeltaPlaylist",
 		spotify_DeltaPlaylist_aggregate:"spotify_DeltaPlaylist_aggregate",
 		spotify_DeltaPlaylist_by_pk:"spotify_DeltaPlaylist",
@@ -6401,12 +6993,16 @@ export const ReturnTypes: Record<string,any> = {
 		spotify_Human_by_pk:"spotify_Human",
 		spotify_Like:"spotify_Like",
 		spotify_Like_aggregate:"spotify_Like_aggregate",
+		spotify_Like_by_pk:"spotify_Like",
 		spotify_MatchPlaylist:"spotify_MatchPlaylist",
 		spotify_MatchPlaylist_aggregate:"spotify_MatchPlaylist_aggregate",
 		spotify_MatchPlaylist_by_pk:"spotify_MatchPlaylist",
-		spotify_likes:"spotify_likes",
-		spotify_likes_aggregate:"spotify_likes_aggregate",
-		spotify_likes_by_pk:"spotify_likes",
+		wevybe_BlockedHuman:"wevybe_BlockedHuman",
+		wevybe_BlockedHuman_aggregate:"wevybe_BlockedHuman_aggregate",
+		wevybe_BlockedHuman_by_pk:"wevybe_BlockedHuman",
+		wevybe_FarewelledHuman:"wevybe_FarewelledHuman",
+		wevybe_FarewelledHuman_aggregate:"wevybe_FarewelledHuman_aggregate",
+		wevybe_FarewelledHuman_by_pk:"wevybe_FarewelledHuman",
 		wevybe_Group:"wevybe_Group",
 		wevybe_GroupMember:"wevybe_GroupMember",
 		wevybe_GroupMember_aggregate:"wevybe_GroupMember_aggregate",
@@ -6423,8 +7019,14 @@ export const ReturnTypes: Record<string,any> = {
 		wevybe_Key_aggregate:"wevybe_Key_aggregate",
 		wevybe_Key_by_pk:"wevybe_Key",
 		wevybe_Match:"wevybe_Match",
+		wevybe_MatchCode:"wevybe_MatchCode",
+		wevybe_MatchCode_aggregate:"wevybe_MatchCode_aggregate",
+		wevybe_MatchCode_by_pk:"wevybe_MatchCode",
 		wevybe_Match_aggregate:"wevybe_Match_aggregate",
 		wevybe_Match_by_pk:"wevybe_Match",
+		wevybe_PushDevice:"wevybe_PushDevice",
+		wevybe_PushDevice_aggregate:"wevybe_PushDevice_aggregate",
+		wevybe_PushDevice_by_pk:"wevybe_PushDevice",
 		wevybe_ServiceName:"wevybe_ServiceName",
 		wevybe_ServiceName_aggregate:"wevybe_ServiceName_aggregate",
 		wevybe_ServiceName_by_pk:"wevybe_ServiceName",
@@ -6446,9 +7048,9 @@ export const ReturnTypes: Record<string,any> = {
 		created_at:"numeric",
 		human_id:"uuid",
 		id:"String",
-		owner_streaming_id:"String",
+		owner_human_id:"uuid",
 		snapshot_id:"String",
-		streaming_id:"String"
+		uri:"String"
 	},
 	spotify_DeltaPlaylist_aggregate:{
 		aggregate:"spotify_DeltaPlaylist_aggregate_fields",
@@ -6474,17 +7076,17 @@ export const ReturnTypes: Record<string,any> = {
 		created_at:"numeric",
 		human_id:"uuid",
 		id:"String",
-		owner_streaming_id:"String",
+		owner_human_id:"uuid",
 		snapshot_id:"String",
-		streaming_id:"String"
+		uri:"String"
 	},
 	spotify_DeltaPlaylist_min_fields:{
 		created_at:"numeric",
 		human_id:"uuid",
 		id:"String",
-		owner_streaming_id:"String",
+		owner_human_id:"uuid",
 		snapshot_id:"String",
-		streaming_id:"String"
+		uri:"String"
 	},
 	spotify_DeltaPlaylist_mutation_response:{
 		affected_rows:"Int",
@@ -6514,8 +7116,9 @@ export const ReturnTypes: Record<string,any> = {
 	spotify_GeneralPlaylist:{
 		created_at:"numeric",
 		id:"String",
-		owner_streaming_id:"String",
-		snapshot_id:"String"
+		owner_human_id:"uuid",
+		snapshot_id:"String",
+		uri:"String"
 	},
 	spotify_GeneralPlaylist_aggregate:{
 		aggregate:"spotify_GeneralPlaylist_aggregate_fields",
@@ -6540,14 +7143,16 @@ export const ReturnTypes: Record<string,any> = {
 	spotify_GeneralPlaylist_max_fields:{
 		created_at:"numeric",
 		id:"String",
-		owner_streaming_id:"String",
-		snapshot_id:"String"
+		owner_human_id:"uuid",
+		snapshot_id:"String",
+		uri:"String"
 	},
 	spotify_GeneralPlaylist_min_fields:{
 		created_at:"numeric",
 		id:"String",
-		owner_streaming_id:"String",
-		snapshot_id:"String"
+		owner_human_id:"uuid",
+		snapshot_id:"String",
+		uri:"String"
 	},
 	spotify_GeneralPlaylist_mutation_response:{
 		affected_rows:"Int",
@@ -6576,6 +7181,7 @@ export const ReturnTypes: Record<string,any> = {
 	},
 	spotify_Human:{
 		access_token:"String",
+		country:"bpchar",
 		expires_at:"bigint",
 		owner:"wevybe_Human",
 		owner_id:"uuid",
@@ -6608,6 +7214,7 @@ export const ReturnTypes: Record<string,any> = {
 	},
 	spotify_Human_max_fields:{
 		access_token:"String",
+		country:"bpchar",
 		expires_at:"bigint",
 		owner_id:"uuid",
 		refresh_token:"String",
@@ -6618,6 +7225,7 @@ export const ReturnTypes: Record<string,any> = {
 	},
 	spotify_Human_min_fields:{
 		access_token:"String",
+		country:"bpchar",
 		expires_at:"bigint",
 		owner_id:"uuid",
 		refresh_token:"String",
@@ -6741,9 +7349,9 @@ export const ReturnTypes: Record<string,any> = {
 		created_at:"numeric",
 		human_id:"uuid",
 		id:"String",
-		owner_streaming_id:"String",
+		owner_human_id:"uuid",
 		snapshot_id:"String",
-		streaming_id:"String"
+		uri:"String"
 	},
 	spotify_MatchPlaylist_aggregate:{
 		aggregate:"spotify_MatchPlaylist_aggregate_fields",
@@ -6769,17 +7377,17 @@ export const ReturnTypes: Record<string,any> = {
 		created_at:"numeric",
 		human_id:"uuid",
 		id:"String",
-		owner_streaming_id:"String",
+		owner_human_id:"uuid",
 		snapshot_id:"String",
-		streaming_id:"String"
+		uri:"String"
 	},
 	spotify_MatchPlaylist_min_fields:{
 		created_at:"numeric",
 		human_id:"uuid",
 		id:"String",
-		owner_streaming_id:"String",
+		owner_human_id:"uuid",
 		snapshot_id:"String",
-		streaming_id:"String"
+		uri:"String"
 	},
 	spotify_MatchPlaylist_mutation_response:{
 		affected_rows:"Int",
@@ -6805,79 +7413,6 @@ export const ReturnTypes: Record<string,any> = {
 	},
 	spotify_MatchPlaylist_variance_fields:{
 		created_at:"Float"
-	},
-	spotify_likes:{
-		SpotifyHuman:"spotify_Human",
-		WeVybeHuman:"wevybe_Human",
-		human_id:"uuid",
-		id:"Int",
-		streaming_id:"String",
-		track_id:"Int"
-	},
-	spotify_likes_aggregate:{
-		aggregate:"spotify_likes_aggregate_fields",
-		nodes:"spotify_likes"
-	},
-	spotify_likes_aggregate_fields:{
-		avg:"spotify_likes_avg_fields",
-		count:"Int",
-		max:"spotify_likes_max_fields",
-		min:"spotify_likes_min_fields",
-		stddev:"spotify_likes_stddev_fields",
-		stddev_pop:"spotify_likes_stddev_pop_fields",
-		stddev_samp:"spotify_likes_stddev_samp_fields",
-		sum:"spotify_likes_sum_fields",
-		var_pop:"spotify_likes_var_pop_fields",
-		var_samp:"spotify_likes_var_samp_fields",
-		variance:"spotify_likes_variance_fields"
-	},
-	spotify_likes_avg_fields:{
-		id:"Float",
-		track_id:"Float"
-	},
-	spotify_likes_max_fields:{
-		human_id:"uuid",
-		id:"Int",
-		streaming_id:"String",
-		track_id:"Int"
-	},
-	spotify_likes_min_fields:{
-		human_id:"uuid",
-		id:"Int",
-		streaming_id:"String",
-		track_id:"Int"
-	},
-	spotify_likes_mutation_response:{
-		affected_rows:"Int",
-		returning:"spotify_likes"
-	},
-	spotify_likes_stddev_fields:{
-		id:"Float",
-		track_id:"Float"
-	},
-	spotify_likes_stddev_pop_fields:{
-		id:"Float",
-		track_id:"Float"
-	},
-	spotify_likes_stddev_samp_fields:{
-		id:"Float",
-		track_id:"Float"
-	},
-	spotify_likes_sum_fields:{
-		id:"Int",
-		track_id:"Int"
-	},
-	spotify_likes_var_pop_fields:{
-		id:"Float",
-		track_id:"Float"
-	},
-	spotify_likes_var_samp_fields:{
-		id:"Float",
-		track_id:"Float"
-	},
-	spotify_likes_variance_fields:{
-		id:"Float",
-		track_id:"Float"
 	},
 	subscription_root:{
 		bighead_Accessory:"bighead_Accessory",
@@ -6986,15 +7521,20 @@ export const ReturnTypes: Record<string,any> = {
 		spotify_Human_stream:"spotify_Human",
 		spotify_Like:"spotify_Like",
 		spotify_Like_aggregate:"spotify_Like_aggregate",
+		spotify_Like_by_pk:"spotify_Like",
 		spotify_Like_stream:"spotify_Like",
 		spotify_MatchPlaylist:"spotify_MatchPlaylist",
 		spotify_MatchPlaylist_aggregate:"spotify_MatchPlaylist_aggregate",
 		spotify_MatchPlaylist_by_pk:"spotify_MatchPlaylist",
 		spotify_MatchPlaylist_stream:"spotify_MatchPlaylist",
-		spotify_likes:"spotify_likes",
-		spotify_likes_aggregate:"spotify_likes_aggregate",
-		spotify_likes_by_pk:"spotify_likes",
-		spotify_likes_stream:"spotify_likes",
+		wevybe_BlockedHuman:"wevybe_BlockedHuman",
+		wevybe_BlockedHuman_aggregate:"wevybe_BlockedHuman_aggregate",
+		wevybe_BlockedHuman_by_pk:"wevybe_BlockedHuman",
+		wevybe_BlockedHuman_stream:"wevybe_BlockedHuman",
+		wevybe_FarewelledHuman:"wevybe_FarewelledHuman",
+		wevybe_FarewelledHuman_aggregate:"wevybe_FarewelledHuman_aggregate",
+		wevybe_FarewelledHuman_by_pk:"wevybe_FarewelledHuman",
+		wevybe_FarewelledHuman_stream:"wevybe_FarewelledHuman",
 		wevybe_Group:"wevybe_Group",
 		wevybe_GroupMember:"wevybe_GroupMember",
 		wevybe_GroupMember_aggregate:"wevybe_GroupMember_aggregate",
@@ -7016,9 +7556,17 @@ export const ReturnTypes: Record<string,any> = {
 		wevybe_Key_by_pk:"wevybe_Key",
 		wevybe_Key_stream:"wevybe_Key",
 		wevybe_Match:"wevybe_Match",
+		wevybe_MatchCode:"wevybe_MatchCode",
+		wevybe_MatchCode_aggregate:"wevybe_MatchCode_aggregate",
+		wevybe_MatchCode_by_pk:"wevybe_MatchCode",
+		wevybe_MatchCode_stream:"wevybe_MatchCode",
 		wevybe_Match_aggregate:"wevybe_Match_aggregate",
 		wevybe_Match_by_pk:"wevybe_Match",
 		wevybe_Match_stream:"wevybe_Match",
+		wevybe_PushDevice:"wevybe_PushDevice",
+		wevybe_PushDevice_aggregate:"wevybe_PushDevice_aggregate",
+		wevybe_PushDevice_by_pk:"wevybe_PushDevice",
+		wevybe_PushDevice_stream:"wevybe_PushDevice",
 		wevybe_ServiceName:"wevybe_ServiceName",
 		wevybe_ServiceName_aggregate:"wevybe_ServiceName_aggregate",
 		wevybe_ServiceName_by_pk:"wevybe_ServiceName",
@@ -7033,26 +7581,169 @@ export const ReturnTypes: Record<string,any> = {
 		youtube_Human_stream:"youtube_Human"
 	},
 	uuid: `scalar.uuid` as const,
+	wevybe_BlockedHuman:{
+		blocked_id:"uuid",
+		created_at:"bigint",
+		creator_id:"uuid"
+	},
+	wevybe_BlockedHuman_aggregate:{
+		aggregate:"wevybe_BlockedHuman_aggregate_fields",
+		nodes:"wevybe_BlockedHuman"
+	},
+	wevybe_BlockedHuman_aggregate_fields:{
+		avg:"wevybe_BlockedHuman_avg_fields",
+		count:"Int",
+		max:"wevybe_BlockedHuman_max_fields",
+		min:"wevybe_BlockedHuman_min_fields",
+		stddev:"wevybe_BlockedHuman_stddev_fields",
+		stddev_pop:"wevybe_BlockedHuman_stddev_pop_fields",
+		stddev_samp:"wevybe_BlockedHuman_stddev_samp_fields",
+		sum:"wevybe_BlockedHuman_sum_fields",
+		var_pop:"wevybe_BlockedHuman_var_pop_fields",
+		var_samp:"wevybe_BlockedHuman_var_samp_fields",
+		variance:"wevybe_BlockedHuman_variance_fields"
+	},
+	wevybe_BlockedHuman_avg_fields:{
+		created_at:"Float"
+	},
+	wevybe_BlockedHuman_max_fields:{
+		blocked_id:"uuid",
+		created_at:"bigint",
+		creator_id:"uuid"
+	},
+	wevybe_BlockedHuman_min_fields:{
+		blocked_id:"uuid",
+		created_at:"bigint",
+		creator_id:"uuid"
+	},
+	wevybe_BlockedHuman_mutation_response:{
+		affected_rows:"Int",
+		returning:"wevybe_BlockedHuman"
+	},
+	wevybe_BlockedHuman_stddev_fields:{
+		created_at:"Float"
+	},
+	wevybe_BlockedHuman_stddev_pop_fields:{
+		created_at:"Float"
+	},
+	wevybe_BlockedHuman_stddev_samp_fields:{
+		created_at:"Float"
+	},
+	wevybe_BlockedHuman_sum_fields:{
+		created_at:"bigint"
+	},
+	wevybe_BlockedHuman_var_pop_fields:{
+		created_at:"Float"
+	},
+	wevybe_BlockedHuman_var_samp_fields:{
+		created_at:"Float"
+	},
+	wevybe_BlockedHuman_variance_fields:{
+		created_at:"Float"
+	},
+	wevybe_FarewelledHuman:{
+		created_at:"numeric",
+		deleted_at:"numeric",
+		id:"uuid",
+		invited_by:"uuid",
+		together_since:"numeric"
+	},
+	wevybe_FarewelledHuman_aggregate:{
+		aggregate:"wevybe_FarewelledHuman_aggregate_fields",
+		nodes:"wevybe_FarewelledHuman"
+	},
+	wevybe_FarewelledHuman_aggregate_fields:{
+		avg:"wevybe_FarewelledHuman_avg_fields",
+		count:"Int",
+		max:"wevybe_FarewelledHuman_max_fields",
+		min:"wevybe_FarewelledHuman_min_fields",
+		stddev:"wevybe_FarewelledHuman_stddev_fields",
+		stddev_pop:"wevybe_FarewelledHuman_stddev_pop_fields",
+		stddev_samp:"wevybe_FarewelledHuman_stddev_samp_fields",
+		sum:"wevybe_FarewelledHuman_sum_fields",
+		var_pop:"wevybe_FarewelledHuman_var_pop_fields",
+		var_samp:"wevybe_FarewelledHuman_var_samp_fields",
+		variance:"wevybe_FarewelledHuman_variance_fields"
+	},
+	wevybe_FarewelledHuman_avg_fields:{
+		created_at:"Float",
+		deleted_at:"Float",
+		together_since:"Float"
+	},
+	wevybe_FarewelledHuman_max_fields:{
+		created_at:"numeric",
+		deleted_at:"numeric",
+		id:"uuid",
+		invited_by:"uuid",
+		together_since:"numeric"
+	},
+	wevybe_FarewelledHuman_min_fields:{
+		created_at:"numeric",
+		deleted_at:"numeric",
+		id:"uuid",
+		invited_by:"uuid",
+		together_since:"numeric"
+	},
+	wevybe_FarewelledHuman_mutation_response:{
+		affected_rows:"Int",
+		returning:"wevybe_FarewelledHuman"
+	},
+	wevybe_FarewelledHuman_stddev_fields:{
+		created_at:"Float",
+		deleted_at:"Float",
+		together_since:"Float"
+	},
+	wevybe_FarewelledHuman_stddev_pop_fields:{
+		created_at:"Float",
+		deleted_at:"Float",
+		together_since:"Float"
+	},
+	wevybe_FarewelledHuman_stddev_samp_fields:{
+		created_at:"Float",
+		deleted_at:"Float",
+		together_since:"Float"
+	},
+	wevybe_FarewelledHuman_sum_fields:{
+		created_at:"numeric",
+		deleted_at:"numeric",
+		together_since:"numeric"
+	},
+	wevybe_FarewelledHuman_var_pop_fields:{
+		created_at:"Float",
+		deleted_at:"Float",
+		together_since:"Float"
+	},
+	wevybe_FarewelledHuman_var_samp_fields:{
+		created_at:"Float",
+		deleted_at:"Float",
+		together_since:"Float"
+	},
+	wevybe_FarewelledHuman_variance_fields:{
+		created_at:"Float",
+		deleted_at:"Float",
+		together_since:"Float"
+	},
 	wevybe_Group:{
 		created_at:"bigint",
 		creator:"wevybe_Human",
 		creator_id:"uuid",
 		id:"uuid",
-		image:"String",
+		member_count:"Int",
 		members:"wevybe_GroupMember",
 		members_aggregate:"wevybe_GroupMember_aggregate",
+		members_updated_at:"bigint",
 		moderators:"wevybe_GroupModerator",
 		moderators_aggregate:"wevybe_GroupModerator_aggregate",
-		name:"bpchar",
+		name:"String",
 		updated_at:"bigint"
 	},
 	wevybe_GroupMember:{
 		created_at:"bigint",
+		deleted:"Boolean",
 		group:"wevybe_Group",
 		group_id:"uuid",
 		human:"wevybe_Human",
-		human_id:"uuid",
-		id:"uuid"
+		human_id:"uuid"
 	},
 	wevybe_GroupMember_aggregate:{
 		aggregate:"wevybe_GroupMember_aggregate_fields",
@@ -7077,14 +7768,12 @@ export const ReturnTypes: Record<string,any> = {
 	wevybe_GroupMember_max_fields:{
 		created_at:"bigint",
 		group_id:"uuid",
-		human_id:"uuid",
-		id:"uuid"
+		human_id:"uuid"
 	},
 	wevybe_GroupMember_min_fields:{
 		created_at:"bigint",
 		group_id:"uuid",
-		human_id:"uuid",
-		id:"uuid"
+		human_id:"uuid"
 	},
 	wevybe_GroupMember_mutation_response:{
 		affected_rows:"Int",
@@ -7194,22 +7883,26 @@ export const ReturnTypes: Record<string,any> = {
 	},
 	wevybe_Group_avg_fields:{
 		created_at:"Float",
+		member_count:"Int",
+		members_updated_at:"Float",
 		updated_at:"Float"
 	},
 	wevybe_Group_max_fields:{
 		created_at:"bigint",
 		creator_id:"uuid",
 		id:"uuid",
-		image:"String",
-		name:"bpchar",
+		member_count:"Int",
+		members_updated_at:"bigint",
+		name:"String",
 		updated_at:"bigint"
 	},
 	wevybe_Group_min_fields:{
 		created_at:"bigint",
 		creator_id:"uuid",
 		id:"uuid",
-		image:"String",
-		name:"bpchar",
+		member_count:"Int",
+		members_updated_at:"bigint",
+		name:"String",
 		updated_at:"bigint"
 	},
 	wevybe_Group_mutation_response:{
@@ -7218,30 +7911,44 @@ export const ReturnTypes: Record<string,any> = {
 	},
 	wevybe_Group_stddev_fields:{
 		created_at:"Float",
+		member_count:"Int",
+		members_updated_at:"Float",
 		updated_at:"Float"
 	},
 	wevybe_Group_stddev_pop_fields:{
 		created_at:"Float",
+		member_count:"Int",
+		members_updated_at:"Float",
 		updated_at:"Float"
 	},
 	wevybe_Group_stddev_samp_fields:{
 		created_at:"Float",
+		member_count:"Int",
+		members_updated_at:"Float",
 		updated_at:"Float"
 	},
 	wevybe_Group_sum_fields:{
 		created_at:"bigint",
+		member_count:"Int",
+		members_updated_at:"bigint",
 		updated_at:"bigint"
 	},
 	wevybe_Group_var_pop_fields:{
 		created_at:"Float",
+		member_count:"Int",
+		members_updated_at:"Float",
 		updated_at:"Float"
 	},
 	wevybe_Group_var_samp_fields:{
 		created_at:"Float",
+		member_count:"Int",
+		members_updated_at:"Float",
 		updated_at:"Float"
 	},
 	wevybe_Group_variance_fields:{
 		created_at:"Float",
+		member_count:"Int",
+		members_updated_at:"Float",
 		updated_at:"Float"
 	},
 	wevybe_Human:{
@@ -7254,6 +7961,8 @@ export const ReturnTypes: Record<string,any> = {
 		email_notifications:"Boolean",
 		groups:"wevybe_GroupMember",
 		groups_aggregate:"wevybe_GroupMember_aggregate",
+		has_blocked:"wevybe_BlockedHuman",
+		has_blocked_aggregate:"wevybe_BlockedHuman_aggregate",
 		id:"uuid",
 		invite_code:"Int",
 		invited_by:"uuid",
@@ -7261,9 +7970,9 @@ export const ReturnTypes: Record<string,any> = {
 		invited_humans:"wevybe_Human",
 		invited_humans_aggregate:"wevybe_Human_aggregate",
 		keys:"wevybe_Key",
-		keysBySpendOn:"wevybe_Key",
-		keysBySpendOn_aggregate:"wevybe_Key_aggregate",
 		keys_aggregate:"wevybe_Key_aggregate",
+		keys_by_spend_on:"wevybe_Key",
+		keys_by_spend_on_aggregate:"wevybe_Key_aggregate",
 		matched_with:"wevybe_Match",
 		matched_with_aggregate:"wevybe_Match_aggregate",
 		matched_with_me:"wevybe_Match",
@@ -7275,6 +7984,7 @@ export const ReturnTypes: Record<string,any> = {
 		push_notifications:"Boolean",
 		push_p256dh:"String",
 		spotify:"spotify_Human",
+		status:"String",
 		stripe_id:"String",
 		timezone_offset:"Int",
 		together_member:"Boolean",
@@ -7319,6 +8029,7 @@ export const ReturnTypes: Record<string,any> = {
 		push_auth:"String",
 		push_endpoint:"String",
 		push_p256dh:"String",
+		status:"String",
 		stripe_id:"String",
 		timezone_offset:"Int",
 		together_since:"bigint",
@@ -7337,6 +8048,7 @@ export const ReturnTypes: Record<string,any> = {
 		push_auth:"String",
 		push_endpoint:"String",
 		push_p256dh:"String",
+		status:"String",
 		stripe_id:"String",
 		timezone_offset:"Int",
 		together_since:"bigint",
@@ -7398,8 +8110,10 @@ export const ReturnTypes: Record<string,any> = {
 	},
 	wevybe_Key:{
 		created_at:"bigint",
+		disabled:"Boolean",
 		id:"uuid",
 		invited:"uuid",
+		muted:"Boolean",
 		owner:"wevybe_Human",
 		owner_id:"uuid",
 		spent_on:"wevybe_Human",
@@ -7477,13 +8191,98 @@ export const ReturnTypes: Record<string,any> = {
 		updated_at:"Float"
 	},
 	wevybe_Match:{
+		code:"String",
 		created_at:"bigint",
 		creator:"wevybe_Human",
 		creator_id:"uuid",
-		id:"bigint",
+		hidden:"Boolean",
+		receiver:"wevybe_Human",
 		receiver_id:"uuid",
-		reciever:"wevybe_Human",
 		updated_at:"bigint"
+	},
+	wevybe_MatchCode:{
+		clicks:"Int",
+		code:"String",
+		created_at:"bigint",
+		creator:"wevybe_Human",
+		creator_id:"uuid",
+		forever:"Boolean",
+		used_at:"bigint"
+	},
+	wevybe_MatchCode_aggregate:{
+		aggregate:"wevybe_MatchCode_aggregate_fields",
+		nodes:"wevybe_MatchCode"
+	},
+	wevybe_MatchCode_aggregate_fields:{
+		avg:"wevybe_MatchCode_avg_fields",
+		count:"Int",
+		max:"wevybe_MatchCode_max_fields",
+		min:"wevybe_MatchCode_min_fields",
+		stddev:"wevybe_MatchCode_stddev_fields",
+		stddev_pop:"wevybe_MatchCode_stddev_pop_fields",
+		stddev_samp:"wevybe_MatchCode_stddev_samp_fields",
+		sum:"wevybe_MatchCode_sum_fields",
+		var_pop:"wevybe_MatchCode_var_pop_fields",
+		var_samp:"wevybe_MatchCode_var_samp_fields",
+		variance:"wevybe_MatchCode_variance_fields"
+	},
+	wevybe_MatchCode_avg_fields:{
+		clicks:"Float",
+		created_at:"Float",
+		used_at:"Float"
+	},
+	wevybe_MatchCode_max_fields:{
+		clicks:"Int",
+		code:"String",
+		created_at:"bigint",
+		creator_id:"uuid",
+		used_at:"bigint"
+	},
+	wevybe_MatchCode_min_fields:{
+		clicks:"Int",
+		code:"String",
+		created_at:"bigint",
+		creator_id:"uuid",
+		used_at:"bigint"
+	},
+	wevybe_MatchCode_mutation_response:{
+		affected_rows:"Int",
+		returning:"wevybe_MatchCode"
+	},
+	wevybe_MatchCode_stddev_fields:{
+		clicks:"Float",
+		created_at:"Float",
+		used_at:"Float"
+	},
+	wevybe_MatchCode_stddev_pop_fields:{
+		clicks:"Float",
+		created_at:"Float",
+		used_at:"Float"
+	},
+	wevybe_MatchCode_stddev_samp_fields:{
+		clicks:"Float",
+		created_at:"Float",
+		used_at:"Float"
+	},
+	wevybe_MatchCode_sum_fields:{
+		clicks:"Int",
+		created_at:"bigint",
+		used_at:"bigint"
+	},
+	wevybe_MatchCode_var_pop_fields:{
+		clicks:"Float",
+		created_at:"Float",
+		used_at:"Float"
+	},
+	wevybe_MatchCode_var_samp_fields:{
+		clicks:"Float",
+		created_at:"Float",
+		used_at:"Float"
+	},
+	wevybe_MatchCode_variance_fields:{
+		clicks:"Float",
+		created_at:"Float",
+		used_at:"Float"
 	},
 	wevybe_Match_aggregate:{
 		aggregate:"wevybe_Match_aggregate_fields",
@@ -7504,20 +8303,19 @@ export const ReturnTypes: Record<string,any> = {
 	},
 	wevybe_Match_avg_fields:{
 		created_at:"Float",
-		id:"Float",
 		updated_at:"Float"
 	},
 	wevybe_Match_max_fields:{
+		code:"String",
 		created_at:"bigint",
 		creator_id:"uuid",
-		id:"bigint",
 		receiver_id:"uuid",
 		updated_at:"bigint"
 	},
 	wevybe_Match_min_fields:{
+		code:"String",
 		created_at:"bigint",
 		creator_id:"uuid",
-		id:"bigint",
 		receiver_id:"uuid",
 		updated_at:"bigint"
 	},
@@ -7527,38 +8325,63 @@ export const ReturnTypes: Record<string,any> = {
 	},
 	wevybe_Match_stddev_fields:{
 		created_at:"Float",
-		id:"Float",
 		updated_at:"Float"
 	},
 	wevybe_Match_stddev_pop_fields:{
 		created_at:"Float",
-		id:"Float",
 		updated_at:"Float"
 	},
 	wevybe_Match_stddev_samp_fields:{
 		created_at:"Float",
-		id:"Float",
 		updated_at:"Float"
 	},
 	wevybe_Match_sum_fields:{
 		created_at:"bigint",
-		id:"bigint",
 		updated_at:"bigint"
 	},
 	wevybe_Match_var_pop_fields:{
 		created_at:"Float",
-		id:"Float",
 		updated_at:"Float"
 	},
 	wevybe_Match_var_samp_fields:{
 		created_at:"Float",
-		id:"Float",
 		updated_at:"Float"
 	},
 	wevybe_Match_variance_fields:{
 		created_at:"Float",
-		id:"Float",
 		updated_at:"Float"
+	},
+	wevybe_PushDevice:{
+		auth:"String",
+		endpoint:"String",
+		owner_id:"uuid",
+		p256ph:"String",
+		subbed:"Boolean"
+	},
+	wevybe_PushDevice_aggregate:{
+		aggregate:"wevybe_PushDevice_aggregate_fields",
+		nodes:"wevybe_PushDevice"
+	},
+	wevybe_PushDevice_aggregate_fields:{
+		count:"Int",
+		max:"wevybe_PushDevice_max_fields",
+		min:"wevybe_PushDevice_min_fields"
+	},
+	wevybe_PushDevice_max_fields:{
+		auth:"String",
+		endpoint:"String",
+		owner_id:"uuid",
+		p256ph:"String"
+	},
+	wevybe_PushDevice_min_fields:{
+		auth:"String",
+		endpoint:"String",
+		owner_id:"uuid",
+		p256ph:"String"
+	},
+	wevybe_PushDevice_mutation_response:{
+		affected_rows:"Int",
+		returning:"wevybe_PushDevice"
 	},
 	wevybe_ServiceName:{
 		name:"String"
@@ -7608,9 +8431,9 @@ export const ReturnTypes: Record<string,any> = {
 		returning:"wevybe_Vars"
 	},
 	youtube_Human:{
-		Owner:"wevybe_Human",
 		access_token:"String",
 		created_at:"bigint",
+		dontusethis:"wevybe_Human",
 		expires_at:"bigint",
 		owner:"wevybe_Human",
 		owner_id:"uuid",

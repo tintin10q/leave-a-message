@@ -14,18 +14,25 @@ export default defineNuxtConfig({
     ],
     '@pinia-orm/nuxt'
   ],
+
   experimental: {
     externalVue: true,
   },
+
   build: {
     transpile: ["/vant/"],
   },
+
   nitro: {
     esbuild: {
       options: {
         target: "esnext",
       },
     },
+  },
+
+  devtools: {
+    enabled: true,
   },
 });
 

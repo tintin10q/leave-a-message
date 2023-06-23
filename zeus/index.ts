@@ -873,6 +873,28 @@ export type ValueTypes = {
 	_neq?: boolean | undefined | null | Variable<any, string>,
 	_nin?: Array<boolean> | undefined | null | Variable<any, string>
 };
+	["EstablishDuomatchMessage"]:EstablishDuomatchMessage;
+	["EstablishDuomatchOutput"]: AliasType<{
+	human?:ValueTypes["wevybe_Human"],
+	message?:boolean | `@${string}`,
+	success?:boolean | `@${string}`,
+	their_human_id?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	["FarewellOutput"]: AliasType<{
+	message?:boolean | `@${string}`,
+	success?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	["IncreaseSpotifyScopesOutput"]: AliasType<{
+	access_token?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
+	message?:boolean | `@${string}`,
+	scope?:boolean | `@${string}`,
+	success?:boolean | `@${string}`,
+	token_type?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
 	/** Boolean expression to compare columns of type "Int". All fields are combined with logical 'AND'. */
 ["Int_comparison_exp"]: {
 	_eq?: number | undefined | null | Variable<any, string>,
@@ -885,6 +907,19 @@ export type ValueTypes = {
 	_neq?: number | undefined | null | Variable<any, string>,
 	_nin?: Array<number> | undefined | null | Variable<any, string>
 };
+	["LinkSpotifyOutput"]: AliasType<{
+	access_token?:boolean | `@${string}`,
+	country?:boolean | `@${string}`,
+	display_name?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
+	message?:boolean | `@${string}`,
+	product?:boolean | `@${string}`,
+	scope?:boolean | `@${string}`,
+	streaming_id?:boolean | `@${string}`,
+	success?:boolean | `@${string}`,
+	token_type?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
 	["OAuthOutput"]: AliasType<{
 	access_token?:boolean | `@${string}`,
 	expires_in?:boolean | `@${string}`,
@@ -905,15 +940,14 @@ export type ValueTypes = {
 }>;
 	["OnboardOutput"]: AliasType<{
 	WeVybeId?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 	human?:ValueTypes["wevybe_Human"],
 	message?:boolean | `@${string}`,
 	success?:boolean | `@${string}`,
-	/** jwe_token is an encrypted jwt token with a phone it sends back a valid jwt token with the wevybe human id */
 	token?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	["SendVerifyCodeOutput"]: AliasType<{
-	code?:boolean | `@${string}`,
 	message?:boolean | `@${string}`,
 	success?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
@@ -957,6 +991,13 @@ export type ValueTypes = {
 	/** does the column match the given SQL regular expression */
 	_similar?: string | undefined | null | Variable<any, string>
 };
+	["WeVybeTokenRefreshOutput"]: AliasType<{
+	expires_at?:boolean | `@${string}`,
+	message?:boolean | `@${string}`,
+	success?:boolean | `@${string}`,
+	token?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
 	/** Accessory table for bigheads */
 ["bighead_Accessory"]: AliasType<{
 	value?:boolean | `@${string}`,
@@ -1051,6 +1092,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_Accessory_select_column"]> | unde
 	["bighead_Accessory_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_Accessory_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_Accessory_bool_exp"] | Variable<any, string>
 };
 	/** The table of BigHeads */
@@ -1273,6 +1315,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_BigHead_select_column"]> | undefi
 	["bighead_BigHead_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_BigHead_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_BigHead_bool_exp"] | Variable<any, string>
 };
 	/** columns and relationships of "bighead.Body" */
@@ -1369,6 +1412,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_Body_select_column"]> | undefined
 	["bighead_Body_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_Body_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_Body_bool_exp"] | Variable<any, string>
 };
 	/** columns and relationships of "bighead.Clothing" */
@@ -1470,6 +1514,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_ClothingColor_select_column"]> | 
 	["bighead_ClothingColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_ClothingColor_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_ClothingColor_bool_exp"] | Variable<any, string>
 };
 	/** aggregated selection of "bighead.Clothing" */
@@ -1561,6 +1606,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_Clothing_select_column"]> | undef
 	["bighead_Clothing_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_Clothing_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_Clothing_bool_exp"] | Variable<any, string>
 };
 	/** columns and relationships of "bighead.Eyebrows" */
@@ -1657,6 +1703,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_Eyebrows_select_column"]> | undef
 	["bighead_Eyebrows_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_Eyebrows_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_Eyebrows_bool_exp"] | Variable<any, string>
 };
 	/** columns and relationships of "bighead.Eyes" */
@@ -1753,6 +1800,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_Eyes_select_column"]> | undefined
 	["bighead_Eyes_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_Eyes_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_Eyes_bool_exp"] | Variable<any, string>
 };
 	/** columns and relationships of "bighead.Facialhair" */
@@ -1854,6 +1902,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_FacialhairColor_select_column"]> 
 	["bighead_FacialhairColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_FacialhairColor_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_FacialhairColor_bool_exp"] | Variable<any, string>
 };
 	/** aggregated selection of "bighead.Facialhair" */
@@ -1945,6 +1994,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_Facialhair_select_column"]> | und
 	["bighead_Facialhair_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_Facialhair_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_Facialhair_bool_exp"] | Variable<any, string>
 };
 	/** columns and relationships of "bighead.Graphic" */
@@ -2041,6 +2091,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_Graphic_select_column"]> | undefi
 	["bighead_Graphic_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_Graphic_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_Graphic_bool_exp"] | Variable<any, string>
 };
 	/** columns and relationships of "bighead.Hair" */
@@ -2133,6 +2184,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_HairColor_select_column"]> | unde
 	["bighead_HairColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_HairColor_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_HairColor_bool_exp"] | Variable<any, string>
 };
 	/** aggregated selection of "bighead.Hair" */
@@ -2224,6 +2276,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_Hair_select_column"]> | undefined
 	["bighead_Hair_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_Hair_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_Hair_bool_exp"] | Variable<any, string>
 };
 	/** columns and relationships of "bighead.Hat" */
@@ -2325,6 +2378,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_HatColor_select_column"]> | undef
 	["bighead_HatColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_HatColor_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_HatColor_bool_exp"] | Variable<any, string>
 };
 	/** aggregated selection of "bighead.Hat" */
@@ -2416,6 +2470,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_Hat_select_column"]> | undefined 
 	["bighead_Hat_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_Hat_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_Hat_bool_exp"] | Variable<any, string>
 };
 	/** columns and relationships of "bighead.Lashes" */
@@ -2512,6 +2567,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_Lashes_select_column"]> | undefin
 	["bighead_Lashes_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_Lashes_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_Lashes_bool_exp"] | Variable<any, string>
 };
 	/** columns and relationships of "bighead.LipColor" */
@@ -2608,6 +2664,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_LipColor_select_column"]> | undef
 	["bighead_LipColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_LipColor_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_LipColor_bool_exp"] | Variable<any, string>
 };
 	/** columns and relationships of "bighead.Mouth" */
@@ -2704,6 +2761,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_Mouth_select_column"]> | undefine
 	["bighead_Mouth_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_Mouth_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_Mouth_bool_exp"] | Variable<any, string>
 };
 	/** columns and relationships of "bighead.Shape" */
@@ -2805,6 +2863,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_ShapeColor_select_column"]> | und
 	["bighead_ShapeColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_ShapeColor_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_ShapeColor_bool_exp"] | Variable<any, string>
 };
 	/** aggregated selection of "bighead.Shape" */
@@ -2896,6 +2955,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_Shape_select_column"]> | undefine
 	["bighead_Shape_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_Shape_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_Shape_bool_exp"] | Variable<any, string>
 };
 	/** You can't exstend this one */
@@ -2992,6 +3052,7 @@ count?: [{	columns?: Array<ValueTypes["bighead_Skintone_select_column"]> | undef
 	["bighead_Skintone_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_Skintone_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["bighead_Skintone_bool_exp"] | Variable<any, string>
 };
 	["bigint"]:unknown;
@@ -3306,6 +3367,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_AuthLinks_select_column"]> 
 	_inc?: ValueTypes["leaveamessage_AuthLinks_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["leaveamessage_AuthLinks_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["leaveamessage_AuthLinks_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
@@ -3543,6 +3605,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 	_inc?: ValueTypes["leaveamessage_Human_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["leaveamessage_Human_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["leaveamessage_Human_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
@@ -3564,6 +3627,8 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Human_select_column"]> | un
 ["leaveamessage_Message"]: AliasType<{
 	/** An object relationship */
 	Human?:ValueTypes["leaveamessage_Human"],
+	/** An object relationship */
+	Receiver?:ValueTypes["leaveamessage_Human"],
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	expires_at?:boolean | `@${string}`,
@@ -3639,6 +3704,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	/** Boolean expression to filter rows from the table "leaveamessage.Message". All fields are combined with a logical 'AND'. */
 ["leaveamessage_Message_bool_exp"]: {
 	Human?: ValueTypes["leaveamessage_Human_bool_exp"] | undefined | null | Variable<any, string>,
+	Receiver?: ValueTypes["leaveamessage_Human_bool_exp"] | undefined | null | Variable<any, string>,
 	_and?: Array<ValueTypes["leaveamessage_Message_bool_exp"]> | undefined | null | Variable<any, string>,
 	_not?: ValueTypes["leaveamessage_Message_bool_exp"] | undefined | null | Variable<any, string>,
 	_or?: Array<ValueTypes["leaveamessage_Message_bool_exp"]> | undefined | null | Variable<any, string>,
@@ -3661,6 +3727,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	/** input type for inserting data into table "leaveamessage.Message" */
 ["leaveamessage_Message_insert_input"]: {
 	Human?: ValueTypes["leaveamessage_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
+	Receiver?: ValueTypes["leaveamessage_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
 	author_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	expires_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
@@ -3734,6 +3801,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	/** Ordering options when selecting data from "leaveamessage.Message". */
 ["leaveamessage_Message_order_by"]: {
 	Human?: ValueTypes["leaveamessage_Human_order_by"] | undefined | null | Variable<any, string>,
+	Receiver?: ValueTypes["leaveamessage_Human_order_by"] | undefined | null | Variable<any, string>,
 	author_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	expires_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -3831,6 +3899,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 	_inc?: ValueTypes["leaveamessage_Message_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["leaveamessage_Message_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["leaveamessage_Message_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
@@ -3868,6 +3937,7 @@ count?: [{	columns?: Array<ValueTypes["leaveamessage_Message_select_column"]> | 
 };
 	/** mutation root */
 ["mutation_root"]: AliasType<{
+claim_tobe_invited?: [{	inviter_human_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["inviteOutput"]],
 delete_bighead_Accessory?: [{	/** filter the rows which have to be deleted */
 	where: ValueTypes["bighead_Accessory_bool_exp"] | Variable<any, string>},ValueTypes["bighead_Accessory_mutation_response"]],
 delete_bighead_Accessory_by_pk?: [{	value: string | Variable<any, string>},ValueTypes["bighead_Accessory"]],
@@ -3939,7 +4009,9 @@ delete_leaveamessage_Message?: [{	/** filter the rows which have to be deleted *
 delete_leaveamessage_Message_by_pk?: [{	id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["leaveamessage_Message"]],
 delete_spotify_DeltaPlaylist?: [{	/** filter the rows which have to be deleted */
 	where: ValueTypes["spotify_DeltaPlaylist_bool_exp"] | Variable<any, string>},ValueTypes["spotify_DeltaPlaylist_mutation_response"]],
-delete_spotify_DeltaPlaylist_by_pk?: [{	owner_streaming_id: string | Variable<any, string>,	streaming_id: string | Variable<any, string>},ValueTypes["spotify_DeltaPlaylist"]],
+delete_spotify_DeltaPlaylist_by_pk?: [{	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
+	human_id: ValueTypes["uuid"] | Variable<any, string>,	/** Human id of the owner of the playlist */
+	owner_human_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["spotify_DeltaPlaylist"]],
 delete_spotify_GeneralPlaylist?: [{	/** filter the rows which have to be deleted */
 	where: ValueTypes["spotify_GeneralPlaylist_bool_exp"] | Variable<any, string>},ValueTypes["spotify_GeneralPlaylist_mutation_response"]],
 delete_spotify_GeneralPlaylist_by_pk?: [{	id: string | Variable<any, string>},ValueTypes["spotify_GeneralPlaylist"]],
@@ -3949,12 +4021,18 @@ delete_spotify_Human_by_pk?: [{	/** "Streaming id of the spotify. These are uniq
 	streaming_id: string | Variable<any, string>},ValueTypes["spotify_Human"]],
 delete_spotify_Like?: [{	/** filter the rows which have to be deleted */
 	where: ValueTypes["spotify_Like_bool_exp"] | Variable<any, string>},ValueTypes["spotify_Like_mutation_response"]],
+delete_spotify_Like_by_pk?: [{	item_id: string | Variable<any, string>,	item_type: string | Variable<any, string>,	wevybe_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["spotify_Like"]],
 delete_spotify_MatchPlaylist?: [{	/** filter the rows which have to be deleted */
 	where: ValueTypes["spotify_MatchPlaylist_bool_exp"] | Variable<any, string>},ValueTypes["spotify_MatchPlaylist_mutation_response"]],
-delete_spotify_MatchPlaylist_by_pk?: [{	owner_streaming_id: string | Variable<any, string>,	streaming_id: string | Variable<any, string>},ValueTypes["spotify_MatchPlaylist"]],
-delete_spotify_likes?: [{	/** filter the rows which have to be deleted */
-	where: ValueTypes["spotify_likes_bool_exp"] | Variable<any, string>},ValueTypes["spotify_likes_mutation_response"]],
-delete_spotify_likes_by_pk?: [{	id: number | Variable<any, string>},ValueTypes["spotify_likes"]],
+delete_spotify_MatchPlaylist_by_pk?: [{	/** The WeVybe id of the human the playlist is with */
+	human_id: ValueTypes["uuid"] | Variable<any, string>,	/** The WeVybe id of the owner of the playlist */
+	owner_human_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["spotify_MatchPlaylist"]],
+delete_wevybe_BlockedHuman?: [{	/** filter the rows which have to be deleted */
+	where: ValueTypes["wevybe_BlockedHuman_bool_exp"] | Variable<any, string>},ValueTypes["wevybe_BlockedHuman_mutation_response"]],
+delete_wevybe_BlockedHuman_by_pk?: [{	blocked_id: ValueTypes["uuid"] | Variable<any, string>,	creator_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["wevybe_BlockedHuman"]],
+delete_wevybe_FarewelledHuman?: [{	/** filter the rows which have to be deleted */
+	where: ValueTypes["wevybe_FarewelledHuman_bool_exp"] | Variable<any, string>},ValueTypes["wevybe_FarewelledHuman_mutation_response"]],
+delete_wevybe_FarewelledHuman_by_pk?: [{	id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["wevybe_FarewelledHuman"]],
 delete_wevybe_Group?: [{	/** filter the rows which have to be deleted */
 	where: ValueTypes["wevybe_Group_bool_exp"] | Variable<any, string>},ValueTypes["wevybe_Group_mutation_response"]],
 delete_wevybe_GroupMember?: [{	/** filter the rows which have to be deleted */
@@ -3972,7 +4050,13 @@ delete_wevybe_Key?: [{	/** filter the rows which have to be deleted */
 delete_wevybe_Key_by_pk?: [{	id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["wevybe_Key"]],
 delete_wevybe_Match?: [{	/** filter the rows which have to be deleted */
 	where: ValueTypes["wevybe_Match_bool_exp"] | Variable<any, string>},ValueTypes["wevybe_Match_mutation_response"]],
-delete_wevybe_Match_by_pk?: [{	id: ValueTypes["bigint"] | Variable<any, string>},ValueTypes["wevybe_Match"]],
+delete_wevybe_MatchCode?: [{	/** filter the rows which have to be deleted */
+	where: ValueTypes["wevybe_MatchCode_bool_exp"] | Variable<any, string>},ValueTypes["wevybe_MatchCode_mutation_response"]],
+delete_wevybe_MatchCode_by_pk?: [{	code: string | Variable<any, string>},ValueTypes["wevybe_MatchCode"]],
+delete_wevybe_Match_by_pk?: [{	creator_id: ValueTypes["uuid"] | Variable<any, string>,	receiver_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["wevybe_Match"]],
+delete_wevybe_PushDevice?: [{	/** filter the rows which have to be deleted */
+	where: ValueTypes["wevybe_PushDevice_bool_exp"] | Variable<any, string>},ValueTypes["wevybe_PushDevice_mutation_response"]],
+delete_wevybe_PushDevice_by_pk?: [{	auth: string | Variable<any, string>},ValueTypes["wevybe_PushDevice"]],
 delete_wevybe_ServiceName?: [{	/** filter the rows which have to be deleted */
 	where: ValueTypes["wevybe_ServiceName_bool_exp"] | Variable<any, string>},ValueTypes["wevybe_ServiceName_mutation_response"]],
 delete_wevybe_ServiceName_by_pk?: [{	name: string | Variable<any, string>},ValueTypes["wevybe_ServiceName"]],
@@ -3982,7 +4066,11 @@ delete_wevybe_Vars_by_pk?: [{	name: string | Variable<any, string>},ValueTypes["
 delete_youtube_Human?: [{	/** filter the rows which have to be deleted */
 	where: ValueTypes["youtube_Human_bool_exp"] | Variable<any, string>},ValueTypes["youtube_Human_mutation_response"]],
 delete_youtube_Human_by_pk?: [{	streaming_id: string | Variable<any, string>},ValueTypes["youtube_Human"]],
+establish_duomatch?: [{	code: string | Variable<any, string>},ValueTypes["EstablishDuomatchOutput"]],
+	/** Action to fully delete a human */
+	farewell?:ValueTypes["FarewellOutput"],
 google_grant?: [{	code: string | Variable<any, string>,	redirect_uri: string | Variable<any, string>},ValueTypes["OAuthOutput"]],
+increase_spotify_scopes?: [{	code: string | Variable<any, string>,	redirect_uri: string | Variable<any, string>,	spotify_id: string | Variable<any, string>},ValueTypes["IncreaseSpotifyScopesOutput"]],
 insert_bighead_Accessory?: [{	/** the rows to be inserted */
 	objects: Array<ValueTypes["bighead_Accessory_insert_input"]> | Variable<any, string>,	/** upsert condition */
 	on_conflict?: ValueTypes["bighead_Accessory_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["bighead_Accessory_mutation_response"]],
@@ -4140,21 +4228,29 @@ insert_spotify_Human_one?: [{	/** the row to be inserted */
 	object: ValueTypes["spotify_Human_insert_input"] | Variable<any, string>,	/** upsert condition */
 	on_conflict?: ValueTypes["spotify_Human_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["spotify_Human"]],
 insert_spotify_Like?: [{	/** the rows to be inserted */
-	objects: Array<ValueTypes["spotify_Like_insert_input"]> | Variable<any, string>},ValueTypes["spotify_Like_mutation_response"]],
+	objects: Array<ValueTypes["spotify_Like_insert_input"]> | Variable<any, string>,	/** upsert condition */
+	on_conflict?: ValueTypes["spotify_Like_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["spotify_Like_mutation_response"]],
 insert_spotify_Like_one?: [{	/** the row to be inserted */
-	object: ValueTypes["spotify_Like_insert_input"] | Variable<any, string>},ValueTypes["spotify_Like"]],
+	object: ValueTypes["spotify_Like_insert_input"] | Variable<any, string>,	/** upsert condition */
+	on_conflict?: ValueTypes["spotify_Like_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["spotify_Like"]],
 insert_spotify_MatchPlaylist?: [{	/** the rows to be inserted */
 	objects: Array<ValueTypes["spotify_MatchPlaylist_insert_input"]> | Variable<any, string>,	/** upsert condition */
 	on_conflict?: ValueTypes["spotify_MatchPlaylist_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["spotify_MatchPlaylist_mutation_response"]],
 insert_spotify_MatchPlaylist_one?: [{	/** the row to be inserted */
 	object: ValueTypes["spotify_MatchPlaylist_insert_input"] | Variable<any, string>,	/** upsert condition */
 	on_conflict?: ValueTypes["spotify_MatchPlaylist_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["spotify_MatchPlaylist"]],
-insert_spotify_likes?: [{	/** the rows to be inserted */
-	objects: Array<ValueTypes["spotify_likes_insert_input"]> | Variable<any, string>,	/** upsert condition */
-	on_conflict?: ValueTypes["spotify_likes_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["spotify_likes_mutation_response"]],
-insert_spotify_likes_one?: [{	/** the row to be inserted */
-	object: ValueTypes["spotify_likes_insert_input"] | Variable<any, string>,	/** upsert condition */
-	on_conflict?: ValueTypes["spotify_likes_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["spotify_likes"]],
+insert_wevybe_BlockedHuman?: [{	/** the rows to be inserted */
+	objects: Array<ValueTypes["wevybe_BlockedHuman_insert_input"]> | Variable<any, string>,	/** upsert condition */
+	on_conflict?: ValueTypes["wevybe_BlockedHuman_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_BlockedHuman_mutation_response"]],
+insert_wevybe_BlockedHuman_one?: [{	/** the row to be inserted */
+	object: ValueTypes["wevybe_BlockedHuman_insert_input"] | Variable<any, string>,	/** upsert condition */
+	on_conflict?: ValueTypes["wevybe_BlockedHuman_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_BlockedHuman"]],
+insert_wevybe_FarewelledHuman?: [{	/** the rows to be inserted */
+	objects: Array<ValueTypes["wevybe_FarewelledHuman_insert_input"]> | Variable<any, string>,	/** upsert condition */
+	on_conflict?: ValueTypes["wevybe_FarewelledHuman_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_FarewelledHuman_mutation_response"]],
+insert_wevybe_FarewelledHuman_one?: [{	/** the row to be inserted */
+	object: ValueTypes["wevybe_FarewelledHuman_insert_input"] | Variable<any, string>,	/** upsert condition */
+	on_conflict?: ValueTypes["wevybe_FarewelledHuman_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_FarewelledHuman"]],
 insert_wevybe_Group?: [{	/** the rows to be inserted */
 	objects: Array<ValueTypes["wevybe_Group_insert_input"]> | Variable<any, string>,	/** upsert condition */
 	on_conflict?: ValueTypes["wevybe_Group_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_Group_mutation_response"]],
@@ -4188,9 +4284,21 @@ insert_wevybe_Key_one?: [{	/** the row to be inserted */
 insert_wevybe_Match?: [{	/** the rows to be inserted */
 	objects: Array<ValueTypes["wevybe_Match_insert_input"]> | Variable<any, string>,	/** upsert condition */
 	on_conflict?: ValueTypes["wevybe_Match_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_Match_mutation_response"]],
+insert_wevybe_MatchCode?: [{	/** the rows to be inserted */
+	objects: Array<ValueTypes["wevybe_MatchCode_insert_input"]> | Variable<any, string>,	/** upsert condition */
+	on_conflict?: ValueTypes["wevybe_MatchCode_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_MatchCode_mutation_response"]],
+insert_wevybe_MatchCode_one?: [{	/** the row to be inserted */
+	object: ValueTypes["wevybe_MatchCode_insert_input"] | Variable<any, string>,	/** upsert condition */
+	on_conflict?: ValueTypes["wevybe_MatchCode_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_MatchCode"]],
 insert_wevybe_Match_one?: [{	/** the row to be inserted */
 	object: ValueTypes["wevybe_Match_insert_input"] | Variable<any, string>,	/** upsert condition */
 	on_conflict?: ValueTypes["wevybe_Match_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_Match"]],
+insert_wevybe_PushDevice?: [{	/** the rows to be inserted */
+	objects: Array<ValueTypes["wevybe_PushDevice_insert_input"]> | Variable<any, string>,	/** upsert condition */
+	on_conflict?: ValueTypes["wevybe_PushDevice_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_PushDevice_mutation_response"]],
+insert_wevybe_PushDevice_one?: [{	/** the row to be inserted */
+	object: ValueTypes["wevybe_PushDevice_insert_input"] | Variable<any, string>,	/** upsert condition */
+	on_conflict?: ValueTypes["wevybe_PushDevice_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_PushDevice"]],
 insert_wevybe_ServiceName?: [{	/** the rows to be inserted */
 	objects: Array<ValueTypes["wevybe_ServiceName_insert_input"]> | Variable<any, string>,	/** upsert condition */
 	on_conflict?: ValueTypes["wevybe_ServiceName_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_ServiceName_mutation_response"]],
@@ -4209,12 +4317,13 @@ insert_youtube_Human?: [{	/** the rows to be inserted */
 insert_youtube_Human_one?: [{	/** the row to be inserted */
 	object: ValueTypes["youtube_Human_insert_input"] | Variable<any, string>,	/** upsert condition */
 	on_conflict?: ValueTypes["youtube_Human_on_conflict"] | undefined | null | Variable<any, string>},ValueTypes["youtube_Human"]],
-invite?: [{	invite_code: number | Variable<any, string>},ValueTypes["inviteOutput"]],
+link_spotify?: [{	code: string | Variable<any, string>,	redirect_uri: string | Variable<any, string>},ValueTypes["LinkSpotifyOutput"]],
 onboard?: [{	otp: string | Variable<any, string>,	to: string | Variable<any, string>},ValueTypes["OnboardOutput"]],
 refresh_google_token?: [{	streaming_id: string | Variable<any, string>},ValueTypes["OAuthRefreshOutputGoogle"]],
-refresh_spotify_token?: [{	streaming_id: string | Variable<any, string>},ValueTypes["refreshOutput"]],
+	/** A mutation to be used for getting a fresh spotify. Only works for your own streaming_id */
+	refresh_spotify_token?:ValueTypes["refreshOutput"],
 spend_key?: [{	key_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,	spend_on_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["SpendKeyOutput"]],
-start_verify?: [{	channel?: string | undefined | null | Variable<any, string>,	locale?: string | undefined | null | Variable<any, string>,	/** Maybe add name here */
+start_verify?: [{	ctoken: string | Variable<any, string>,	/** Maybe add name here */
 	to: string | Variable<any, string>},ValueTypes["SendVerifyCodeOutput"]],
 update_bighead_Accessory?: [{	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["bighead_Accessory_set_input"] | undefined | null | Variable<any, string>,	/** filter the rows which have to be updated */
@@ -4414,6 +4523,9 @@ update_spotify_Like?: [{	/** increments the numeric columns with given value of 
 	_inc?: ValueTypes["spotify_Like_inc_input"] | undefined | null | Variable<any, string>,	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["spotify_Like_set_input"] | undefined | null | Variable<any, string>,	/** filter the rows which have to be updated */
 	where: ValueTypes["spotify_Like_bool_exp"] | Variable<any, string>},ValueTypes["spotify_Like_mutation_response"]],
+update_spotify_Like_by_pk?: [{	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ValueTypes["spotify_Like_inc_input"] | undefined | null | Variable<any, string>,	/** sets the columns of the filtered rows to the given values */
+	_set?: ValueTypes["spotify_Like_set_input"] | undefined | null | Variable<any, string>,	pk_columns: ValueTypes["spotify_Like_pk_columns_input"] | Variable<any, string>},ValueTypes["spotify_Like"]],
 update_spotify_Like_many?: [{	/** updates to execute, in order */
 	updates: Array<ValueTypes["spotify_Like_updates"]> | Variable<any, string>},ValueTypes["spotify_Like_mutation_response"]],
 update_spotify_MatchPlaylist?: [{	/** increments the numeric columns with given value of the filtered values */
@@ -4425,15 +4537,24 @@ update_spotify_MatchPlaylist_by_pk?: [{	/** increments the numeric columns with 
 	_set?: ValueTypes["spotify_MatchPlaylist_set_input"] | undefined | null | Variable<any, string>,	pk_columns: ValueTypes["spotify_MatchPlaylist_pk_columns_input"] | Variable<any, string>},ValueTypes["spotify_MatchPlaylist"]],
 update_spotify_MatchPlaylist_many?: [{	/** updates to execute, in order */
 	updates: Array<ValueTypes["spotify_MatchPlaylist_updates"]> | Variable<any, string>},ValueTypes["spotify_MatchPlaylist_mutation_response"]],
-update_spotify_likes?: [{	/** increments the numeric columns with given value of the filtered values */
-	_inc?: ValueTypes["spotify_likes_inc_input"] | undefined | null | Variable<any, string>,	/** sets the columns of the filtered rows to the given values */
-	_set?: ValueTypes["spotify_likes_set_input"] | undefined | null | Variable<any, string>,	/** filter the rows which have to be updated */
-	where: ValueTypes["spotify_likes_bool_exp"] | Variable<any, string>},ValueTypes["spotify_likes_mutation_response"]],
-update_spotify_likes_by_pk?: [{	/** increments the numeric columns with given value of the filtered values */
-	_inc?: ValueTypes["spotify_likes_inc_input"] | undefined | null | Variable<any, string>,	/** sets the columns of the filtered rows to the given values */
-	_set?: ValueTypes["spotify_likes_set_input"] | undefined | null | Variable<any, string>,	pk_columns: ValueTypes["spotify_likes_pk_columns_input"] | Variable<any, string>},ValueTypes["spotify_likes"]],
-update_spotify_likes_many?: [{	/** updates to execute, in order */
-	updates: Array<ValueTypes["spotify_likes_updates"]> | Variable<any, string>},ValueTypes["spotify_likes_mutation_response"]],
+update_wevybe_BlockedHuman?: [{	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ValueTypes["wevybe_BlockedHuman_inc_input"] | undefined | null | Variable<any, string>,	/** sets the columns of the filtered rows to the given values */
+	_set?: ValueTypes["wevybe_BlockedHuman_set_input"] | undefined | null | Variable<any, string>,	/** filter the rows which have to be updated */
+	where: ValueTypes["wevybe_BlockedHuman_bool_exp"] | Variable<any, string>},ValueTypes["wevybe_BlockedHuman_mutation_response"]],
+update_wevybe_BlockedHuman_by_pk?: [{	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ValueTypes["wevybe_BlockedHuman_inc_input"] | undefined | null | Variable<any, string>,	/** sets the columns of the filtered rows to the given values */
+	_set?: ValueTypes["wevybe_BlockedHuman_set_input"] | undefined | null | Variable<any, string>,	pk_columns: ValueTypes["wevybe_BlockedHuman_pk_columns_input"] | Variable<any, string>},ValueTypes["wevybe_BlockedHuman"]],
+update_wevybe_BlockedHuman_many?: [{	/** updates to execute, in order */
+	updates: Array<ValueTypes["wevybe_BlockedHuman_updates"]> | Variable<any, string>},ValueTypes["wevybe_BlockedHuman_mutation_response"]],
+update_wevybe_FarewelledHuman?: [{	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ValueTypes["wevybe_FarewelledHuman_inc_input"] | undefined | null | Variable<any, string>,	/** sets the columns of the filtered rows to the given values */
+	_set?: ValueTypes["wevybe_FarewelledHuman_set_input"] | undefined | null | Variable<any, string>,	/** filter the rows which have to be updated */
+	where: ValueTypes["wevybe_FarewelledHuman_bool_exp"] | Variable<any, string>},ValueTypes["wevybe_FarewelledHuman_mutation_response"]],
+update_wevybe_FarewelledHuman_by_pk?: [{	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ValueTypes["wevybe_FarewelledHuman_inc_input"] | undefined | null | Variable<any, string>,	/** sets the columns of the filtered rows to the given values */
+	_set?: ValueTypes["wevybe_FarewelledHuman_set_input"] | undefined | null | Variable<any, string>,	pk_columns: ValueTypes["wevybe_FarewelledHuman_pk_columns_input"] | Variable<any, string>},ValueTypes["wevybe_FarewelledHuman"]],
+update_wevybe_FarewelledHuman_many?: [{	/** updates to execute, in order */
+	updates: Array<ValueTypes["wevybe_FarewelledHuman_updates"]> | Variable<any, string>},ValueTypes["wevybe_FarewelledHuman_mutation_response"]],
 update_wevybe_Group?: [{	/** increments the numeric columns with given value of the filtered values */
 	_inc?: ValueTypes["wevybe_Group_inc_input"] | undefined | null | Variable<any, string>,	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["wevybe_Group_set_input"] | undefined | null | Variable<any, string>,	/** filter the rows which have to be updated */
@@ -4483,11 +4604,27 @@ update_wevybe_Match?: [{	/** increments the numeric columns with given value of 
 	_inc?: ValueTypes["wevybe_Match_inc_input"] | undefined | null | Variable<any, string>,	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["wevybe_Match_set_input"] | undefined | null | Variable<any, string>,	/** filter the rows which have to be updated */
 	where: ValueTypes["wevybe_Match_bool_exp"] | Variable<any, string>},ValueTypes["wevybe_Match_mutation_response"]],
+update_wevybe_MatchCode?: [{	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ValueTypes["wevybe_MatchCode_inc_input"] | undefined | null | Variable<any, string>,	/** sets the columns of the filtered rows to the given values */
+	_set?: ValueTypes["wevybe_MatchCode_set_input"] | undefined | null | Variable<any, string>,	/** filter the rows which have to be updated */
+	where: ValueTypes["wevybe_MatchCode_bool_exp"] | Variable<any, string>},ValueTypes["wevybe_MatchCode_mutation_response"]],
+update_wevybe_MatchCode_by_pk?: [{	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ValueTypes["wevybe_MatchCode_inc_input"] | undefined | null | Variable<any, string>,	/** sets the columns of the filtered rows to the given values */
+	_set?: ValueTypes["wevybe_MatchCode_set_input"] | undefined | null | Variable<any, string>,	pk_columns: ValueTypes["wevybe_MatchCode_pk_columns_input"] | Variable<any, string>},ValueTypes["wevybe_MatchCode"]],
+update_wevybe_MatchCode_many?: [{	/** updates to execute, in order */
+	updates: Array<ValueTypes["wevybe_MatchCode_updates"]> | Variable<any, string>},ValueTypes["wevybe_MatchCode_mutation_response"]],
 update_wevybe_Match_by_pk?: [{	/** increments the numeric columns with given value of the filtered values */
 	_inc?: ValueTypes["wevybe_Match_inc_input"] | undefined | null | Variable<any, string>,	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["wevybe_Match_set_input"] | undefined | null | Variable<any, string>,	pk_columns: ValueTypes["wevybe_Match_pk_columns_input"] | Variable<any, string>},ValueTypes["wevybe_Match"]],
 update_wevybe_Match_many?: [{	/** updates to execute, in order */
 	updates: Array<ValueTypes["wevybe_Match_updates"]> | Variable<any, string>},ValueTypes["wevybe_Match_mutation_response"]],
+update_wevybe_PushDevice?: [{	/** sets the columns of the filtered rows to the given values */
+	_set?: ValueTypes["wevybe_PushDevice_set_input"] | undefined | null | Variable<any, string>,	/** filter the rows which have to be updated */
+	where: ValueTypes["wevybe_PushDevice_bool_exp"] | Variable<any, string>},ValueTypes["wevybe_PushDevice_mutation_response"]],
+update_wevybe_PushDevice_by_pk?: [{	/** sets the columns of the filtered rows to the given values */
+	_set?: ValueTypes["wevybe_PushDevice_set_input"] | undefined | null | Variable<any, string>,	pk_columns: ValueTypes["wevybe_PushDevice_pk_columns_input"] | Variable<any, string>},ValueTypes["wevybe_PushDevice"]],
+update_wevybe_PushDevice_many?: [{	/** updates to execute, in order */
+	updates: Array<ValueTypes["wevybe_PushDevice_updates"]> | Variable<any, string>},ValueTypes["wevybe_PushDevice_mutation_response"]],
 update_wevybe_ServiceName?: [{	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["wevybe_ServiceName_set_input"] | undefined | null | Variable<any, string>,	/** filter the rows which have to be updated */
 	where: ValueTypes["wevybe_ServiceName_bool_exp"] | Variable<any, string>},ValueTypes["wevybe_ServiceName_mutation_response"]],
@@ -4828,6 +4965,7 @@ leaveamessage_Message_aggregate?: [{	/** distinct select on columns */
 	order_by?: Array<ValueTypes["leaveamessage_Message_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["leaveamessage_Message_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["leaveamessage_Message_aggregate"]],
 leaveamessage_Message_by_pk?: [{	id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["leaveamessage_Message"]],
+refresh_wevybe_token?: [{	token: string | Variable<any, string>},ValueTypes["WeVybeTokenRefreshOutput"]],
 spotify_DeltaPlaylist?: [{	/** distinct select on columns */
 	distinct_on?: Array<ValueTypes["spotify_DeltaPlaylist_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
@@ -4840,7 +4978,9 @@ spotify_DeltaPlaylist_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
 	order_by?: Array<ValueTypes["spotify_DeltaPlaylist_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["spotify_DeltaPlaylist_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["spotify_DeltaPlaylist_aggregate"]],
-spotify_DeltaPlaylist_by_pk?: [{	owner_streaming_id: string | Variable<any, string>,	streaming_id: string | Variable<any, string>},ValueTypes["spotify_DeltaPlaylist"]],
+spotify_DeltaPlaylist_by_pk?: [{	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
+	human_id: ValueTypes["uuid"] | Variable<any, string>,	/** Human id of the owner of the playlist */
+	owner_human_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["spotify_DeltaPlaylist"]],
 spotify_GeneralPlaylist?: [{	/** distinct select on columns */
 	distinct_on?: Array<ValueTypes["spotify_GeneralPlaylist_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
@@ -4880,6 +5020,7 @@ spotify_Like_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
 	order_by?: Array<ValueTypes["spotify_Like_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["spotify_Like_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["spotify_Like_aggregate"]],
+spotify_Like_by_pk?: [{	item_id: string | Variable<any, string>,	item_type: string | Variable<any, string>,	wevybe_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["spotify_Like"]],
 spotify_MatchPlaylist?: [{	/** distinct select on columns */
 	distinct_on?: Array<ValueTypes["spotify_MatchPlaylist_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
@@ -4892,20 +5033,35 @@ spotify_MatchPlaylist_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
 	order_by?: Array<ValueTypes["spotify_MatchPlaylist_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["spotify_MatchPlaylist_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["spotify_MatchPlaylist_aggregate"]],
-spotify_MatchPlaylist_by_pk?: [{	owner_streaming_id: string | Variable<any, string>,	streaming_id: string | Variable<any, string>},ValueTypes["spotify_MatchPlaylist"]],
-spotify_likes?: [{	/** distinct select on columns */
-	distinct_on?: Array<ValueTypes["spotify_likes_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+spotify_MatchPlaylist_by_pk?: [{	/** The WeVybe id of the human the playlist is with */
+	human_id: ValueTypes["uuid"] | Variable<any, string>,	/** The WeVybe id of the owner of the playlist */
+	owner_human_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["spotify_MatchPlaylist"]],
+wevybe_BlockedHuman?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_BlockedHuman_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
-	order_by?: Array<ValueTypes["spotify_likes_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
-	where?: ValueTypes["spotify_likes_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["spotify_likes"]],
-spotify_likes_aggregate?: [{	/** distinct select on columns */
-	distinct_on?: Array<ValueTypes["spotify_likes_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	order_by?: Array<ValueTypes["wevybe_BlockedHuman_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_BlockedHuman"]],
+wevybe_BlockedHuman_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_BlockedHuman_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
-	order_by?: Array<ValueTypes["spotify_likes_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
-	where?: ValueTypes["spotify_likes_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["spotify_likes_aggregate"]],
-spotify_likes_by_pk?: [{	id: number | Variable<any, string>},ValueTypes["spotify_likes"]],
+	order_by?: Array<ValueTypes["wevybe_BlockedHuman_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_BlockedHuman_aggregate"]],
+wevybe_BlockedHuman_by_pk?: [{	blocked_id: ValueTypes["uuid"] | Variable<any, string>,	creator_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["wevybe_BlockedHuman"]],
+wevybe_FarewelledHuman?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_FarewelledHuman_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_FarewelledHuman_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_FarewelledHuman_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_FarewelledHuman"]],
+wevybe_FarewelledHuman_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_FarewelledHuman_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_FarewelledHuman_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_FarewelledHuman_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_FarewelledHuman_aggregate"]],
+wevybe_FarewelledHuman_by_pk?: [{	id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["wevybe_FarewelledHuman"]],
 wevybe_Group?: [{	/** distinct select on columns */
 	distinct_on?: Array<ValueTypes["wevybe_Group_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
@@ -4977,13 +5133,39 @@ wevybe_Match?: [{	/** distinct select on columns */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
 	order_by?: Array<ValueTypes["wevybe_Match_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["wevybe_Match_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_Match"]],
+wevybe_MatchCode?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_MatchCode_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_MatchCode_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_MatchCode_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_MatchCode"]],
+wevybe_MatchCode_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_MatchCode_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_MatchCode_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_MatchCode_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_MatchCode_aggregate"]],
+wevybe_MatchCode_by_pk?: [{	code: string | Variable<any, string>},ValueTypes["wevybe_MatchCode"]],
 wevybe_Match_aggregate?: [{	/** distinct select on columns */
 	distinct_on?: Array<ValueTypes["wevybe_Match_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
 	order_by?: Array<ValueTypes["wevybe_Match_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["wevybe_Match_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_Match_aggregate"]],
-wevybe_Match_by_pk?: [{	id: ValueTypes["bigint"] | Variable<any, string>},ValueTypes["wevybe_Match"]],
+wevybe_Match_by_pk?: [{	creator_id: ValueTypes["uuid"] | Variable<any, string>,	receiver_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["wevybe_Match"]],
+wevybe_PushDevice?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_PushDevice_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_PushDevice_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_PushDevice_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_PushDevice"]],
+wevybe_PushDevice_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_PushDevice_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_PushDevice_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_PushDevice_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_PushDevice_aggregate"]],
+wevybe_PushDevice_by_pk?: [{	auth: string | Variable<any, string>},ValueTypes["wevybe_PushDevice"]],
 wevybe_ServiceName?: [{	/** distinct select on columns */
 	distinct_on?: Array<ValueTypes["wevybe_ServiceName_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
@@ -5033,15 +5215,17 @@ youtube_Human_by_pk?: [{	streaming_id: string | Variable<any, string>},ValueType
 	token_type?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
-	/** columns and relationships of "spotify.DeltaPlaylist" */
+	/** Its important that we do not take action on the playlists in hasura if the spotify account is unlinked  */
 ["spotify_DeltaPlaylist"]: AliasType<{
 	created_at?:boolean | `@${string}`,
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	/** Human id of the owner of the playlist */
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
+	/** uri of the playlist */
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregated selection of "spotify.DeltaPlaylist" */
@@ -5078,9 +5262,9 @@ count?: [{	columns?: Array<ValueTypes["spotify_DeltaPlaylist_select_column"]> | 
 	created_at?: ValueTypes["numeric_comparison_exp"] | undefined | null | Variable<any, string>,
 	human_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
-	owner_streaming_id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
+	owner_human_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
 	snapshot_id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
-	streaming_id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>
+	uri?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>
 };
 	/** unique or primary key constraints on table "spotify.DeltaPlaylist" */
 ["spotify_DeltaPlaylist_constraint"]:spotify_DeltaPlaylist_constraint;
@@ -5094,9 +5278,11 @@ count?: [{	columns?: Array<ValueTypes["spotify_DeltaPlaylist_select_column"]> | 
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	id?: string | undefined | null | Variable<any, string>,
-	owner_streaming_id?: string | undefined | null | Variable<any, string>,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	snapshot_id?: string | undefined | null | Variable<any, string>,
-	streaming_id?: string | undefined | null | Variable<any, string>
+	/** uri of the playlist */
+	uri?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate max on columns */
 ["spotify_DeltaPlaylist_max_fields"]: AliasType<{
@@ -5104,9 +5290,11 @@ count?: [{	columns?: Array<ValueTypes["spotify_DeltaPlaylist_select_column"]> | 
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	/** Human id of the owner of the playlist */
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
+	/** uri of the playlist */
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregate min on columns */
@@ -5115,9 +5303,11 @@ count?: [{	columns?: Array<ValueTypes["spotify_DeltaPlaylist_select_column"]> | 
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	/** Human id of the owner of the playlist */
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
+	/** uri of the playlist */
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** response of any mutation on the table "spotify.DeltaPlaylist" */
@@ -5139,14 +5329,16 @@ count?: [{	columns?: Array<ValueTypes["spotify_DeltaPlaylist_select_column"]> | 
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	human_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	owner_streaming_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	owner_human_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	snapshot_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	streaming_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	uri?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** primary key columns input for table: spotify.DeltaPlaylist */
 ["spotify_DeltaPlaylist_pk_columns_input"]: {
-	owner_streaming_id: string | Variable<any, string>,
-	streaming_id: string | Variable<any, string>
+	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
+	human_id: ValueTypes["uuid"] | Variable<any, string>,
+	/** Human id of the owner of the playlist */
+	owner_human_id: ValueTypes["uuid"] | Variable<any, string>
 };
 	/** select columns of table "spotify.DeltaPlaylist" */
 ["spotify_DeltaPlaylist_select_column"]:spotify_DeltaPlaylist_select_column;
@@ -5156,9 +5348,11 @@ count?: [{	columns?: Array<ValueTypes["spotify_DeltaPlaylist_select_column"]> | 
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	id?: string | undefined | null | Variable<any, string>,
-	owner_streaming_id?: string | undefined | null | Variable<any, string>,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	snapshot_id?: string | undefined | null | Variable<any, string>,
-	streaming_id?: string | undefined | null | Variable<any, string>
+	/** uri of the playlist */
+	uri?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev on columns */
 ["spotify_DeltaPlaylist_stddev_fields"]: AliasType<{
@@ -5188,9 +5382,11 @@ count?: [{	columns?: Array<ValueTypes["spotify_DeltaPlaylist_select_column"]> | 
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	id?: string | undefined | null | Variable<any, string>,
-	owner_streaming_id?: string | undefined | null | Variable<any, string>,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	snapshot_id?: string | undefined | null | Variable<any, string>,
-	streaming_id?: string | undefined | null | Variable<any, string>
+	/** uri of the playlist */
+	uri?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate sum on columns */
 ["spotify_DeltaPlaylist_sum_fields"]: AliasType<{
@@ -5204,6 +5400,7 @@ count?: [{	columns?: Array<ValueTypes["spotify_DeltaPlaylist_select_column"]> | 
 	_inc?: ValueTypes["spotify_DeltaPlaylist_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["spotify_DeltaPlaylist_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["spotify_DeltaPlaylist_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
@@ -5221,12 +5418,13 @@ count?: [{	columns?: Array<ValueTypes["spotify_DeltaPlaylist_select_column"]> | 
 	created_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
-	/** A created playlist we want to remember that does not fit in the other categories */
+	/** A created playlist we want to remember that does not fit in the other categories. Its important that we do not take action on the playlists in hasura if the spotify account is unlinked  */
 ["spotify_GeneralPlaylist"]: AliasType<{
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregated selection of "spotify.GeneralPlaylist" */
@@ -5262,8 +5460,9 @@ count?: [{	columns?: Array<ValueTypes["spotify_GeneralPlaylist_select_column"]> 
 	_or?: Array<ValueTypes["spotify_GeneralPlaylist_bool_exp"]> | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["numeric_comparison_exp"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
-	owner_streaming_id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
-	snapshot_id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>
+	owner_human_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
+	snapshot_id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
+	uri?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>
 };
 	/** unique or primary key constraints on table "spotify.GeneralPlaylist" */
 ["spotify_GeneralPlaylist_constraint"]:spotify_GeneralPlaylist_constraint;
@@ -5275,23 +5474,26 @@ count?: [{	columns?: Array<ValueTypes["spotify_GeneralPlaylist_select_column"]> 
 ["spotify_GeneralPlaylist_insert_input"]: {
 	created_at?: ValueTypes["numeric"] | undefined | null | Variable<any, string>,
 	id?: string | undefined | null | Variable<any, string>,
-	owner_streaming_id?: string | undefined | null | Variable<any, string>,
-	snapshot_id?: string | undefined | null | Variable<any, string>
+	owner_human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	snapshot_id?: string | undefined | null | Variable<any, string>,
+	uri?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate max on columns */
 ["spotify_GeneralPlaylist_max_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregate min on columns */
 ["spotify_GeneralPlaylist_min_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** response of any mutation on the table "spotify.GeneralPlaylist" */
@@ -5312,8 +5514,9 @@ count?: [{	columns?: Array<ValueTypes["spotify_GeneralPlaylist_select_column"]> 
 ["spotify_GeneralPlaylist_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	owner_streaming_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	snapshot_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	owner_human_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	snapshot_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	uri?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** primary key columns input for table: spotify.GeneralPlaylist */
 ["spotify_GeneralPlaylist_pk_columns_input"]: {
@@ -5325,8 +5528,9 @@ count?: [{	columns?: Array<ValueTypes["spotify_GeneralPlaylist_select_column"]> 
 ["spotify_GeneralPlaylist_set_input"]: {
 	created_at?: ValueTypes["numeric"] | undefined | null | Variable<any, string>,
 	id?: string | undefined | null | Variable<any, string>,
-	owner_streaming_id?: string | undefined | null | Variable<any, string>,
-	snapshot_id?: string | undefined | null | Variable<any, string>
+	owner_human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	snapshot_id?: string | undefined | null | Variable<any, string>,
+	uri?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev on columns */
 ["spotify_GeneralPlaylist_stddev_fields"]: AliasType<{
@@ -5354,8 +5558,9 @@ count?: [{	columns?: Array<ValueTypes["spotify_GeneralPlaylist_select_column"]> 
 ["spotify_GeneralPlaylist_stream_cursor_value_input"]: {
 	created_at?: ValueTypes["numeric"] | undefined | null | Variable<any, string>,
 	id?: string | undefined | null | Variable<any, string>,
-	owner_streaming_id?: string | undefined | null | Variable<any, string>,
-	snapshot_id?: string | undefined | null | Variable<any, string>
+	owner_human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	snapshot_id?: string | undefined | null | Variable<any, string>,
+	uri?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate sum on columns */
 ["spotify_GeneralPlaylist_sum_fields"]: AliasType<{
@@ -5369,6 +5574,7 @@ count?: [{	columns?: Array<ValueTypes["spotify_GeneralPlaylist_select_column"]> 
 	_inc?: ValueTypes["spotify_GeneralPlaylist_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["spotify_GeneralPlaylist_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["spotify_GeneralPlaylist_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
@@ -5390,6 +5596,7 @@ count?: [{	columns?: Array<ValueTypes["spotify_GeneralPlaylist_select_column"]> 
 ["spotify_Human"]: AliasType<{
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?:boolean | `@${string}`,
+	country?:boolean | `@${string}`,
 	expires_at?:boolean | `@${string}`,
 	/** An object relationship */
 	owner?:ValueTypes["wevybe_Human"],
@@ -5438,6 +5645,7 @@ count?: [{	columns?: Array<ValueTypes["spotify_Human_select_column"]> | undefine
 	_not?: ValueTypes["spotify_Human_bool_exp"] | undefined | null | Variable<any, string>,
 	_or?: Array<ValueTypes["spotify_Human_bool_exp"]> | undefined | null | Variable<any, string>,
 	access_token?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
+	country?: ValueTypes["bpchar_comparison_exp"] | undefined | null | Variable<any, string>,
 	expires_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>,
 	owner?: ValueTypes["wevybe_Human_bool_exp"] | undefined | null | Variable<any, string>,
 	owner_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
@@ -5458,6 +5666,7 @@ count?: [{	columns?: Array<ValueTypes["spotify_Human_select_column"]> | undefine
 ["spotify_Human_insert_input"]: {
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined | null | Variable<any, string>,
+	country?: ValueTypes["bpchar"] | undefined | null | Variable<any, string>,
 	expires_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	owner?: ValueTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
 	/** "The human id of the owner of this service." */
@@ -5475,6 +5684,7 @@ count?: [{	columns?: Array<ValueTypes["spotify_Human_select_column"]> | undefine
 ["spotify_Human_max_fields"]: AliasType<{
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?:boolean | `@${string}`,
+	country?:boolean | `@${string}`,
 	expires_at?:boolean | `@${string}`,
 	/** "The human id of the owner of this service." */
 	owner_id?:boolean | `@${string}`,
@@ -5492,6 +5702,7 @@ count?: [{	columns?: Array<ValueTypes["spotify_Human_select_column"]> | undefine
 ["spotify_Human_min_fields"]: AliasType<{
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?:boolean | `@${string}`,
+	country?:boolean | `@${string}`,
 	expires_at?:boolean | `@${string}`,
 	/** "The human id of the owner of this service." */
 	owner_id?:boolean | `@${string}`,
@@ -5528,6 +5739,7 @@ count?: [{	columns?: Array<ValueTypes["spotify_Human_select_column"]> | undefine
 	/** Ordering options when selecting data from "spotify.Human". */
 ["spotify_Human_order_by"]: {
 	access_token?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	country?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	expires_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	owner?: ValueTypes["wevybe_Human_order_by"] | undefined | null | Variable<any, string>,
 	owner_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -5548,6 +5760,7 @@ count?: [{	columns?: Array<ValueTypes["spotify_Human_select_column"]> | undefine
 ["spotify_Human_set_input"]: {
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined | null | Variable<any, string>,
+	country?: ValueTypes["bpchar"] | undefined | null | Variable<any, string>,
 	expires_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	/** "The human id of the owner of this service." */
 	owner_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
@@ -5589,6 +5802,7 @@ count?: [{	columns?: Array<ValueTypes["spotify_Human_select_column"]> | undefine
 ["spotify_Human_stream_cursor_value_input"]: {
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined | null | Variable<any, string>,
+	country?: ValueTypes["bpchar"] | undefined | null | Variable<any, string>,
 	expires_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	/** "The human id of the owner of this service." */
 	owner_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
@@ -5614,6 +5828,7 @@ count?: [{	columns?: Array<ValueTypes["spotify_Human_select_column"]> | undefine
 	_inc?: ValueTypes["spotify_Human_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["spotify_Human_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["spotify_Human_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
@@ -5689,6 +5904,8 @@ count?: [{	columns?: Array<ValueTypes["spotify_Like_select_column"]> | undefined
 	streaming_id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
 	wevybe_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>
 };
+	/** unique or primary key constraints on table "spotify.Like" */
+["spotify_Like_constraint"]:spotify_Like_constraint;
 	/** input type for incrementing numeric columns in table "spotify.Like" */
 ["spotify_Like_inc_input"]: {
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
@@ -5733,6 +5950,12 @@ count?: [{	columns?: Array<ValueTypes["spotify_Like_select_column"]> | undefined
 	returning?:ValueTypes["spotify_Like"],
 		__typename?: boolean | `@${string}`
 }>;
+	/** on_conflict condition type for table "spotify.Like" */
+["spotify_Like_on_conflict"]: {
+	constraint: ValueTypes["spotify_Like_constraint"] | Variable<any, string>,
+	update_columns: Array<ValueTypes["spotify_Like_update_column"]> | Variable<any, string>,
+	where?: ValueTypes["spotify_Like_bool_exp"] | undefined | null | Variable<any, string>
+};
 	/** Ordering options when selecting data from "spotify.Like". */
 ["spotify_Like_order_by"]: {
 	SpotifyHuman?: ValueTypes["spotify_Human_order_by"] | undefined | null | Variable<any, string>,
@@ -5743,6 +5966,12 @@ count?: [{	columns?: Array<ValueTypes["spotify_Like_select_column"]> | undefined
 	item_type?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	streaming_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	wevybe_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** primary key columns input for table: spotify.Like */
+["spotify_Like_pk_columns_input"]: {
+	item_id: string | Variable<any, string>,
+	item_type: string | Variable<any, string>,
+	wevybe_id: ValueTypes["uuid"] | Variable<any, string>
 };
 	/** select columns of table "spotify.Like" */
 ["spotify_Like_select_column"]:spotify_Like_select_column;
@@ -5795,11 +6024,14 @@ count?: [{	columns?: Array<ValueTypes["spotify_Like_select_column"]> | undefined
 	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
+	/** update columns of table "spotify.Like" */
+["spotify_Like_update_column"]:spotify_Like_update_column;
 	["spotify_Like_updates"]: {
 	/** increments the numeric columns with given value of the filtered values */
 	_inc?: ValueTypes["spotify_Like_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["spotify_Like_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["spotify_Like_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
@@ -5820,15 +6052,16 @@ count?: [{	columns?: Array<ValueTypes["spotify_Like_select_column"]> | undefined
 	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
-	/** A table of match playlists  */
+	/** A table of match playlists- Its important that we do not take action on the playlists in hasura if the spotify account is unlinked  */
 ["spotify_MatchPlaylist"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregated selection of "spotify.MatchPlaylist" */
@@ -5865,9 +6098,9 @@ count?: [{	columns?: Array<ValueTypes["spotify_MatchPlaylist_select_column"]> | 
 	created_at?: ValueTypes["numeric_comparison_exp"] | undefined | null | Variable<any, string>,
 	human_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
-	owner_streaming_id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
+	owner_human_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
 	snapshot_id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
-	streaming_id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>
+	uri?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>
 };
 	/** unique or primary key constraints on table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_constraint"]:spotify_MatchPlaylist_constraint;
@@ -5878,33 +6111,36 @@ count?: [{	columns?: Array<ValueTypes["spotify_MatchPlaylist_select_column"]> | 
 	/** input type for inserting data into table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_insert_input"]: {
 	created_at?: ValueTypes["numeric"] | undefined | null | Variable<any, string>,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	id?: string | undefined | null | Variable<any, string>,
-	owner_streaming_id?: string | undefined | null | Variable<any, string>,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	snapshot_id?: string | undefined | null | Variable<any, string>,
-	streaming_id?: string | undefined | null | Variable<any, string>
+	uri?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate max on columns */
 ["spotify_MatchPlaylist_max_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregate min on columns */
 ["spotify_MatchPlaylist_min_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** response of any mutation on the table "spotify.MatchPlaylist" */
@@ -5926,26 +6162,29 @@ count?: [{	columns?: Array<ValueTypes["spotify_MatchPlaylist_select_column"]> | 
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	human_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	owner_streaming_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	owner_human_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	snapshot_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	streaming_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	uri?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** primary key columns input for table: spotify.MatchPlaylist */
 ["spotify_MatchPlaylist_pk_columns_input"]: {
-	owner_streaming_id: string | Variable<any, string>,
-	streaming_id: string | Variable<any, string>
+	/** The WeVybe id of the human the playlist is with */
+	human_id: ValueTypes["uuid"] | Variable<any, string>,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id: ValueTypes["uuid"] | Variable<any, string>
 };
 	/** select columns of table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_select_column"]:spotify_MatchPlaylist_select_column;
 	/** input type for updating data in table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_set_input"]: {
 	created_at?: ValueTypes["numeric"] | undefined | null | Variable<any, string>,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	id?: string | undefined | null | Variable<any, string>,
-	owner_streaming_id?: string | undefined | null | Variable<any, string>,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	snapshot_id?: string | undefined | null | Variable<any, string>,
-	streaming_id?: string | undefined | null | Variable<any, string>
+	uri?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev on columns */
 ["spotify_MatchPlaylist_stddev_fields"]: AliasType<{
@@ -5972,12 +6211,13 @@ count?: [{	columns?: Array<ValueTypes["spotify_MatchPlaylist_select_column"]> | 
 	/** Initial value of the column from where the streaming should start */
 ["spotify_MatchPlaylist_stream_cursor_value_input"]: {
 	created_at?: ValueTypes["numeric"] | undefined | null | Variable<any, string>,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	id?: string | undefined | null | Variable<any, string>,
-	owner_streaming_id?: string | undefined | null | Variable<any, string>,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	snapshot_id?: string | undefined | null | Variable<any, string>,
-	streaming_id?: string | undefined | null | Variable<any, string>
+	uri?: string | undefined | null | Variable<any, string>
 };
 	/** aggregate sum on columns */
 ["spotify_MatchPlaylist_sum_fields"]: AliasType<{
@@ -5991,6 +6231,7 @@ count?: [{	columns?: Array<ValueTypes["spotify_MatchPlaylist_select_column"]> | 
 	_inc?: ValueTypes["spotify_MatchPlaylist_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["spotify_MatchPlaylist_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["spotify_MatchPlaylist_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
@@ -6006,190 +6247,6 @@ count?: [{	columns?: Array<ValueTypes["spotify_MatchPlaylist_select_column"]> | 
 	/** aggregate variance on columns */
 ["spotify_MatchPlaylist_variance_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** columns and relationships of "spotify.likes" */
-["spotify_likes"]: AliasType<{
-	/** An object relationship */
-	SpotifyHuman?:ValueTypes["spotify_Human"],
-	/** An object relationship */
-	WeVybeHuman?:ValueTypes["wevybe_Human"],
-	human_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregated selection of "spotify.likes" */
-["spotify_likes_aggregate"]: AliasType<{
-	aggregate?:ValueTypes["spotify_likes_aggregate_fields"],
-	nodes?:ValueTypes["spotify_likes"],
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregate fields of "spotify.likes" */
-["spotify_likes_aggregate_fields"]: AliasType<{
-	avg?:ValueTypes["spotify_likes_avg_fields"],
-count?: [{	columns?: Array<ValueTypes["spotify_likes_select_column"]> | undefined | null | Variable<any, string>,	distinct?: boolean | undefined | null | Variable<any, string>},boolean | `@${string}`],
-	max?:ValueTypes["spotify_likes_max_fields"],
-	min?:ValueTypes["spotify_likes_min_fields"],
-	stddev?:ValueTypes["spotify_likes_stddev_fields"],
-	stddev_pop?:ValueTypes["spotify_likes_stddev_pop_fields"],
-	stddev_samp?:ValueTypes["spotify_likes_stddev_samp_fields"],
-	sum?:ValueTypes["spotify_likes_sum_fields"],
-	var_pop?:ValueTypes["spotify_likes_var_pop_fields"],
-	var_samp?:ValueTypes["spotify_likes_var_samp_fields"],
-	variance?:ValueTypes["spotify_likes_variance_fields"],
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregate avg on columns */
-["spotify_likes_avg_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** Boolean expression to filter rows from the table "spotify.likes". All fields are combined with a logical 'AND'. */
-["spotify_likes_bool_exp"]: {
-	SpotifyHuman?: ValueTypes["spotify_Human_bool_exp"] | undefined | null | Variable<any, string>,
-	WeVybeHuman?: ValueTypes["wevybe_Human_bool_exp"] | undefined | null | Variable<any, string>,
-	_and?: Array<ValueTypes["spotify_likes_bool_exp"]> | undefined | null | Variable<any, string>,
-	_not?: ValueTypes["spotify_likes_bool_exp"] | undefined | null | Variable<any, string>,
-	_or?: Array<ValueTypes["spotify_likes_bool_exp"]> | undefined | null | Variable<any, string>,
-	human_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["Int_comparison_exp"] | undefined | null | Variable<any, string>,
-	streaming_id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
-	track_id?: ValueTypes["Int_comparison_exp"] | undefined | null | Variable<any, string>
-};
-	/** unique or primary key constraints on table "spotify.likes" */
-["spotify_likes_constraint"]:spotify_likes_constraint;
-	/** input type for incrementing numeric columns in table "spotify.likes" */
-["spotify_likes_inc_input"]: {
-	id?: number | undefined | null | Variable<any, string>,
-	track_id?: number | undefined | null | Variable<any, string>
-};
-	/** input type for inserting data into table "spotify.likes" */
-["spotify_likes_insert_input"]: {
-	SpotifyHuman?: ValueTypes["spotify_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
-	WeVybeHuman?: ValueTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
-	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	id?: number | undefined | null | Variable<any, string>,
-	streaming_id?: string | undefined | null | Variable<any, string>,
-	track_id?: number | undefined | null | Variable<any, string>
-};
-	/** aggregate max on columns */
-["spotify_likes_max_fields"]: AliasType<{
-	human_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregate min on columns */
-["spotify_likes_min_fields"]: AliasType<{
-	human_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** response of any mutation on the table "spotify.likes" */
-["spotify_likes_mutation_response"]: AliasType<{
-	/** number of rows affected by the mutation */
-	affected_rows?:boolean | `@${string}`,
-	/** data from the rows affected by the mutation */
-	returning?:ValueTypes["spotify_likes"],
-		__typename?: boolean | `@${string}`
-}>;
-	/** on_conflict condition type for table "spotify.likes" */
-["spotify_likes_on_conflict"]: {
-	constraint: ValueTypes["spotify_likes_constraint"] | Variable<any, string>,
-	update_columns: Array<ValueTypes["spotify_likes_update_column"]> | Variable<any, string>,
-	where?: ValueTypes["spotify_likes_bool_exp"] | undefined | null | Variable<any, string>
-};
-	/** Ordering options when selecting data from "spotify.likes". */
-["spotify_likes_order_by"]: {
-	SpotifyHuman?: ValueTypes["spotify_Human_order_by"] | undefined | null | Variable<any, string>,
-	WeVybeHuman?: ValueTypes["wevybe_Human_order_by"] | undefined | null | Variable<any, string>,
-	human_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	streaming_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	track_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
-};
-	/** primary key columns input for table: spotify.likes */
-["spotify_likes_pk_columns_input"]: {
-	id: number | Variable<any, string>
-};
-	/** select columns of table "spotify.likes" */
-["spotify_likes_select_column"]:spotify_likes_select_column;
-	/** input type for updating data in table "spotify.likes" */
-["spotify_likes_set_input"]: {
-	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	id?: number | undefined | null | Variable<any, string>,
-	streaming_id?: string | undefined | null | Variable<any, string>,
-	track_id?: number | undefined | null | Variable<any, string>
-};
-	/** aggregate stddev on columns */
-["spotify_likes_stddev_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregate stddev_pop on columns */
-["spotify_likes_stddev_pop_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregate stddev_samp on columns */
-["spotify_likes_stddev_samp_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** Streaming cursor of the table "spotify_likes" */
-["spotify_likes_stream_cursor_input"]: {
-	/** Stream column input with initial value */
-	initial_value: ValueTypes["spotify_likes_stream_cursor_value_input"] | Variable<any, string>,
-	/** cursor ordering */
-	ordering?: ValueTypes["cursor_ordering"] | undefined | null | Variable<any, string>
-};
-	/** Initial value of the column from where the streaming should start */
-["spotify_likes_stream_cursor_value_input"]: {
-	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	id?: number | undefined | null | Variable<any, string>,
-	streaming_id?: string | undefined | null | Variable<any, string>,
-	track_id?: number | undefined | null | Variable<any, string>
-};
-	/** aggregate sum on columns */
-["spotify_likes_sum_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** update columns of table "spotify.likes" */
-["spotify_likes_update_column"]:spotify_likes_update_column;
-	["spotify_likes_updates"]: {
-	/** increments the numeric columns with given value of the filtered values */
-	_inc?: ValueTypes["spotify_likes_inc_input"] | undefined | null | Variable<any, string>,
-	/** sets the columns of the filtered rows to the given values */
-	_set?: ValueTypes["spotify_likes_set_input"] | undefined | null | Variable<any, string>,
-	where: ValueTypes["spotify_likes_bool_exp"] | Variable<any, string>
-};
-	/** aggregate var_pop on columns */
-["spotify_likes_var_pop_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregate var_samp on columns */
-["spotify_likes_var_samp_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregate variance on columns */
-["spotify_likes_variance_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	["st_d_within_geography_input"]: {
@@ -6605,7 +6662,9 @@ spotify_DeltaPlaylist_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
 	order_by?: Array<ValueTypes["spotify_DeltaPlaylist_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["spotify_DeltaPlaylist_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["spotify_DeltaPlaylist_aggregate"]],
-spotify_DeltaPlaylist_by_pk?: [{	owner_streaming_id: string | Variable<any, string>,	streaming_id: string | Variable<any, string>},ValueTypes["spotify_DeltaPlaylist"]],
+spotify_DeltaPlaylist_by_pk?: [{	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
+	human_id: ValueTypes["uuid"] | Variable<any, string>,	/** Human id of the owner of the playlist */
+	owner_human_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["spotify_DeltaPlaylist"]],
 spotify_DeltaPlaylist_stream?: [{	/** maximum number of rows returned in a single batch */
 	batch_size: number | Variable<any, string>,	/** cursor to stream the results returned by the query */
 	cursor: Array<ValueTypes["spotify_DeltaPlaylist_stream_cursor_input"] | undefined | null> | Variable<any, string>,	/** filter the rows returned */
@@ -6657,6 +6716,7 @@ spotify_Like_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
 	order_by?: Array<ValueTypes["spotify_Like_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["spotify_Like_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["spotify_Like_aggregate"]],
+spotify_Like_by_pk?: [{	item_id: string | Variable<any, string>,	item_type: string | Variable<any, string>,	wevybe_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["spotify_Like"]],
 spotify_Like_stream?: [{	/** maximum number of rows returned in a single batch */
 	batch_size: number | Variable<any, string>,	/** cursor to stream the results returned by the query */
 	cursor: Array<ValueTypes["spotify_Like_stream_cursor_input"] | undefined | null> | Variable<any, string>,	/** filter the rows returned */
@@ -6673,28 +6733,47 @@ spotify_MatchPlaylist_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
 	order_by?: Array<ValueTypes["spotify_MatchPlaylist_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["spotify_MatchPlaylist_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["spotify_MatchPlaylist_aggregate"]],
-spotify_MatchPlaylist_by_pk?: [{	owner_streaming_id: string | Variable<any, string>,	streaming_id: string | Variable<any, string>},ValueTypes["spotify_MatchPlaylist"]],
+spotify_MatchPlaylist_by_pk?: [{	/** The WeVybe id of the human the playlist is with */
+	human_id: ValueTypes["uuid"] | Variable<any, string>,	/** The WeVybe id of the owner of the playlist */
+	owner_human_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["spotify_MatchPlaylist"]],
 spotify_MatchPlaylist_stream?: [{	/** maximum number of rows returned in a single batch */
 	batch_size: number | Variable<any, string>,	/** cursor to stream the results returned by the query */
 	cursor: Array<ValueTypes["spotify_MatchPlaylist_stream_cursor_input"] | undefined | null> | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["spotify_MatchPlaylist_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["spotify_MatchPlaylist"]],
-spotify_likes?: [{	/** distinct select on columns */
-	distinct_on?: Array<ValueTypes["spotify_likes_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+wevybe_BlockedHuman?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_BlockedHuman_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
-	order_by?: Array<ValueTypes["spotify_likes_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
-	where?: ValueTypes["spotify_likes_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["spotify_likes"]],
-spotify_likes_aggregate?: [{	/** distinct select on columns */
-	distinct_on?: Array<ValueTypes["spotify_likes_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	order_by?: Array<ValueTypes["wevybe_BlockedHuman_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_BlockedHuman"]],
+wevybe_BlockedHuman_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_BlockedHuman_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
-	order_by?: Array<ValueTypes["spotify_likes_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
-	where?: ValueTypes["spotify_likes_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["spotify_likes_aggregate"]],
-spotify_likes_by_pk?: [{	id: number | Variable<any, string>},ValueTypes["spotify_likes"]],
-spotify_likes_stream?: [{	/** maximum number of rows returned in a single batch */
+	order_by?: Array<ValueTypes["wevybe_BlockedHuman_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_BlockedHuman_aggregate"]],
+wevybe_BlockedHuman_by_pk?: [{	blocked_id: ValueTypes["uuid"] | Variable<any, string>,	creator_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["wevybe_BlockedHuman"]],
+wevybe_BlockedHuman_stream?: [{	/** maximum number of rows returned in a single batch */
 	batch_size: number | Variable<any, string>,	/** cursor to stream the results returned by the query */
-	cursor: Array<ValueTypes["spotify_likes_stream_cursor_input"] | undefined | null> | Variable<any, string>,	/** filter the rows returned */
-	where?: ValueTypes["spotify_likes_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["spotify_likes"]],
+	cursor: Array<ValueTypes["wevybe_BlockedHuman_stream_cursor_input"] | undefined | null> | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_BlockedHuman"]],
+wevybe_FarewelledHuman?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_FarewelledHuman_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_FarewelledHuman_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_FarewelledHuman_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_FarewelledHuman"]],
+wevybe_FarewelledHuman_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_FarewelledHuman_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_FarewelledHuman_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_FarewelledHuman_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_FarewelledHuman_aggregate"]],
+wevybe_FarewelledHuman_by_pk?: [{	id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["wevybe_FarewelledHuman"]],
+wevybe_FarewelledHuman_stream?: [{	/** maximum number of rows returned in a single batch */
+	batch_size: number | Variable<any, string>,	/** cursor to stream the results returned by the query */
+	cursor: Array<ValueTypes["wevybe_FarewelledHuman_stream_cursor_input"] | undefined | null> | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_FarewelledHuman_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_FarewelledHuman"]],
 wevybe_Group?: [{	/** distinct select on columns */
 	distinct_on?: Array<ValueTypes["wevybe_Group_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
@@ -6786,17 +6865,51 @@ wevybe_Match?: [{	/** distinct select on columns */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
 	order_by?: Array<ValueTypes["wevybe_Match_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["wevybe_Match_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_Match"]],
+wevybe_MatchCode?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_MatchCode_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_MatchCode_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_MatchCode_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_MatchCode"]],
+wevybe_MatchCode_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_MatchCode_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_MatchCode_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_MatchCode_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_MatchCode_aggregate"]],
+wevybe_MatchCode_by_pk?: [{	code: string | Variable<any, string>},ValueTypes["wevybe_MatchCode"]],
+wevybe_MatchCode_stream?: [{	/** maximum number of rows returned in a single batch */
+	batch_size: number | Variable<any, string>,	/** cursor to stream the results returned by the query */
+	cursor: Array<ValueTypes["wevybe_MatchCode_stream_cursor_input"] | undefined | null> | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_MatchCode_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_MatchCode"]],
 wevybe_Match_aggregate?: [{	/** distinct select on columns */
 	distinct_on?: Array<ValueTypes["wevybe_Match_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
 	order_by?: Array<ValueTypes["wevybe_Match_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["wevybe_Match_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_Match_aggregate"]],
-wevybe_Match_by_pk?: [{	id: ValueTypes["bigint"] | Variable<any, string>},ValueTypes["wevybe_Match"]],
+wevybe_Match_by_pk?: [{	creator_id: ValueTypes["uuid"] | Variable<any, string>,	receiver_id: ValueTypes["uuid"] | Variable<any, string>},ValueTypes["wevybe_Match"]],
 wevybe_Match_stream?: [{	/** maximum number of rows returned in a single batch */
 	batch_size: number | Variable<any, string>,	/** cursor to stream the results returned by the query */
 	cursor: Array<ValueTypes["wevybe_Match_stream_cursor_input"] | undefined | null> | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["wevybe_Match_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_Match"]],
+wevybe_PushDevice?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_PushDevice_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_PushDevice_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_PushDevice_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_PushDevice"]],
+wevybe_PushDevice_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_PushDevice_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_PushDevice_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_PushDevice_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_PushDevice_aggregate"]],
+wevybe_PushDevice_by_pk?: [{	auth: string | Variable<any, string>},ValueTypes["wevybe_PushDevice"]],
+wevybe_PushDevice_stream?: [{	/** maximum number of rows returned in a single batch */
+	batch_size: number | Variable<any, string>,	/** cursor to stream the results returned by the query */
+	cursor: Array<ValueTypes["wevybe_PushDevice_stream_cursor_input"] | undefined | null> | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_PushDevice_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_PushDevice"]],
 wevybe_ServiceName?: [{	/** distinct select on columns */
 	distinct_on?: Array<ValueTypes["wevybe_ServiceName_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
@@ -6863,6 +6976,430 @@ youtube_Human_stream?: [{	/** maximum number of rows returned in a single batch 
 	_neq?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	_nin?: Array<ValueTypes["uuid"]> | undefined | null | Variable<any, string>
 };
+	/** Here we store who has blocked who in the WeVybe network. When someone is blocked they don't recieve updates anymore. */
+["wevybe_BlockedHuman"]: AliasType<{
+	blocked_id?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	creator_id?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregated selection of "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_aggregate"]: AliasType<{
+	aggregate?:ValueTypes["wevybe_BlockedHuman_aggregate_fields"],
+	nodes?:ValueTypes["wevybe_BlockedHuman"],
+		__typename?: boolean | `@${string}`
+}>;
+	["wevybe_BlockedHuman_aggregate_bool_exp"]: {
+	count?: ValueTypes["wevybe_BlockedHuman_aggregate_bool_exp_count"] | undefined | null | Variable<any, string>
+};
+	["wevybe_BlockedHuman_aggregate_bool_exp_count"]: {
+	arguments?: Array<ValueTypes["wevybe_BlockedHuman_select_column"]> | undefined | null | Variable<any, string>,
+	distinct?: boolean | undefined | null | Variable<any, string>,
+	filter?: ValueTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null | Variable<any, string>,
+	predicate: ValueTypes["Int_comparison_exp"] | Variable<any, string>
+};
+	/** aggregate fields of "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_aggregate_fields"]: AliasType<{
+	avg?:ValueTypes["wevybe_BlockedHuman_avg_fields"],
+count?: [{	columns?: Array<ValueTypes["wevybe_BlockedHuman_select_column"]> | undefined | null | Variable<any, string>,	distinct?: boolean | undefined | null | Variable<any, string>},boolean | `@${string}`],
+	max?:ValueTypes["wevybe_BlockedHuman_max_fields"],
+	min?:ValueTypes["wevybe_BlockedHuman_min_fields"],
+	stddev?:ValueTypes["wevybe_BlockedHuman_stddev_fields"],
+	stddev_pop?:ValueTypes["wevybe_BlockedHuman_stddev_pop_fields"],
+	stddev_samp?:ValueTypes["wevybe_BlockedHuman_stddev_samp_fields"],
+	sum?:ValueTypes["wevybe_BlockedHuman_sum_fields"],
+	var_pop?:ValueTypes["wevybe_BlockedHuman_var_pop_fields"],
+	var_samp?:ValueTypes["wevybe_BlockedHuman_var_samp_fields"],
+	variance?:ValueTypes["wevybe_BlockedHuman_variance_fields"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by aggregate values of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_aggregate_order_by"]: {
+	avg?: ValueTypes["wevybe_BlockedHuman_avg_order_by"] | undefined | null | Variable<any, string>,
+	count?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	max?: ValueTypes["wevybe_BlockedHuman_max_order_by"] | undefined | null | Variable<any, string>,
+	min?: ValueTypes["wevybe_BlockedHuman_min_order_by"] | undefined | null | Variable<any, string>,
+	stddev?: ValueTypes["wevybe_BlockedHuman_stddev_order_by"] | undefined | null | Variable<any, string>,
+	stddev_pop?: ValueTypes["wevybe_BlockedHuman_stddev_pop_order_by"] | undefined | null | Variable<any, string>,
+	stddev_samp?: ValueTypes["wevybe_BlockedHuman_stddev_samp_order_by"] | undefined | null | Variable<any, string>,
+	sum?: ValueTypes["wevybe_BlockedHuman_sum_order_by"] | undefined | null | Variable<any, string>,
+	var_pop?: ValueTypes["wevybe_BlockedHuman_var_pop_order_by"] | undefined | null | Variable<any, string>,
+	var_samp?: ValueTypes["wevybe_BlockedHuman_var_samp_order_by"] | undefined | null | Variable<any, string>,
+	variance?: ValueTypes["wevybe_BlockedHuman_variance_order_by"] | undefined | null | Variable<any, string>
+};
+	/** input type for inserting array relation for remote table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_arr_rel_insert_input"]: {
+	data: Array<ValueTypes["wevybe_BlockedHuman_insert_input"]> | Variable<any, string>,
+	/** upsert condition */
+	on_conflict?: ValueTypes["wevybe_BlockedHuman_on_conflict"] | undefined | null | Variable<any, string>
+};
+	/** aggregate avg on columns */
+["wevybe_BlockedHuman_avg_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by avg() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_avg_order_by"]: {
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** Boolean expression to filter rows from the table "wevybe.BlockedHuman". All fields are combined with a logical 'AND'. */
+["wevybe_BlockedHuman_bool_exp"]: {
+	_and?: Array<ValueTypes["wevybe_BlockedHuman_bool_exp"]> | undefined | null | Variable<any, string>,
+	_not?: ValueTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null | Variable<any, string>,
+	_or?: Array<ValueTypes["wevybe_BlockedHuman_bool_exp"]> | undefined | null | Variable<any, string>,
+	blocked_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
+	created_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>,
+	creator_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>
+};
+	/** unique or primary key constraints on table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_constraint"]:wevybe_BlockedHuman_constraint;
+	/** input type for incrementing numeric columns in table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_inc_input"]: {
+	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
+};
+	/** input type for inserting data into table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_insert_input"]: {
+	blocked_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	creator_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>
+};
+	/** aggregate max on columns */
+["wevybe_BlockedHuman_max_fields"]: AliasType<{
+	blocked_id?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	creator_id?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by max() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_max_order_by"]: {
+	blocked_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	creator_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** aggregate min on columns */
+["wevybe_BlockedHuman_min_fields"]: AliasType<{
+	blocked_id?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	creator_id?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by min() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_min_order_by"]: {
+	blocked_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	creator_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** response of any mutation on the table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_mutation_response"]: AliasType<{
+	/** number of rows affected by the mutation */
+	affected_rows?:boolean | `@${string}`,
+	/** data from the rows affected by the mutation */
+	returning?:ValueTypes["wevybe_BlockedHuman"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** on_conflict condition type for table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_on_conflict"]: {
+	constraint: ValueTypes["wevybe_BlockedHuman_constraint"] | Variable<any, string>,
+	update_columns: Array<ValueTypes["wevybe_BlockedHuman_update_column"]> | Variable<any, string>,
+	where?: ValueTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null | Variable<any, string>
+};
+	/** Ordering options when selecting data from "wevybe.BlockedHuman". */
+["wevybe_BlockedHuman_order_by"]: {
+	blocked_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	creator_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** primary key columns input for table: wevybe.BlockedHuman */
+["wevybe_BlockedHuman_pk_columns_input"]: {
+	blocked_id: ValueTypes["uuid"] | Variable<any, string>,
+	creator_id: ValueTypes["uuid"] | Variable<any, string>
+};
+	/** select columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_select_column"]:wevybe_BlockedHuman_select_column;
+	/** input type for updating data in table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_set_input"]: {
+	blocked_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	creator_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>
+};
+	/** aggregate stddev on columns */
+["wevybe_BlockedHuman_stddev_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by stddev() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_stddev_order_by"]: {
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** aggregate stddev_pop on columns */
+["wevybe_BlockedHuman_stddev_pop_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by stddev_pop() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_stddev_pop_order_by"]: {
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** aggregate stddev_samp on columns */
+["wevybe_BlockedHuman_stddev_samp_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by stddev_samp() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_stddev_samp_order_by"]: {
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** Streaming cursor of the table "wevybe_BlockedHuman" */
+["wevybe_BlockedHuman_stream_cursor_input"]: {
+	/** Stream column input with initial value */
+	initial_value: ValueTypes["wevybe_BlockedHuman_stream_cursor_value_input"] | Variable<any, string>,
+	/** cursor ordering */
+	ordering?: ValueTypes["cursor_ordering"] | undefined | null | Variable<any, string>
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_BlockedHuman_stream_cursor_value_input"]: {
+	blocked_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	creator_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>
+};
+	/** aggregate sum on columns */
+["wevybe_BlockedHuman_sum_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by sum() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_sum_order_by"]: {
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** update columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_update_column"]:wevybe_BlockedHuman_update_column;
+	["wevybe_BlockedHuman_updates"]: {
+	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ValueTypes["wevybe_BlockedHuman_inc_input"] | undefined | null | Variable<any, string>,
+	/** sets the columns of the filtered rows to the given values */
+	_set?: ValueTypes["wevybe_BlockedHuman_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
+	where: ValueTypes["wevybe_BlockedHuman_bool_exp"] | Variable<any, string>
+};
+	/** aggregate var_pop on columns */
+["wevybe_BlockedHuman_var_pop_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by var_pop() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_var_pop_order_by"]: {
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** aggregate var_samp on columns */
+["wevybe_BlockedHuman_var_samp_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by var_samp() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_var_samp_order_by"]: {
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** aggregate variance on columns */
+["wevybe_BlockedHuman_variance_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by variance() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_variance_order_by"]: {
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** A table of all the WeVybe humans that are deleted */
+["wevybe_FarewelledHuman"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	id?:boolean | `@${string}`,
+	invited_by?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregated selection of "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_aggregate"]: AliasType<{
+	aggregate?:ValueTypes["wevybe_FarewelledHuman_aggregate_fields"],
+	nodes?:ValueTypes["wevybe_FarewelledHuman"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate fields of "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_aggregate_fields"]: AliasType<{
+	avg?:ValueTypes["wevybe_FarewelledHuman_avg_fields"],
+count?: [{	columns?: Array<ValueTypes["wevybe_FarewelledHuman_select_column"]> | undefined | null | Variable<any, string>,	distinct?: boolean | undefined | null | Variable<any, string>},boolean | `@${string}`],
+	max?:ValueTypes["wevybe_FarewelledHuman_max_fields"],
+	min?:ValueTypes["wevybe_FarewelledHuman_min_fields"],
+	stddev?:ValueTypes["wevybe_FarewelledHuman_stddev_fields"],
+	stddev_pop?:ValueTypes["wevybe_FarewelledHuman_stddev_pop_fields"],
+	stddev_samp?:ValueTypes["wevybe_FarewelledHuman_stddev_samp_fields"],
+	sum?:ValueTypes["wevybe_FarewelledHuman_sum_fields"],
+	var_pop?:ValueTypes["wevybe_FarewelledHuman_var_pop_fields"],
+	var_samp?:ValueTypes["wevybe_FarewelledHuman_var_samp_fields"],
+	variance?:ValueTypes["wevybe_FarewelledHuman_variance_fields"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate avg on columns */
+["wevybe_FarewelledHuman_avg_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** Boolean expression to filter rows from the table "wevybe.FarewelledHuman". All fields are combined with a logical 'AND'. */
+["wevybe_FarewelledHuman_bool_exp"]: {
+	_and?: Array<ValueTypes["wevybe_FarewelledHuman_bool_exp"]> | undefined | null | Variable<any, string>,
+	_not?: ValueTypes["wevybe_FarewelledHuman_bool_exp"] | undefined | null | Variable<any, string>,
+	_or?: Array<ValueTypes["wevybe_FarewelledHuman_bool_exp"]> | undefined | null | Variable<any, string>,
+	created_at?: ValueTypes["numeric_comparison_exp"] | undefined | null | Variable<any, string>,
+	deleted_at?: ValueTypes["numeric_comparison_exp"] | undefined | null | Variable<any, string>,
+	id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
+	invited_by?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
+	together_since?: ValueTypes["numeric_comparison_exp"] | undefined | null | Variable<any, string>
+};
+	/** unique or primary key constraints on table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_constraint"]:wevybe_FarewelledHuman_constraint;
+	/** input type for incrementing numeric columns in table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_inc_input"]: {
+	created_at?: ValueTypes["numeric"] | undefined | null | Variable<any, string>,
+	deleted_at?: ValueTypes["numeric"] | undefined | null | Variable<any, string>,
+	together_since?: ValueTypes["numeric"] | undefined | null | Variable<any, string>
+};
+	/** input type for inserting data into table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_insert_input"]: {
+	created_at?: ValueTypes["numeric"] | undefined | null | Variable<any, string>,
+	deleted_at?: ValueTypes["numeric"] | undefined | null | Variable<any, string>,
+	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	invited_by?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	together_since?: ValueTypes["numeric"] | undefined | null | Variable<any, string>
+};
+	/** aggregate max on columns */
+["wevybe_FarewelledHuman_max_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	id?:boolean | `@${string}`,
+	invited_by?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate min on columns */
+["wevybe_FarewelledHuman_min_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	id?:boolean | `@${string}`,
+	invited_by?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** response of any mutation on the table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_mutation_response"]: AliasType<{
+	/** number of rows affected by the mutation */
+	affected_rows?:boolean | `@${string}`,
+	/** data from the rows affected by the mutation */
+	returning?:ValueTypes["wevybe_FarewelledHuman"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** on_conflict condition type for table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_on_conflict"]: {
+	constraint: ValueTypes["wevybe_FarewelledHuman_constraint"] | Variable<any, string>,
+	update_columns: Array<ValueTypes["wevybe_FarewelledHuman_update_column"]> | Variable<any, string>,
+	where?: ValueTypes["wevybe_FarewelledHuman_bool_exp"] | undefined | null | Variable<any, string>
+};
+	/** Ordering options when selecting data from "wevybe.FarewelledHuman". */
+["wevybe_FarewelledHuman_order_by"]: {
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	deleted_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	invited_by?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	together_since?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** primary key columns input for table: wevybe.FarewelledHuman */
+["wevybe_FarewelledHuman_pk_columns_input"]: {
+	id: ValueTypes["uuid"] | Variable<any, string>
+};
+	/** select columns of table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_select_column"]:wevybe_FarewelledHuman_select_column;
+	/** input type for updating data in table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_set_input"]: {
+	created_at?: ValueTypes["numeric"] | undefined | null | Variable<any, string>,
+	deleted_at?: ValueTypes["numeric"] | undefined | null | Variable<any, string>,
+	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	invited_by?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	together_since?: ValueTypes["numeric"] | undefined | null | Variable<any, string>
+};
+	/** aggregate stddev on columns */
+["wevybe_FarewelledHuman_stddev_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate stddev_pop on columns */
+["wevybe_FarewelledHuman_stddev_pop_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate stddev_samp on columns */
+["wevybe_FarewelledHuman_stddev_samp_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** Streaming cursor of the table "wevybe_FarewelledHuman" */
+["wevybe_FarewelledHuman_stream_cursor_input"]: {
+	/** Stream column input with initial value */
+	initial_value: ValueTypes["wevybe_FarewelledHuman_stream_cursor_value_input"] | Variable<any, string>,
+	/** cursor ordering */
+	ordering?: ValueTypes["cursor_ordering"] | undefined | null | Variable<any, string>
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_FarewelledHuman_stream_cursor_value_input"]: {
+	created_at?: ValueTypes["numeric"] | undefined | null | Variable<any, string>,
+	deleted_at?: ValueTypes["numeric"] | undefined | null | Variable<any, string>,
+	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	invited_by?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	together_since?: ValueTypes["numeric"] | undefined | null | Variable<any, string>
+};
+	/** aggregate sum on columns */
+["wevybe_FarewelledHuman_sum_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** update columns of table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_update_column"]:wevybe_FarewelledHuman_update_column;
+	["wevybe_FarewelledHuman_updates"]: {
+	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ValueTypes["wevybe_FarewelledHuman_inc_input"] | undefined | null | Variable<any, string>,
+	/** sets the columns of the filtered rows to the given values */
+	_set?: ValueTypes["wevybe_FarewelledHuman_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
+	where: ValueTypes["wevybe_FarewelledHuman_bool_exp"] | Variable<any, string>
+};
+	/** aggregate var_pop on columns */
+["wevybe_FarewelledHuman_var_pop_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate var_samp on columns */
+["wevybe_FarewelledHuman_var_samp_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate variance on columns */
+["wevybe_FarewelledHuman_variance_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
 	/** Groups in the WeVybe network */
 ["wevybe_Group"]: AliasType<{
 	created_at?:boolean | `@${string}`,
@@ -6870,7 +7407,8 @@ youtube_Human_stream?: [{	/** maximum number of rows returned in a single batch 
 	creator?:ValueTypes["wevybe_Human"],
 	creator_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	image?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
 members?: [{	/** distinct select on columns */
 	distinct_on?: Array<ValueTypes["wevybe_GroupMember_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
@@ -6883,6 +7421,7 @@ members_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
 	order_by?: Array<ValueTypes["wevybe_GroupMember_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["wevybe_GroupMember_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_GroupMember_aggregate"]],
+	members_updated_at?:boolean | `@${string}`,
 moderators?: [{	/** distinct select on columns */
 	distinct_on?: Array<ValueTypes["wevybe_GroupModerator_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
@@ -6902,13 +7441,14 @@ moderators_aggregate?: [{	/** distinct select on columns */
 	/** A member of a group */
 ["wevybe_GroupMember"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted?:boolean | `@${string}`,
 	/** An object relationship */
 	group?:ValueTypes["wevybe_Group"],
 	group_id?:boolean | `@${string}`,
 	/** An object relationship */
 	human?:ValueTypes["wevybe_Human"],
 	human_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregated selection of "wevybe.GroupMember" */
@@ -6918,7 +7458,21 @@ moderators_aggregate?: [{	/** distinct select on columns */
 		__typename?: boolean | `@${string}`
 }>;
 	["wevybe_GroupMember_aggregate_bool_exp"]: {
+	bool_and?: ValueTypes["wevybe_GroupMember_aggregate_bool_exp_bool_and"] | undefined | null | Variable<any, string>,
+	bool_or?: ValueTypes["wevybe_GroupMember_aggregate_bool_exp_bool_or"] | undefined | null | Variable<any, string>,
 	count?: ValueTypes["wevybe_GroupMember_aggregate_bool_exp_count"] | undefined | null | Variable<any, string>
+};
+	["wevybe_GroupMember_aggregate_bool_exp_bool_and"]: {
+	arguments: ValueTypes["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns"] | Variable<any, string>,
+	distinct?: boolean | undefined | null | Variable<any, string>,
+	filter?: ValueTypes["wevybe_GroupMember_bool_exp"] | undefined | null | Variable<any, string>,
+	predicate: ValueTypes["Boolean_comparison_exp"] | Variable<any, string>
+};
+	["wevybe_GroupMember_aggregate_bool_exp_bool_or"]: {
+	arguments: ValueTypes["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns"] | Variable<any, string>,
+	distinct?: boolean | undefined | null | Variable<any, string>,
+	filter?: ValueTypes["wevybe_GroupMember_bool_exp"] | undefined | null | Variable<any, string>,
+	predicate: ValueTypes["Boolean_comparison_exp"] | Variable<any, string>
 };
 	["wevybe_GroupMember_aggregate_bool_exp_count"]: {
 	arguments?: Array<ValueTypes["wevybe_GroupMember_select_column"]> | undefined | null | Variable<any, string>,
@@ -6976,11 +7530,11 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupMember_select_column"]> | und
 	_not?: ValueTypes["wevybe_GroupMember_bool_exp"] | undefined | null | Variable<any, string>,
 	_or?: Array<ValueTypes["wevybe_GroupMember_bool_exp"]> | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>,
+	deleted?: ValueTypes["Boolean_comparison_exp"] | undefined | null | Variable<any, string>,
 	group?: ValueTypes["wevybe_Group_bool_exp"] | undefined | null | Variable<any, string>,
 	group_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
 	human?: ValueTypes["wevybe_Human_bool_exp"] | undefined | null | Variable<any, string>,
-	human_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>
+	human_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>
 };
 	/** unique or primary key constraints on table "wevybe.GroupMember" */
 ["wevybe_GroupMember_constraint"]:wevybe_GroupMember_constraint;
@@ -6991,41 +7545,38 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupMember_select_column"]> | und
 	/** input type for inserting data into table "wevybe.GroupMember" */
 ["wevybe_GroupMember_insert_input"]: {
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted?: boolean | undefined | null | Variable<any, string>,
 	group?: ValueTypes["wevybe_Group_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
 	group_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	human?: ValueTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
-	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>
+	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>
 };
 	/** aggregate max on columns */
 ["wevybe_GroupMember_max_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
 	group_id?:boolean | `@${string}`,
 	human_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by max() on columns of table "wevybe.GroupMember" */
 ["wevybe_GroupMember_max_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	group_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	human_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	human_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate min on columns */
 ["wevybe_GroupMember_min_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
 	group_id?:boolean | `@${string}`,
 	human_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by min() on columns of table "wevybe.GroupMember" */
 ["wevybe_GroupMember_min_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	group_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	human_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	human_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** response of any mutation on the table "wevybe.GroupMember" */
 ["wevybe_GroupMember_mutation_response"]: AliasType<{
@@ -7050,11 +7601,11 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupMember_select_column"]> | und
 	/** Ordering options when selecting data from "wevybe.GroupMember". */
 ["wevybe_GroupMember_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	deleted?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	group?: ValueTypes["wevybe_Group_order_by"] | undefined | null | Variable<any, string>,
 	group_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	human?: ValueTypes["wevybe_Human_order_by"] | undefined | null | Variable<any, string>,
-	human_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+	human_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** primary key columns input for table: wevybe.GroupMember */
 ["wevybe_GroupMember_pk_columns_input"]: {
@@ -7063,12 +7614,17 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupMember_select_column"]> | und
 };
 	/** select columns of table "wevybe.GroupMember" */
 ["wevybe_GroupMember_select_column"]:wevybe_GroupMember_select_column;
+	/** select "wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns" columns of table "wevybe.GroupMember" */
+["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns"]:wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns;
+	/** select "wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns" columns of table "wevybe.GroupMember" */
+["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns"]:wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns;
 	/** input type for updating data in table "wevybe.GroupMember" */
 ["wevybe_GroupMember_set_input"]: {
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted?: boolean | undefined | null | Variable<any, string>,
 	group_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>
+	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev on columns */
 ["wevybe_GroupMember_stddev_fields"]: AliasType<{
@@ -7107,9 +7663,10 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupMember_select_column"]> | und
 	/** Initial value of the column from where the streaming should start */
 ["wevybe_GroupMember_stream_cursor_value_input"]: {
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted?: boolean | undefined | null | Variable<any, string>,
 	group_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>
+	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>
 };
 	/** aggregate sum on columns */
 ["wevybe_GroupMember_sum_fields"]: AliasType<{
@@ -7127,6 +7684,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupMember_select_column"]> | und
 	_inc?: ValueTypes["wevybe_GroupMember_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["wevybe_GroupMember_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["wevybe_GroupMember_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
@@ -7163,6 +7721,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupMember_select_column"]> | und
 	/** An object relationship */
 	group_member?:ValueTypes["wevybe_GroupMember"],
 	human_id?:boolean | `@${string}`,
+	/** I checked and we can actually remove this column just like members */
 	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -7248,6 +7807,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupModerator_select_column"]> | 
 	group_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	group_member?: ValueTypes["wevybe_GroupMember_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
 	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	/** I checked and we can actually remove this column just like members */
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>
 };
 	/** aggregate max on columns */
@@ -7255,6 +7815,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupModerator_select_column"]> | 
 	created_at?:boolean | `@${string}`,
 	group_id?:boolean | `@${string}`,
 	human_id?:boolean | `@${string}`,
+	/** I checked and we can actually remove this column just like members */
 	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -7263,6 +7824,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupModerator_select_column"]> | 
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	group_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	human_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	/** I checked and we can actually remove this column just like members */
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate min on columns */
@@ -7270,6 +7832,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupModerator_select_column"]> | 
 	created_at?:boolean | `@${string}`,
 	group_id?:boolean | `@${string}`,
 	human_id?:boolean | `@${string}`,
+	/** I checked and we can actually remove this column just like members */
 	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -7278,6 +7841,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupModerator_select_column"]> | 
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	group_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	human_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	/** I checked and we can actually remove this column just like members */
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** response of any mutation on the table "wevybe.GroupModerator" */
@@ -7314,6 +7878,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupModerator_select_column"]> | 
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	group_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	/** I checked and we can actually remove this column just like members */
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev on columns */
@@ -7355,6 +7920,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupModerator_select_column"]> | 
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	group_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	human_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	/** I checked and we can actually remove this column just like members */
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>
 };
 	/** aggregate sum on columns */
@@ -7373,6 +7939,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_GroupModerator_select_column"]> | 
 	_inc?: ValueTypes["wevybe_GroupModerator_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["wevybe_GroupModerator_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["wevybe_GroupModerator_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
@@ -7455,12 +8022,16 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Group_select_column"]> | undefined
 	/** aggregate avg on columns */
 ["wevybe_Group_avg_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by avg() on columns of table "wevybe.Group" */
 ["wevybe_Group_avg_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** Boolean expression to filter rows from the table "wevybe.Group". All fields are combined with a logical 'AND'. */
@@ -7472,12 +8043,13 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Group_select_column"]> | undefined
 	creator?: ValueTypes["wevybe_Human_bool_exp"] | undefined | null | Variable<any, string>,
 	creator_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
-	image?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
+	member_count?: ValueTypes["Int_comparison_exp"] | undefined | null | Variable<any, string>,
 	members?: ValueTypes["wevybe_GroupMember_bool_exp"] | undefined | null | Variable<any, string>,
 	members_aggregate?: ValueTypes["wevybe_GroupMember_aggregate_bool_exp"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>,
 	moderators?: ValueTypes["wevybe_GroupModerator_bool_exp"] | undefined | null | Variable<any, string>,
 	moderators_aggregate?: ValueTypes["wevybe_GroupModerator_aggregate_bool_exp"] | undefined | null | Variable<any, string>,
-	name?: ValueTypes["bpchar_comparison_exp"] | undefined | null | Variable<any, string>,
+	name?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>
 };
 	/** unique or primary key constraints on table "wevybe.Group" */
@@ -7485,6 +8057,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Group_select_column"]> | undefined
 	/** input type for incrementing numeric columns in table "wevybe.Group" */
 ["wevybe_Group_inc_input"]: {
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
 };
 	/** input type for inserting data into table "wevybe.Group" */
@@ -7493,10 +8066,10 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Group_select_column"]> | undefined
 	creator?: ValueTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
 	creator_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	image?: string | undefined | null | Variable<any, string>,
 	members?: ValueTypes["wevybe_GroupMember_arr_rel_insert_input"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	moderators?: ValueTypes["wevybe_GroupModerator_arr_rel_insert_input"] | undefined | null | Variable<any, string>,
-	name?: ValueTypes["bpchar"] | undefined | null | Variable<any, string>,
+	name?: string | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
 };
 	/** aggregate max on columns */
@@ -7504,7 +8077,9 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Group_select_column"]> | undefined
 	created_at?:boolean | `@${string}`,
 	creator_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	image?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	name?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
@@ -7514,7 +8089,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Group_select_column"]> | undefined
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	creator_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	image?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	name?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
@@ -7523,7 +8098,9 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Group_select_column"]> | undefined
 	created_at?:boolean | `@${string}`,
 	creator_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	image?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	name?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
@@ -7533,7 +8110,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Group_select_column"]> | undefined
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	creator_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	image?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	name?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
@@ -7563,8 +8140,9 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Group_select_column"]> | undefined
 	creator?: ValueTypes["wevybe_Human_order_by"] | undefined | null | Variable<any, string>,
 	creator_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	image?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	member_count?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	members_aggregate?: ValueTypes["wevybe_GroupMember_aggregate_order_by"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	moderators_aggregate?: ValueTypes["wevybe_GroupModerator_aggregate_order_by"] | undefined | null | Variable<any, string>,
 	name?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
@@ -7580,41 +8158,53 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Group_select_column"]> | undefined
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	creator_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	image?: string | undefined | null | Variable<any, string>,
-	name?: ValueTypes["bpchar"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	name?: string | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev on columns */
 ["wevybe_Group_stddev_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev() on columns of table "wevybe.Group" */
 ["wevybe_Group_stddev_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev_pop on columns */
 ["wevybe_Group_stddev_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev_pop() on columns of table "wevybe.Group" */
 ["wevybe_Group_stddev_pop_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev_samp on columns */
 ["wevybe_Group_stddev_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev_samp() on columns of table "wevybe.Group" */
 ["wevybe_Group_stddev_samp_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** Streaming cursor of the table "wevybe_Group" */
@@ -7629,19 +8219,23 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Group_select_column"]> | undefined
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	creator_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	image?: string | undefined | null | Variable<any, string>,
-	name?: ValueTypes["bpchar"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	name?: string | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
 };
 	/** aggregate sum on columns */
 ["wevybe_Group_sum_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by sum() on columns of table "wevybe.Group" */
 ["wevybe_Group_sum_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** update columns of table "wevybe.Group" */
@@ -7651,39 +8245,52 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Group_select_column"]> | undefined
 	_inc?: ValueTypes["wevybe_Group_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["wevybe_Group_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["wevybe_Group_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
 ["wevybe_Group_var_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by var_pop() on columns of table "wevybe.Group" */
 ["wevybe_Group_var_pop_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate var_samp on columns */
 ["wevybe_Group_var_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by var_samp() on columns of table "wevybe.Group" */
 ["wevybe_Group_var_samp_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate variance on columns */
 ["wevybe_Group_variance_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by variance() on columns of table "wevybe.Group" */
 ["wevybe_Group_variance_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	members_updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** The humans in the wevybe network.  */
@@ -7718,7 +8325,20 @@ groups_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
 	order_by?: Array<ValueTypes["wevybe_GroupMember_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["wevybe_GroupMember_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_GroupMember_aggregate"]],
+has_blocked?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_BlockedHuman_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_BlockedHuman_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_BlockedHuman"]],
+has_blocked_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_BlockedHuman_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_BlockedHuman_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_BlockedHuman_aggregate"]],
 	id?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	invited_by?:boolean | `@${string}`,
 	/** An object relationship */
@@ -7741,19 +8361,19 @@ keys?: [{	/** distinct select on columns */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
 	order_by?: Array<ValueTypes["wevybe_Key_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["wevybe_Key_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_Key"]],
-keysBySpendOn?: [{	/** distinct select on columns */
-	distinct_on?: Array<ValueTypes["wevybe_Key_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
-	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
-	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
-	order_by?: Array<ValueTypes["wevybe_Key_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
-	where?: ValueTypes["wevybe_Key_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_Key"]],
-keysBySpendOn_aggregate?: [{	/** distinct select on columns */
+keys_aggregate?: [{	/** distinct select on columns */
 	distinct_on?: Array<ValueTypes["wevybe_Key_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
 	order_by?: Array<ValueTypes["wevybe_Key_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
 	where?: ValueTypes["wevybe_Key_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_Key_aggregate"]],
-keys_aggregate?: [{	/** distinct select on columns */
+keys_by_spend_on?: [{	/** distinct select on columns */
+	distinct_on?: Array<ValueTypes["wevybe_Key_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
+	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
+	order_by?: Array<ValueTypes["wevybe_Key_order_by"]> | undefined | null | Variable<any, string>,	/** filter the rows returned */
+	where?: ValueTypes["wevybe_Key_bool_exp"] | undefined | null | Variable<any, string>},ValueTypes["wevybe_Key"]],
+keys_by_spend_on_aggregate?: [{	/** distinct select on columns */
 	distinct_on?: Array<ValueTypes["wevybe_Key_select_column"]> | undefined | null | Variable<any, string>,	/** limit the number of rows returned */
 	limit?: number | undefined | null | Variable<any, string>,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null | Variable<any, string>,	/** sort the rows by one or more columns */
@@ -7791,6 +8411,7 @@ matched_with_me_aggregate?: [{	/** distinct select on columns */
 	push_p256dh?:boolean | `@${string}`,
 	/** An object relationship */
 	spotify?:ValueTypes["spotify_Human"],
+	status?:boolean | `@${string}`,
 	stripe_id?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_member?:boolean | `@${string}`,
@@ -7869,6 +8490,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** aggregate avg on columns */
 ["wevybe_Human_avg_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -7878,6 +8500,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** order by avg() on columns of table "wevybe.Human" */
 ["wevybe_Human_avg_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	timezone_offset?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	together_since?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -7897,6 +8520,8 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	email_notifications?: ValueTypes["Boolean_comparison_exp"] | undefined | null | Variable<any, string>,
 	groups?: ValueTypes["wevybe_GroupMember_bool_exp"] | undefined | null | Variable<any, string>,
 	groups_aggregate?: ValueTypes["wevybe_GroupMember_aggregate_bool_exp"] | undefined | null | Variable<any, string>,
+	has_blocked?: ValueTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null | Variable<any, string>,
+	has_blocked_aggregate?: ValueTypes["wevybe_BlockedHuman_aggregate_bool_exp"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
 	invite_code?: ValueTypes["Int_comparison_exp"] | undefined | null | Variable<any, string>,
 	invited_by?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
@@ -7904,9 +8529,9 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	invited_humans?: ValueTypes["wevybe_Human_bool_exp"] | undefined | null | Variable<any, string>,
 	invited_humans_aggregate?: ValueTypes["wevybe_Human_aggregate_bool_exp"] | undefined | null | Variable<any, string>,
 	keys?: ValueTypes["wevybe_Key_bool_exp"] | undefined | null | Variable<any, string>,
-	keysBySpendOn?: ValueTypes["wevybe_Key_bool_exp"] | undefined | null | Variable<any, string>,
-	keysBySpendOn_aggregate?: ValueTypes["wevybe_Key_aggregate_bool_exp"] | undefined | null | Variable<any, string>,
 	keys_aggregate?: ValueTypes["wevybe_Key_aggregate_bool_exp"] | undefined | null | Variable<any, string>,
+	keys_by_spend_on?: ValueTypes["wevybe_Key_bool_exp"] | undefined | null | Variable<any, string>,
+	keys_by_spend_on_aggregate?: ValueTypes["wevybe_Key_aggregate_bool_exp"] | undefined | null | Variable<any, string>,
 	matched_with?: ValueTypes["wevybe_Match_bool_exp"] | undefined | null | Variable<any, string>,
 	matched_with_aggregate?: ValueTypes["wevybe_Match_aggregate_bool_exp"] | undefined | null | Variable<any, string>,
 	matched_with_me?: ValueTypes["wevybe_Match_bool_exp"] | undefined | null | Variable<any, string>,
@@ -7918,6 +8543,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	push_notifications?: ValueTypes["Boolean_comparison_exp"] | undefined | null | Variable<any, string>,
 	push_p256dh?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
 	spotify?: ValueTypes["spotify_Human_bool_exp"] | undefined | null | Variable<any, string>,
+	status?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
 	stripe_id?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
 	timezone_offset?: ValueTypes["Int_comparison_exp"] | undefined | null | Variable<any, string>,
 	together_member?: ValueTypes["Boolean_comparison_exp"] | undefined | null | Variable<any, string>,
@@ -7931,6 +8557,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** input type for incrementing numeric columns in table "wevybe.Human" */
 ["wevybe_Human_inc_input"]: {
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined | null | Variable<any, string>,
 	timezone_offset?: number | undefined | null | Variable<any, string>,
 	together_since?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
@@ -7945,13 +8572,15 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	email?: string | undefined | null | Variable<any, string>,
 	email_notifications?: boolean | undefined | null | Variable<any, string>,
 	groups?: ValueTypes["wevybe_GroupMember_arr_rel_insert_input"] | undefined | null | Variable<any, string>,
+	has_blocked?: ValueTypes["wevybe_BlockedHuman_arr_rel_insert_input"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined | null | Variable<any, string>,
 	invited_by?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	invited_by_human?: ValueTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
 	invited_humans?: ValueTypes["wevybe_Human_arr_rel_insert_input"] | undefined | null | Variable<any, string>,
 	keys?: ValueTypes["wevybe_Key_arr_rel_insert_input"] | undefined | null | Variable<any, string>,
-	keysBySpendOn?: ValueTypes["wevybe_Key_arr_rel_insert_input"] | undefined | null | Variable<any, string>,
+	keys_by_spend_on?: ValueTypes["wevybe_Key_arr_rel_insert_input"] | undefined | null | Variable<any, string>,
 	matched_with?: ValueTypes["wevybe_Match_arr_rel_insert_input"] | undefined | null | Variable<any, string>,
 	matched_with_me?: ValueTypes["wevybe_Match_arr_rel_insert_input"] | undefined | null | Variable<any, string>,
 	name?: string | undefined | null | Variable<any, string>,
@@ -7961,6 +8590,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	push_notifications?: boolean | undefined | null | Variable<any, string>,
 	push_p256dh?: string | undefined | null | Variable<any, string>,
 	spotify?: ValueTypes["spotify_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
+	status?: string | undefined | null | Variable<any, string>,
 	stripe_id?: string | undefined | null | Variable<any, string>,
 	timezone_offset?: number | undefined | null | Variable<any, string>,
 	together_member?: boolean | undefined | null | Variable<any, string>,
@@ -7976,6 +8606,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	currency?:boolean | `@${string}`,
 	email?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	invited_by?:boolean | `@${string}`,
 	name?:boolean | `@${string}`,
@@ -7983,6 +8614,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	push_auth?:boolean | `@${string}`,
 	push_endpoint?:boolean | `@${string}`,
 	push_p256dh?:boolean | `@${string}`,
+	status?:boolean | `@${string}`,
 	stripe_id?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -7997,6 +8629,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	currency?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	email?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	invited_by?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	name?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -8004,6 +8637,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	push_auth?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	push_endpoint?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	push_p256dh?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	status?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	stripe_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	timezone_offset?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	together_since?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -8017,6 +8651,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	currency?:boolean | `@${string}`,
 	email?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	invited_by?:boolean | `@${string}`,
 	name?:boolean | `@${string}`,
@@ -8024,6 +8659,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	push_auth?:boolean | `@${string}`,
 	push_endpoint?:boolean | `@${string}`,
 	push_p256dh?:boolean | `@${string}`,
+	status?:boolean | `@${string}`,
 	stripe_id?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -8038,6 +8674,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	currency?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	email?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	invited_by?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	name?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -8045,6 +8682,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	push_auth?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	push_endpoint?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	push_p256dh?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	status?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	stripe_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	timezone_offset?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	together_since?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -8081,13 +8719,14 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	email?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	email_notifications?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	groups_aggregate?: ValueTypes["wevybe_GroupMember_aggregate_order_by"] | undefined | null | Variable<any, string>,
+	has_blocked_aggregate?: ValueTypes["wevybe_BlockedHuman_aggregate_order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	invite_code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	invited_by?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	invited_by_human?: ValueTypes["wevybe_Human_order_by"] | undefined | null | Variable<any, string>,
 	invited_humans_aggregate?: ValueTypes["wevybe_Human_aggregate_order_by"] | undefined | null | Variable<any, string>,
-	keysBySpendOn_aggregate?: ValueTypes["wevybe_Key_aggregate_order_by"] | undefined | null | Variable<any, string>,
 	keys_aggregate?: ValueTypes["wevybe_Key_aggregate_order_by"] | undefined | null | Variable<any, string>,
+	keys_by_spend_on_aggregate?: ValueTypes["wevybe_Key_aggregate_order_by"] | undefined | null | Variable<any, string>,
 	matched_with_aggregate?: ValueTypes["wevybe_Match_aggregate_order_by"] | undefined | null | Variable<any, string>,
 	matched_with_me_aggregate?: ValueTypes["wevybe_Match_aggregate_order_by"] | undefined | null | Variable<any, string>,
 	name?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -8097,6 +8736,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	push_notifications?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	push_p256dh?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	spotify?: ValueTypes["spotify_Human_order_by"] | undefined | null | Variable<any, string>,
+	status?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	stripe_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	timezone_offset?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	together_member?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -8122,6 +8762,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	email?: string | undefined | null | Variable<any, string>,
 	email_notifications?: boolean | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined | null | Variable<any, string>,
 	invited_by?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	name?: string | undefined | null | Variable<any, string>,
@@ -8130,6 +8771,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	push_endpoint?: string | undefined | null | Variable<any, string>,
 	push_notifications?: boolean | undefined | null | Variable<any, string>,
 	push_p256dh?: string | undefined | null | Variable<any, string>,
+	status?: string | undefined | null | Variable<any, string>,
 	stripe_id?: string | undefined | null | Variable<any, string>,
 	timezone_offset?: number | undefined | null | Variable<any, string>,
 	together_member?: boolean | undefined | null | Variable<any, string>,
@@ -8141,6 +8783,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** aggregate stddev on columns */
 ["wevybe_Human_stddev_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -8150,6 +8793,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** order by stddev() on columns of table "wevybe.Human" */
 ["wevybe_Human_stddev_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	timezone_offset?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	together_since?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -8158,6 +8802,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** aggregate stddev_pop on columns */
 ["wevybe_Human_stddev_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -8167,6 +8812,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** order by stddev_pop() on columns of table "wevybe.Human" */
 ["wevybe_Human_stddev_pop_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	timezone_offset?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	together_since?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -8175,6 +8821,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** aggregate stddev_samp on columns */
 ["wevybe_Human_stddev_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -8184,6 +8831,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** order by stddev_samp() on columns of table "wevybe.Human" */
 ["wevybe_Human_stddev_samp_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	timezone_offset?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	together_since?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -8203,6 +8851,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	email?: string | undefined | null | Variable<any, string>,
 	email_notifications?: boolean | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined | null | Variable<any, string>,
 	invited_by?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	name?: string | undefined | null | Variable<any, string>,
@@ -8211,6 +8860,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	push_endpoint?: string | undefined | null | Variable<any, string>,
 	push_notifications?: boolean | undefined | null | Variable<any, string>,
 	push_p256dh?: string | undefined | null | Variable<any, string>,
+	status?: string | undefined | null | Variable<any, string>,
 	stripe_id?: string | undefined | null | Variable<any, string>,
 	timezone_offset?: number | undefined | null | Variable<any, string>,
 	together_member?: boolean | undefined | null | Variable<any, string>,
@@ -8222,6 +8872,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** aggregate sum on columns */
 ["wevybe_Human_sum_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -8231,6 +8882,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** order by sum() on columns of table "wevybe.Human" */
 ["wevybe_Human_sum_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	timezone_offset?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	together_since?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -8243,11 +8895,13 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	_inc?: ValueTypes["wevybe_Human_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["wevybe_Human_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["wevybe_Human_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
 ["wevybe_Human_var_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -8257,6 +8911,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** order by var_pop() on columns of table "wevybe.Human" */
 ["wevybe_Human_var_pop_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	timezone_offset?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	together_since?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -8265,6 +8920,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** aggregate var_samp on columns */
 ["wevybe_Human_var_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -8274,6 +8930,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** order by var_samp() on columns of table "wevybe.Human" */
 ["wevybe_Human_var_samp_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	timezone_offset?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	together_since?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -8282,6 +8939,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** aggregate variance on columns */
 ["wevybe_Human_variance_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -8291,6 +8949,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** order by variance() on columns of table "wevybe.Human" */
 ["wevybe_Human_variance_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	timezone_offset?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	together_since?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -8299,8 +8958,11 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Human_select_column"]> | undefined
 	/** The keys that you can use to sync up with people */
 ["wevybe_Key"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
 	invited?:boolean | `@${string}`,
+	muted?:boolean | `@${string}`,
 	/** An object relationship */
 	owner?:ValueTypes["wevybe_Human"],
 	owner_id?:boolean | `@${string}`,
@@ -8392,8 +9054,10 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Key_select_column"]> | undefined |
 	_not?: ValueTypes["wevybe_Key_bool_exp"] | undefined | null | Variable<any, string>,
 	_or?: Array<ValueTypes["wevybe_Key_bool_exp"]> | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>,
+	disabled?: ValueTypes["Boolean_comparison_exp"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
 	invited?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
+	muted?: ValueTypes["Boolean_comparison_exp"] | undefined | null | Variable<any, string>,
 	owner?: ValueTypes["wevybe_Human_bool_exp"] | undefined | null | Variable<any, string>,
 	owner_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
 	spent_on?: ValueTypes["wevybe_Human_bool_exp"] | undefined | null | Variable<any, string>,
@@ -8411,8 +9075,11 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Key_select_column"]> | undefined |
 	/** input type for inserting data into table "wevybe.Key" */
 ["wevybe_Key_insert_input"]: {
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled?: boolean | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	invited?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	muted?: boolean | undefined | null | Variable<any, string>,
 	owner?: ValueTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
 	owner_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	spent_on?: ValueTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
@@ -8475,8 +9142,10 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Key_select_column"]> | undefined |
 	/** Ordering options when selecting data from "wevybe.Key". */
 ["wevybe_Key_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	disabled?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	invited?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	muted?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	owner?: ValueTypes["wevybe_Human_order_by"] | undefined | null | Variable<any, string>,
 	owner_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	spent_on?: ValueTypes["wevybe_Human_order_by"] | undefined | null | Variable<any, string>,
@@ -8497,8 +9166,11 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Key_select_column"]> | undefined |
 	/** input type for updating data in table "wevybe.Key" */
 ["wevybe_Key_set_input"]: {
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled?: boolean | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	invited?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	muted?: boolean | undefined | null | Variable<any, string>,
 	owner_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	spent_on_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	subscription?: boolean | undefined | null | Variable<any, string>,
@@ -8547,8 +9219,11 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Key_select_column"]> | undefined |
 	/** Initial value of the column from where the streaming should start */
 ["wevybe_Key_stream_cursor_value_input"]: {
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled?: boolean | undefined | null | Variable<any, string>,
 	id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	invited?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	muted?: boolean | undefined | null | Variable<any, string>,
 	owner_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	spent_on_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	subscription?: boolean | undefined | null | Variable<any, string>,
@@ -8572,6 +9247,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Key_select_column"]> | undefined |
 	_inc?: ValueTypes["wevybe_Key_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["wevybe_Key_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["wevybe_Key_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
@@ -8607,17 +9283,256 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Key_select_column"]> | undefined |
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
-	/** A Match on the WeVybe network */
+	/** A Match on the WeVybe Network  */
 ["wevybe_Match"]: AliasType<{
+	/** Code that was used to create match */
+	code?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	/** An object relationship */
 	creator?:ValueTypes["wevybe_Human"],
 	creator_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
-	receiver_id?:boolean | `@${string}`,
+	hidden?:boolean | `@${string}`,
 	/** An object relationship */
-	reciever?:ValueTypes["wevybe_Human"],
+	receiver?:ValueTypes["wevybe_Human"],
+	receiver_id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** Stores the match codes used to create matches between people, DONT DELETE THESE because then the match goes as well */
+["wevybe_MatchCode"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	code?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** An object relationship */
+	creator?:ValueTypes["wevybe_Human"],
+	creator_id?:boolean | `@${string}`,
+	/** Wether or not this invite should become invalid after being used */
+	forever?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregated selection of "wevybe.MatchCode" */
+["wevybe_MatchCode_aggregate"]: AliasType<{
+	aggregate?:ValueTypes["wevybe_MatchCode_aggregate_fields"],
+	nodes?:ValueTypes["wevybe_MatchCode"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate fields of "wevybe.MatchCode" */
+["wevybe_MatchCode_aggregate_fields"]: AliasType<{
+	avg?:ValueTypes["wevybe_MatchCode_avg_fields"],
+count?: [{	columns?: Array<ValueTypes["wevybe_MatchCode_select_column"]> | undefined | null | Variable<any, string>,	distinct?: boolean | undefined | null | Variable<any, string>},boolean | `@${string}`],
+	max?:ValueTypes["wevybe_MatchCode_max_fields"],
+	min?:ValueTypes["wevybe_MatchCode_min_fields"],
+	stddev?:ValueTypes["wevybe_MatchCode_stddev_fields"],
+	stddev_pop?:ValueTypes["wevybe_MatchCode_stddev_pop_fields"],
+	stddev_samp?:ValueTypes["wevybe_MatchCode_stddev_samp_fields"],
+	sum?:ValueTypes["wevybe_MatchCode_sum_fields"],
+	var_pop?:ValueTypes["wevybe_MatchCode_var_pop_fields"],
+	var_samp?:ValueTypes["wevybe_MatchCode_var_samp_fields"],
+	variance?:ValueTypes["wevybe_MatchCode_variance_fields"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate avg on columns */
+["wevybe_MatchCode_avg_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** Boolean expression to filter rows from the table "wevybe.MatchCode". All fields are combined with a logical 'AND'. */
+["wevybe_MatchCode_bool_exp"]: {
+	_and?: Array<ValueTypes["wevybe_MatchCode_bool_exp"]> | undefined | null | Variable<any, string>,
+	_not?: ValueTypes["wevybe_MatchCode_bool_exp"] | undefined | null | Variable<any, string>,
+	_or?: Array<ValueTypes["wevybe_MatchCode_bool_exp"]> | undefined | null | Variable<any, string>,
+	clicks?: ValueTypes["Int_comparison_exp"] | undefined | null | Variable<any, string>,
+	code?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
+	created_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>,
+	creator?: ValueTypes["wevybe_Human_bool_exp"] | undefined | null | Variable<any, string>,
+	creator_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
+	forever?: ValueTypes["Boolean_comparison_exp"] | undefined | null | Variable<any, string>,
+	used_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>
+};
+	/** unique or primary key constraints on table "wevybe.MatchCode" */
+["wevybe_MatchCode_constraint"]:wevybe_MatchCode_constraint;
+	/** input type for incrementing numeric columns in table "wevybe.MatchCode" */
+["wevybe_MatchCode_inc_input"]: {
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined | null | Variable<any, string>,
+	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
+};
+	/** input type for inserting data into table "wevybe.MatchCode" */
+["wevybe_MatchCode_insert_input"]: {
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined | null | Variable<any, string>,
+	code?: string | undefined | null | Variable<any, string>,
+	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	creator?: ValueTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
+	creator_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	/** Wether or not this invite should become invalid after being used */
+	forever?: boolean | undefined | null | Variable<any, string>,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
+};
+	/** aggregate max on columns */
+["wevybe_MatchCode_max_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	code?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	creator_id?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate min on columns */
+["wevybe_MatchCode_min_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	code?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	creator_id?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** response of any mutation on the table "wevybe.MatchCode" */
+["wevybe_MatchCode_mutation_response"]: AliasType<{
+	/** number of rows affected by the mutation */
+	affected_rows?:boolean | `@${string}`,
+	/** data from the rows affected by the mutation */
+	returning?:ValueTypes["wevybe_MatchCode"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** on_conflict condition type for table "wevybe.MatchCode" */
+["wevybe_MatchCode_on_conflict"]: {
+	constraint: ValueTypes["wevybe_MatchCode_constraint"] | Variable<any, string>,
+	update_columns: Array<ValueTypes["wevybe_MatchCode_update_column"]> | Variable<any, string>,
+	where?: ValueTypes["wevybe_MatchCode_bool_exp"] | undefined | null | Variable<any, string>
+};
+	/** Ordering options when selecting data from "wevybe.MatchCode". */
+["wevybe_MatchCode_order_by"]: {
+	clicks?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	creator?: ValueTypes["wevybe_Human_order_by"] | undefined | null | Variable<any, string>,
+	creator_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	forever?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	used_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** primary key columns input for table: wevybe.MatchCode */
+["wevybe_MatchCode_pk_columns_input"]: {
+	code: string | Variable<any, string>
+};
+	/** select columns of table "wevybe.MatchCode" */
+["wevybe_MatchCode_select_column"]:wevybe_MatchCode_select_column;
+	/** input type for updating data in table "wevybe.MatchCode" */
+["wevybe_MatchCode_set_input"]: {
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined | null | Variable<any, string>,
+	code?: string | undefined | null | Variable<any, string>,
+	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	creator_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	/** Wether or not this invite should become invalid after being used */
+	forever?: boolean | undefined | null | Variable<any, string>,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
+};
+	/** aggregate stddev on columns */
+["wevybe_MatchCode_stddev_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate stddev_pop on columns */
+["wevybe_MatchCode_stddev_pop_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate stddev_samp on columns */
+["wevybe_MatchCode_stddev_samp_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** Streaming cursor of the table "wevybe_MatchCode" */
+["wevybe_MatchCode_stream_cursor_input"]: {
+	/** Stream column input with initial value */
+	initial_value: ValueTypes["wevybe_MatchCode_stream_cursor_value_input"] | Variable<any, string>,
+	/** cursor ordering */
+	ordering?: ValueTypes["cursor_ordering"] | undefined | null | Variable<any, string>
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_MatchCode_stream_cursor_value_input"]: {
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined | null | Variable<any, string>,
+	code?: string | undefined | null | Variable<any, string>,
+	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	creator_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	/** Wether or not this invite should become invalid after being used */
+	forever?: boolean | undefined | null | Variable<any, string>,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
+};
+	/** aggregate sum on columns */
+["wevybe_MatchCode_sum_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** update columns of table "wevybe.MatchCode" */
+["wevybe_MatchCode_update_column"]:wevybe_MatchCode_update_column;
+	["wevybe_MatchCode_updates"]: {
+	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ValueTypes["wevybe_MatchCode_inc_input"] | undefined | null | Variable<any, string>,
+	/** sets the columns of the filtered rows to the given values */
+	_set?: ValueTypes["wevybe_MatchCode_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
+	where: ValueTypes["wevybe_MatchCode_bool_exp"] | Variable<any, string>
+};
+	/** aggregate var_pop on columns */
+["wevybe_MatchCode_var_pop_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate var_samp on columns */
+["wevybe_MatchCode_var_samp_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate variance on columns */
+["wevybe_MatchCode_variance_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregated selection of "wevybe.Match" */
@@ -8627,7 +9542,21 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Key_select_column"]> | undefined |
 		__typename?: boolean | `@${string}`
 }>;
 	["wevybe_Match_aggregate_bool_exp"]: {
+	bool_and?: ValueTypes["wevybe_Match_aggregate_bool_exp_bool_and"] | undefined | null | Variable<any, string>,
+	bool_or?: ValueTypes["wevybe_Match_aggregate_bool_exp_bool_or"] | undefined | null | Variable<any, string>,
 	count?: ValueTypes["wevybe_Match_aggregate_bool_exp_count"] | undefined | null | Variable<any, string>
+};
+	["wevybe_Match_aggregate_bool_exp_bool_and"]: {
+	arguments: ValueTypes["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns"] | Variable<any, string>,
+	distinct?: boolean | undefined | null | Variable<any, string>,
+	filter?: ValueTypes["wevybe_Match_bool_exp"] | undefined | null | Variable<any, string>,
+	predicate: ValueTypes["Boolean_comparison_exp"] | Variable<any, string>
+};
+	["wevybe_Match_aggregate_bool_exp_bool_or"]: {
+	arguments: ValueTypes["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns"] | Variable<any, string>,
+	distinct?: boolean | undefined | null | Variable<any, string>,
+	filter?: ValueTypes["wevybe_Match_bool_exp"] | undefined | null | Variable<any, string>,
+	predicate: ValueTypes["Boolean_comparison_exp"] | Variable<any, string>
 };
 	["wevybe_Match_aggregate_bool_exp_count"]: {
 	arguments?: Array<ValueTypes["wevybe_Match_select_column"]> | undefined | null | Variable<any, string>,
@@ -8673,14 +9602,12 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Match_select_column"]> | undefined
 	/** aggregate avg on columns */
 ["wevybe_Match_avg_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by avg() on columns of table "wevybe.Match" */
 ["wevybe_Match_avg_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** Boolean expression to filter rows from the table "wevybe.Match". All fields are combined with a logical 'AND'. */
@@ -8688,12 +9615,13 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Match_select_column"]> | undefined
 	_and?: Array<ValueTypes["wevybe_Match_bool_exp"]> | undefined | null | Variable<any, string>,
 	_not?: ValueTypes["wevybe_Match_bool_exp"] | undefined | null | Variable<any, string>,
 	_or?: Array<ValueTypes["wevybe_Match_bool_exp"]> | undefined | null | Variable<any, string>,
+	code?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>,
 	creator?: ValueTypes["wevybe_Human_bool_exp"] | undefined | null | Variable<any, string>,
 	creator_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>,
+	hidden?: ValueTypes["Boolean_comparison_exp"] | undefined | null | Variable<any, string>,
+	receiver?: ValueTypes["wevybe_Human_bool_exp"] | undefined | null | Variable<any, string>,
 	receiver_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
-	reciever?: ValueTypes["wevybe_Human_bool_exp"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>
 };
 	/** unique or primary key constraints on table "wevybe.Match" */
@@ -8701,50 +9629,55 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Match_select_column"]> | undefined
 	/** input type for incrementing numeric columns in table "wevybe.Match" */
 ["wevybe_Match_inc_input"]: {
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
 };
 	/** input type for inserting data into table "wevybe.Match" */
 ["wevybe_Match_insert_input"]: {
+	/** Code that was used to create match */
+	code?: string | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	creator?: ValueTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
 	creator_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	hidden?: boolean | undefined | null | Variable<any, string>,
+	receiver?: ValueTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
 	receiver_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	reciever?: ValueTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
 };
 	/** aggregate max on columns */
 ["wevybe_Match_max_fields"]: AliasType<{
+	/** Code that was used to create match */
+	code?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	creator_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	receiver_id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by max() on columns of table "wevybe.Match" */
 ["wevybe_Match_max_order_by"]: {
+	/** Code that was used to create match */
+	code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	creator_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	receiver_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate min on columns */
 ["wevybe_Match_min_fields"]: AliasType<{
+	/** Code that was used to create match */
+	code?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	creator_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	receiver_id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by min() on columns of table "wevybe.Match" */
 ["wevybe_Match_min_order_by"]: {
+	/** Code that was used to create match */
+	code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	creator_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	receiver_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
@@ -8764,65 +9697,67 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Match_select_column"]> | undefined
 };
 	/** Ordering options when selecting data from "wevybe.Match". */
 ["wevybe_Match_order_by"]: {
+	code?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	creator?: ValueTypes["wevybe_Human_order_by"] | undefined | null | Variable<any, string>,
 	creator_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	hidden?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	receiver?: ValueTypes["wevybe_Human_order_by"] | undefined | null | Variable<any, string>,
 	receiver_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	reciever?: ValueTypes["wevybe_Human_order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** primary key columns input for table: wevybe.Match */
 ["wevybe_Match_pk_columns_input"]: {
-	id: ValueTypes["bigint"] | Variable<any, string>
+	creator_id: ValueTypes["uuid"] | Variable<any, string>,
+	receiver_id: ValueTypes["uuid"] | Variable<any, string>
 };
 	/** select columns of table "wevybe.Match" */
 ["wevybe_Match_select_column"]:wevybe_Match_select_column;
+	/** select "wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns" columns of table "wevybe.Match" */
+["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns"]:wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns;
+	/** select "wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns" columns of table "wevybe.Match" */
+["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns"]:wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns;
 	/** input type for updating data in table "wevybe.Match" */
 ["wevybe_Match_set_input"]: {
+	/** Code that was used to create match */
+	code?: string | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	creator_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	hidden?: boolean | undefined | null | Variable<any, string>,
 	receiver_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev on columns */
 ["wevybe_Match_stddev_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev() on columns of table "wevybe.Match" */
 ["wevybe_Match_stddev_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev_pop on columns */
 ["wevybe_Match_stddev_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev_pop() on columns of table "wevybe.Match" */
 ["wevybe_Match_stddev_pop_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate stddev_samp on columns */
 ["wevybe_Match_stddev_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev_samp() on columns of table "wevybe.Match" */
 ["wevybe_Match_stddev_samp_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** Streaming cursor of the table "wevybe_Match" */
@@ -8834,23 +9769,23 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Match_select_column"]> | undefined
 };
 	/** Initial value of the column from where the streaming should start */
 ["wevybe_Match_stream_cursor_value_input"]: {
+	/** Code that was used to create match */
+	code?: string | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	creator_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	hidden?: boolean | undefined | null | Variable<any, string>,
 	receiver_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>
 };
 	/** aggregate sum on columns */
 ["wevybe_Match_sum_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by sum() on columns of table "wevybe.Match" */
 ["wevybe_Match_sum_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** update columns of table "wevybe.Match" */
@@ -8860,46 +9795,159 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Match_select_column"]> | undefined
 	_inc?: ValueTypes["wevybe_Match_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["wevybe_Match_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["wevybe_Match_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
 ["wevybe_Match_var_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by var_pop() on columns of table "wevybe.Match" */
 ["wevybe_Match_var_pop_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate var_samp on columns */
 ["wevybe_Match_var_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by var_samp() on columns of table "wevybe.Match" */
 ["wevybe_Match_var_samp_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
 };
 	/** aggregate variance on columns */
 ["wevybe_Match_variance_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by variance() on columns of table "wevybe.Match" */
 ["wevybe_Match_variance_order_by"]: {
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
-	id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	updated_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** Devices we can send push notifications to */
+["wevybe_PushDevice"]: AliasType<{
+	auth?:boolean | `@${string}`,
+	endpoint?:boolean | `@${string}`,
+	owner_id?:boolean | `@${string}`,
+	p256ph?:boolean | `@${string}`,
+	subbed?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregated selection of "wevybe.PushDevice" */
+["wevybe_PushDevice_aggregate"]: AliasType<{
+	aggregate?:ValueTypes["wevybe_PushDevice_aggregate_fields"],
+	nodes?:ValueTypes["wevybe_PushDevice"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate fields of "wevybe.PushDevice" */
+["wevybe_PushDevice_aggregate_fields"]: AliasType<{
+count?: [{	columns?: Array<ValueTypes["wevybe_PushDevice_select_column"]> | undefined | null | Variable<any, string>,	distinct?: boolean | undefined | null | Variable<any, string>},boolean | `@${string}`],
+	max?:ValueTypes["wevybe_PushDevice_max_fields"],
+	min?:ValueTypes["wevybe_PushDevice_min_fields"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** Boolean expression to filter rows from the table "wevybe.PushDevice". All fields are combined with a logical 'AND'. */
+["wevybe_PushDevice_bool_exp"]: {
+	_and?: Array<ValueTypes["wevybe_PushDevice_bool_exp"]> | undefined | null | Variable<any, string>,
+	_not?: ValueTypes["wevybe_PushDevice_bool_exp"] | undefined | null | Variable<any, string>,
+	_or?: Array<ValueTypes["wevybe_PushDevice_bool_exp"]> | undefined | null | Variable<any, string>,
+	auth?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
+	endpoint?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
+	owner_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
+	p256ph?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
+	subbed?: ValueTypes["Boolean_comparison_exp"] | undefined | null | Variable<any, string>
+};
+	/** unique or primary key constraints on table "wevybe.PushDevice" */
+["wevybe_PushDevice_constraint"]:wevybe_PushDevice_constraint;
+	/** input type for inserting data into table "wevybe.PushDevice" */
+["wevybe_PushDevice_insert_input"]: {
+	auth?: string | undefined | null | Variable<any, string>,
+	endpoint?: string | undefined | null | Variable<any, string>,
+	owner_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	p256ph?: string | undefined | null | Variable<any, string>,
+	subbed?: boolean | undefined | null | Variable<any, string>
+};
+	/** aggregate max on columns */
+["wevybe_PushDevice_max_fields"]: AliasType<{
+	auth?:boolean | `@${string}`,
+	endpoint?:boolean | `@${string}`,
+	owner_id?:boolean | `@${string}`,
+	p256ph?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate min on columns */
+["wevybe_PushDevice_min_fields"]: AliasType<{
+	auth?:boolean | `@${string}`,
+	endpoint?:boolean | `@${string}`,
+	owner_id?:boolean | `@${string}`,
+	p256ph?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** response of any mutation on the table "wevybe.PushDevice" */
+["wevybe_PushDevice_mutation_response"]: AliasType<{
+	/** number of rows affected by the mutation */
+	affected_rows?:boolean | `@${string}`,
+	/** data from the rows affected by the mutation */
+	returning?:ValueTypes["wevybe_PushDevice"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** on_conflict condition type for table "wevybe.PushDevice" */
+["wevybe_PushDevice_on_conflict"]: {
+	constraint: ValueTypes["wevybe_PushDevice_constraint"] | Variable<any, string>,
+	update_columns: Array<ValueTypes["wevybe_PushDevice_update_column"]> | Variable<any, string>,
+	where?: ValueTypes["wevybe_PushDevice_bool_exp"] | undefined | null | Variable<any, string>
+};
+	/** Ordering options when selecting data from "wevybe.PushDevice". */
+["wevybe_PushDevice_order_by"]: {
+	auth?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	endpoint?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	owner_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	p256ph?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	subbed?: ValueTypes["order_by"] | undefined | null | Variable<any, string>
+};
+	/** primary key columns input for table: wevybe.PushDevice */
+["wevybe_PushDevice_pk_columns_input"]: {
+	auth: string | Variable<any, string>
+};
+	/** select columns of table "wevybe.PushDevice" */
+["wevybe_PushDevice_select_column"]:wevybe_PushDevice_select_column;
+	/** input type for updating data in table "wevybe.PushDevice" */
+["wevybe_PushDevice_set_input"]: {
+	auth?: string | undefined | null | Variable<any, string>,
+	endpoint?: string | undefined | null | Variable<any, string>,
+	owner_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	p256ph?: string | undefined | null | Variable<any, string>,
+	subbed?: boolean | undefined | null | Variable<any, string>
+};
+	/** Streaming cursor of the table "wevybe_PushDevice" */
+["wevybe_PushDevice_stream_cursor_input"]: {
+	/** Stream column input with initial value */
+	initial_value: ValueTypes["wevybe_PushDevice_stream_cursor_value_input"] | Variable<any, string>,
+	/** cursor ordering */
+	ordering?: ValueTypes["cursor_ordering"] | undefined | null | Variable<any, string>
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_PushDevice_stream_cursor_value_input"]: {
+	auth?: string | undefined | null | Variable<any, string>,
+	endpoint?: string | undefined | null | Variable<any, string>,
+	owner_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
+	p256ph?: string | undefined | null | Variable<any, string>,
+	subbed?: boolean | undefined | null | Variable<any, string>
+};
+	/** update columns of table "wevybe.PushDevice" */
+["wevybe_PushDevice_update_column"]:wevybe_PushDevice_update_column;
+	["wevybe_PushDevice_updates"]: {
+	/** sets the columns of the filtered rows to the given values */
+	_set?: ValueTypes["wevybe_PushDevice_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
+	where: ValueTypes["wevybe_PushDevice_bool_exp"] | Variable<any, string>
 };
 	/** All possible streaming services that are supported */
 ["wevybe_ServiceName"]: AliasType<{
@@ -8986,6 +10034,7 @@ count?: [{	columns?: Array<ValueTypes["wevybe_ServiceName_select_column"]> | und
 	["wevybe_ServiceName_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["wevybe_ServiceName_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["wevybe_ServiceName_bool_exp"] | Variable<any, string>
 };
 	/** Single value store */
@@ -9081,14 +10130,15 @@ count?: [{	columns?: Array<ValueTypes["wevybe_Vars_select_column"]> | undefined 
 	["wevybe_Vars_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["wevybe_Vars_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["wevybe_Vars_bool_exp"] | Variable<any, string>
 };
 	/** Youtube Human */
 ["youtube_Human"]: AliasType<{
-	/** An object relationship */
-	Owner?:ValueTypes["wevybe_Human"],
 	access_token?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
+	/** An object relationship */
+	dontusethis?:ValueTypes["wevybe_Human"],
 	expires_at?:boolean | `@${string}`,
 	/** An object relationship */
 	owner?:ValueTypes["wevybe_Human"],
@@ -9131,12 +10181,12 @@ count?: [{	columns?: Array<ValueTypes["youtube_Human_select_column"]> | undefine
 }>;
 	/** Boolean expression to filter rows from the table "youtube.Human". All fields are combined with a logical 'AND'. */
 ["youtube_Human_bool_exp"]: {
-	Owner?: ValueTypes["wevybe_Human_bool_exp"] | undefined | null | Variable<any, string>,
 	_and?: Array<ValueTypes["youtube_Human_bool_exp"]> | undefined | null | Variable<any, string>,
 	_not?: ValueTypes["youtube_Human_bool_exp"] | undefined | null | Variable<any, string>,
 	_or?: Array<ValueTypes["youtube_Human_bool_exp"]> | undefined | null | Variable<any, string>,
 	access_token?: ValueTypes["String_comparison_exp"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>,
+	dontusethis?: ValueTypes["wevybe_Human_bool_exp"] | undefined | null | Variable<any, string>,
 	expires_at?: ValueTypes["bigint_comparison_exp"] | undefined | null | Variable<any, string>,
 	owner?: ValueTypes["wevybe_Human_bool_exp"] | undefined | null | Variable<any, string>,
 	owner_id?: ValueTypes["uuid_comparison_exp"] | undefined | null | Variable<any, string>,
@@ -9157,9 +10207,9 @@ count?: [{	columns?: Array<ValueTypes["youtube_Human_select_column"]> | undefine
 };
 	/** input type for inserting data into table "youtube.Human" */
 ["youtube_Human_insert_input"]: {
-	Owner?: ValueTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
 	access_token?: string | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
+	dontusethis?: ValueTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
 	expires_at?: ValueTypes["bigint"] | undefined | null | Variable<any, string>,
 	owner?: ValueTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null | Variable<any, string>,
 	owner_id?: ValueTypes["uuid"] | undefined | null | Variable<any, string>,
@@ -9220,9 +10270,9 @@ count?: [{	columns?: Array<ValueTypes["youtube_Human_select_column"]> | undefine
 };
 	/** Ordering options when selecting data from "youtube.Human". */
 ["youtube_Human_order_by"]: {
-	Owner?: ValueTypes["wevybe_Human_order_by"] | undefined | null | Variable<any, string>,
 	access_token?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	created_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
+	dontusethis?: ValueTypes["wevybe_Human_order_by"] | undefined | null | Variable<any, string>,
 	expires_at?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
 	owner?: ValueTypes["wevybe_Human_order_by"] | undefined | null | Variable<any, string>,
 	owner_id?: ValueTypes["order_by"] | undefined | null | Variable<any, string>,
@@ -9307,6 +10357,7 @@ count?: [{	columns?: Array<ValueTypes["youtube_Human_select_column"]> | undefine
 	_inc?: ValueTypes["youtube_Human_inc_input"] | undefined | null | Variable<any, string>,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ValueTypes["youtube_Human_set_input"] | undefined | null | Variable<any, string>,
+	/** filter the rows which have to be updated */
 	where: ValueTypes["youtube_Human_bool_exp"] | Variable<any, string>
 };
 	/** aggregate var_pop on columns */
@@ -9345,6 +10396,28 @@ export type ResolverInputTypes = {
 	_neq?: boolean | undefined | null,
 	_nin?: Array<boolean> | undefined | null
 };
+	["EstablishDuomatchMessage"]:EstablishDuomatchMessage;
+	["EstablishDuomatchOutput"]: AliasType<{
+	human?:ResolverInputTypes["wevybe_Human"],
+	message?:boolean | `@${string}`,
+	success?:boolean | `@${string}`,
+	their_human_id?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	["FarewellOutput"]: AliasType<{
+	message?:boolean | `@${string}`,
+	success?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	["IncreaseSpotifyScopesOutput"]: AliasType<{
+	access_token?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
+	message?:boolean | `@${string}`,
+	scope?:boolean | `@${string}`,
+	success?:boolean | `@${string}`,
+	token_type?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
 	/** Boolean expression to compare columns of type "Int". All fields are combined with logical 'AND'. */
 ["Int_comparison_exp"]: {
 	_eq?: number | undefined | null,
@@ -9357,6 +10430,19 @@ export type ResolverInputTypes = {
 	_neq?: number | undefined | null,
 	_nin?: Array<number> | undefined | null
 };
+	["LinkSpotifyOutput"]: AliasType<{
+	access_token?:boolean | `@${string}`,
+	country?:boolean | `@${string}`,
+	display_name?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
+	message?:boolean | `@${string}`,
+	product?:boolean | `@${string}`,
+	scope?:boolean | `@${string}`,
+	streaming_id?:boolean | `@${string}`,
+	success?:boolean | `@${string}`,
+	token_type?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
 	["OAuthOutput"]: AliasType<{
 	access_token?:boolean | `@${string}`,
 	expires_in?:boolean | `@${string}`,
@@ -9377,15 +10463,14 @@ export type ResolverInputTypes = {
 }>;
 	["OnboardOutput"]: AliasType<{
 	WeVybeId?:boolean | `@${string}`,
+	expires_at?:boolean | `@${string}`,
 	human?:ResolverInputTypes["wevybe_Human"],
 	message?:boolean | `@${string}`,
 	success?:boolean | `@${string}`,
-	/** jwe_token is an encrypted jwt token with a phone it sends back a valid jwt token with the wevybe human id */
 	token?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	["SendVerifyCodeOutput"]: AliasType<{
-	code?:boolean | `@${string}`,
 	message?:boolean | `@${string}`,
 	success?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
@@ -9429,6 +10514,13 @@ export type ResolverInputTypes = {
 	/** does the column match the given SQL regular expression */
 	_similar?: string | undefined | null
 };
+	["WeVybeTokenRefreshOutput"]: AliasType<{
+	expires_at?:boolean | `@${string}`,
+	message?:boolean | `@${string}`,
+	success?:boolean | `@${string}`,
+	token?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
 	/** Accessory table for bigheads */
 ["bighead_Accessory"]: AliasType<{
 	value?:boolean | `@${string}`,
@@ -9523,6 +10615,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_Accessory_select_column"]
 	["bighead_Accessory_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_Accessory_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_Accessory_bool_exp"]
 };
 	/** The table of BigHeads */
@@ -9745,6 +10838,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_BigHead_select_column"]> 
 	["bighead_BigHead_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_BigHead_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_BigHead_bool_exp"]
 };
 	/** columns and relationships of "bighead.Body" */
@@ -9841,6 +10935,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_Body_select_column"]> | u
 	["bighead_Body_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_Body_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_Body_bool_exp"]
 };
 	/** columns and relationships of "bighead.Clothing" */
@@ -9942,6 +11037,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_ClothingColor_select_colu
 	["bighead_ClothingColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_ClothingColor_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_ClothingColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Clothing" */
@@ -10033,6 +11129,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_Clothing_select_column"]>
 	["bighead_Clothing_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_Clothing_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_Clothing_bool_exp"]
 };
 	/** columns and relationships of "bighead.Eyebrows" */
@@ -10129,6 +11226,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_Eyebrows_select_column"]>
 	["bighead_Eyebrows_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_Eyebrows_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_Eyebrows_bool_exp"]
 };
 	/** columns and relationships of "bighead.Eyes" */
@@ -10225,6 +11323,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_Eyes_select_column"]> | u
 	["bighead_Eyes_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_Eyes_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_Eyes_bool_exp"]
 };
 	/** columns and relationships of "bighead.Facialhair" */
@@ -10326,6 +11425,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_FacialhairColor_select_co
 	["bighead_FacialhairColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_FacialhairColor_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_FacialhairColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Facialhair" */
@@ -10417,6 +11517,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_Facialhair_select_column"
 	["bighead_Facialhair_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_Facialhair_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_Facialhair_bool_exp"]
 };
 	/** columns and relationships of "bighead.Graphic" */
@@ -10513,6 +11614,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_Graphic_select_column"]> 
 	["bighead_Graphic_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_Graphic_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_Graphic_bool_exp"]
 };
 	/** columns and relationships of "bighead.Hair" */
@@ -10605,6 +11707,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_HairColor_select_column"]
 	["bighead_HairColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_HairColor_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_HairColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Hair" */
@@ -10696,6 +11799,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_Hair_select_column"]> | u
 	["bighead_Hair_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_Hair_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_Hair_bool_exp"]
 };
 	/** columns and relationships of "bighead.Hat" */
@@ -10797,6 +11901,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_HatColor_select_column"]>
 	["bighead_HatColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_HatColor_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_HatColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Hat" */
@@ -10888,6 +11993,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_Hat_select_column"]> | un
 	["bighead_Hat_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_Hat_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_Hat_bool_exp"]
 };
 	/** columns and relationships of "bighead.Lashes" */
@@ -10984,6 +12090,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_Lashes_select_column"]> |
 	["bighead_Lashes_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_Lashes_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_Lashes_bool_exp"]
 };
 	/** columns and relationships of "bighead.LipColor" */
@@ -11080,6 +12187,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_LipColor_select_column"]>
 	["bighead_LipColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_LipColor_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_LipColor_bool_exp"]
 };
 	/** columns and relationships of "bighead.Mouth" */
@@ -11176,6 +12284,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_Mouth_select_column"]> | 
 	["bighead_Mouth_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_Mouth_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_Mouth_bool_exp"]
 };
 	/** columns and relationships of "bighead.Shape" */
@@ -11277,6 +12386,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_ShapeColor_select_column"
 	["bighead_ShapeColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_ShapeColor_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_ShapeColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Shape" */
@@ -11368,6 +12478,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_Shape_select_column"]> | 
 	["bighead_Shape_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_Shape_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_Shape_bool_exp"]
 };
 	/** You can't exstend this one */
@@ -11464,6 +12575,7 @@ count?: [{	columns?: Array<ResolverInputTypes["bighead_Skintone_select_column"]>
 	["bighead_Skintone_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_Skintone_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["bighead_Skintone_bool_exp"]
 };
 	["bigint"]:unknown;
@@ -11778,6 +12890,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_AuthLinks_select_co
 	_inc?: ResolverInputTypes["leaveamessage_AuthLinks_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["leaveamessage_AuthLinks_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["leaveamessage_AuthLinks_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -12015,6 +13128,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 	_inc?: ResolverInputTypes["leaveamessage_Human_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["leaveamessage_Human_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["leaveamessage_Human_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -12036,6 +13150,8 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Human_select_column
 ["leaveamessage_Message"]: AliasType<{
 	/** An object relationship */
 	Human?:ResolverInputTypes["leaveamessage_Human"],
+	/** An object relationship */
+	Receiver?:ResolverInputTypes["leaveamessage_Human"],
 	author_id?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	expires_at?:boolean | `@${string}`,
@@ -12111,6 +13227,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	/** Boolean expression to filter rows from the table "leaveamessage.Message". All fields are combined with a logical 'AND'. */
 ["leaveamessage_Message_bool_exp"]: {
 	Human?: ResolverInputTypes["leaveamessage_Human_bool_exp"] | undefined | null,
+	Receiver?: ResolverInputTypes["leaveamessage_Human_bool_exp"] | undefined | null,
 	_and?: Array<ResolverInputTypes["leaveamessage_Message_bool_exp"]> | undefined | null,
 	_not?: ResolverInputTypes["leaveamessage_Message_bool_exp"] | undefined | null,
 	_or?: Array<ResolverInputTypes["leaveamessage_Message_bool_exp"]> | undefined | null,
@@ -12133,6 +13250,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	/** input type for inserting data into table "leaveamessage.Message" */
 ["leaveamessage_Message_insert_input"]: {
 	Human?: ResolverInputTypes["leaveamessage_Human_obj_rel_insert_input"] | undefined | null,
+	Receiver?: ResolverInputTypes["leaveamessage_Human_obj_rel_insert_input"] | undefined | null,
 	author_id?: ResolverInputTypes["uuid"] | undefined | null,
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	expires_at?: ResolverInputTypes["bigint"] | undefined | null,
@@ -12206,6 +13324,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	/** Ordering options when selecting data from "leaveamessage.Message". */
 ["leaveamessage_Message_order_by"]: {
 	Human?: ResolverInputTypes["leaveamessage_Human_order_by"] | undefined | null,
+	Receiver?: ResolverInputTypes["leaveamessage_Human_order_by"] | undefined | null,
 	author_id?: ResolverInputTypes["order_by"] | undefined | null,
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	expires_at?: ResolverInputTypes["order_by"] | undefined | null,
@@ -12303,6 +13422,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 	_inc?: ResolverInputTypes["leaveamessage_Message_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["leaveamessage_Message_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["leaveamessage_Message_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -12340,6 +13460,7 @@ count?: [{	columns?: Array<ResolverInputTypes["leaveamessage_Message_select_colu
 };
 	/** mutation root */
 ["mutation_root"]: AliasType<{
+claim_tobe_invited?: [{	inviter_human_id: ResolverInputTypes["uuid"]},ResolverInputTypes["inviteOutput"]],
 delete_bighead_Accessory?: [{	/** filter the rows which have to be deleted */
 	where: ResolverInputTypes["bighead_Accessory_bool_exp"]},ResolverInputTypes["bighead_Accessory_mutation_response"]],
 delete_bighead_Accessory_by_pk?: [{	value: string},ResolverInputTypes["bighead_Accessory"]],
@@ -12411,7 +13532,9 @@ delete_leaveamessage_Message?: [{	/** filter the rows which have to be deleted *
 delete_leaveamessage_Message_by_pk?: [{	id: ResolverInputTypes["uuid"]},ResolverInputTypes["leaveamessage_Message"]],
 delete_spotify_DeltaPlaylist?: [{	/** filter the rows which have to be deleted */
 	where: ResolverInputTypes["spotify_DeltaPlaylist_bool_exp"]},ResolverInputTypes["spotify_DeltaPlaylist_mutation_response"]],
-delete_spotify_DeltaPlaylist_by_pk?: [{	owner_streaming_id: string,	streaming_id: string},ResolverInputTypes["spotify_DeltaPlaylist"]],
+delete_spotify_DeltaPlaylist_by_pk?: [{	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
+	human_id: ResolverInputTypes["uuid"],	/** Human id of the owner of the playlist */
+	owner_human_id: ResolverInputTypes["uuid"]},ResolverInputTypes["spotify_DeltaPlaylist"]],
 delete_spotify_GeneralPlaylist?: [{	/** filter the rows which have to be deleted */
 	where: ResolverInputTypes["spotify_GeneralPlaylist_bool_exp"]},ResolverInputTypes["spotify_GeneralPlaylist_mutation_response"]],
 delete_spotify_GeneralPlaylist_by_pk?: [{	id: string},ResolverInputTypes["spotify_GeneralPlaylist"]],
@@ -12421,12 +13544,18 @@ delete_spotify_Human_by_pk?: [{	/** "Streaming id of the spotify. These are uniq
 	streaming_id: string},ResolverInputTypes["spotify_Human"]],
 delete_spotify_Like?: [{	/** filter the rows which have to be deleted */
 	where: ResolverInputTypes["spotify_Like_bool_exp"]},ResolverInputTypes["spotify_Like_mutation_response"]],
+delete_spotify_Like_by_pk?: [{	item_id: string,	item_type: string,	wevybe_id: ResolverInputTypes["uuid"]},ResolverInputTypes["spotify_Like"]],
 delete_spotify_MatchPlaylist?: [{	/** filter the rows which have to be deleted */
 	where: ResolverInputTypes["spotify_MatchPlaylist_bool_exp"]},ResolverInputTypes["spotify_MatchPlaylist_mutation_response"]],
-delete_spotify_MatchPlaylist_by_pk?: [{	owner_streaming_id: string,	streaming_id: string},ResolverInputTypes["spotify_MatchPlaylist"]],
-delete_spotify_likes?: [{	/** filter the rows which have to be deleted */
-	where: ResolverInputTypes["spotify_likes_bool_exp"]},ResolverInputTypes["spotify_likes_mutation_response"]],
-delete_spotify_likes_by_pk?: [{	id: number},ResolverInputTypes["spotify_likes"]],
+delete_spotify_MatchPlaylist_by_pk?: [{	/** The WeVybe id of the human the playlist is with */
+	human_id: ResolverInputTypes["uuid"],	/** The WeVybe id of the owner of the playlist */
+	owner_human_id: ResolverInputTypes["uuid"]},ResolverInputTypes["spotify_MatchPlaylist"]],
+delete_wevybe_BlockedHuman?: [{	/** filter the rows which have to be deleted */
+	where: ResolverInputTypes["wevybe_BlockedHuman_bool_exp"]},ResolverInputTypes["wevybe_BlockedHuman_mutation_response"]],
+delete_wevybe_BlockedHuman_by_pk?: [{	blocked_id: ResolverInputTypes["uuid"],	creator_id: ResolverInputTypes["uuid"]},ResolverInputTypes["wevybe_BlockedHuman"]],
+delete_wevybe_FarewelledHuman?: [{	/** filter the rows which have to be deleted */
+	where: ResolverInputTypes["wevybe_FarewelledHuman_bool_exp"]},ResolverInputTypes["wevybe_FarewelledHuman_mutation_response"]],
+delete_wevybe_FarewelledHuman_by_pk?: [{	id: ResolverInputTypes["uuid"]},ResolverInputTypes["wevybe_FarewelledHuman"]],
 delete_wevybe_Group?: [{	/** filter the rows which have to be deleted */
 	where: ResolverInputTypes["wevybe_Group_bool_exp"]},ResolverInputTypes["wevybe_Group_mutation_response"]],
 delete_wevybe_GroupMember?: [{	/** filter the rows which have to be deleted */
@@ -12444,7 +13573,13 @@ delete_wevybe_Key?: [{	/** filter the rows which have to be deleted */
 delete_wevybe_Key_by_pk?: [{	id: ResolverInputTypes["uuid"]},ResolverInputTypes["wevybe_Key"]],
 delete_wevybe_Match?: [{	/** filter the rows which have to be deleted */
 	where: ResolverInputTypes["wevybe_Match_bool_exp"]},ResolverInputTypes["wevybe_Match_mutation_response"]],
-delete_wevybe_Match_by_pk?: [{	id: ResolverInputTypes["bigint"]},ResolverInputTypes["wevybe_Match"]],
+delete_wevybe_MatchCode?: [{	/** filter the rows which have to be deleted */
+	where: ResolverInputTypes["wevybe_MatchCode_bool_exp"]},ResolverInputTypes["wevybe_MatchCode_mutation_response"]],
+delete_wevybe_MatchCode_by_pk?: [{	code: string},ResolverInputTypes["wevybe_MatchCode"]],
+delete_wevybe_Match_by_pk?: [{	creator_id: ResolverInputTypes["uuid"],	receiver_id: ResolverInputTypes["uuid"]},ResolverInputTypes["wevybe_Match"]],
+delete_wevybe_PushDevice?: [{	/** filter the rows which have to be deleted */
+	where: ResolverInputTypes["wevybe_PushDevice_bool_exp"]},ResolverInputTypes["wevybe_PushDevice_mutation_response"]],
+delete_wevybe_PushDevice_by_pk?: [{	auth: string},ResolverInputTypes["wevybe_PushDevice"]],
 delete_wevybe_ServiceName?: [{	/** filter the rows which have to be deleted */
 	where: ResolverInputTypes["wevybe_ServiceName_bool_exp"]},ResolverInputTypes["wevybe_ServiceName_mutation_response"]],
 delete_wevybe_ServiceName_by_pk?: [{	name: string},ResolverInputTypes["wevybe_ServiceName"]],
@@ -12454,7 +13589,11 @@ delete_wevybe_Vars_by_pk?: [{	name: string},ResolverInputTypes["wevybe_Vars"]],
 delete_youtube_Human?: [{	/** filter the rows which have to be deleted */
 	where: ResolverInputTypes["youtube_Human_bool_exp"]},ResolverInputTypes["youtube_Human_mutation_response"]],
 delete_youtube_Human_by_pk?: [{	streaming_id: string},ResolverInputTypes["youtube_Human"]],
+establish_duomatch?: [{	code: string},ResolverInputTypes["EstablishDuomatchOutput"]],
+	/** Action to fully delete a human */
+	farewell?:ResolverInputTypes["FarewellOutput"],
 google_grant?: [{	code: string,	redirect_uri: string},ResolverInputTypes["OAuthOutput"]],
+increase_spotify_scopes?: [{	code: string,	redirect_uri: string,	spotify_id: string},ResolverInputTypes["IncreaseSpotifyScopesOutput"]],
 insert_bighead_Accessory?: [{	/** the rows to be inserted */
 	objects: Array<ResolverInputTypes["bighead_Accessory_insert_input"]>,	/** upsert condition */
 	on_conflict?: ResolverInputTypes["bighead_Accessory_on_conflict"] | undefined | null},ResolverInputTypes["bighead_Accessory_mutation_response"]],
@@ -12612,21 +13751,29 @@ insert_spotify_Human_one?: [{	/** the row to be inserted */
 	object: ResolverInputTypes["spotify_Human_insert_input"],	/** upsert condition */
 	on_conflict?: ResolverInputTypes["spotify_Human_on_conflict"] | undefined | null},ResolverInputTypes["spotify_Human"]],
 insert_spotify_Like?: [{	/** the rows to be inserted */
-	objects: Array<ResolverInputTypes["spotify_Like_insert_input"]>},ResolverInputTypes["spotify_Like_mutation_response"]],
+	objects: Array<ResolverInputTypes["spotify_Like_insert_input"]>,	/** upsert condition */
+	on_conflict?: ResolverInputTypes["spotify_Like_on_conflict"] | undefined | null},ResolverInputTypes["spotify_Like_mutation_response"]],
 insert_spotify_Like_one?: [{	/** the row to be inserted */
-	object: ResolverInputTypes["spotify_Like_insert_input"]},ResolverInputTypes["spotify_Like"]],
+	object: ResolverInputTypes["spotify_Like_insert_input"],	/** upsert condition */
+	on_conflict?: ResolverInputTypes["spotify_Like_on_conflict"] | undefined | null},ResolverInputTypes["spotify_Like"]],
 insert_spotify_MatchPlaylist?: [{	/** the rows to be inserted */
 	objects: Array<ResolverInputTypes["spotify_MatchPlaylist_insert_input"]>,	/** upsert condition */
 	on_conflict?: ResolverInputTypes["spotify_MatchPlaylist_on_conflict"] | undefined | null},ResolverInputTypes["spotify_MatchPlaylist_mutation_response"]],
 insert_spotify_MatchPlaylist_one?: [{	/** the row to be inserted */
 	object: ResolverInputTypes["spotify_MatchPlaylist_insert_input"],	/** upsert condition */
 	on_conflict?: ResolverInputTypes["spotify_MatchPlaylist_on_conflict"] | undefined | null},ResolverInputTypes["spotify_MatchPlaylist"]],
-insert_spotify_likes?: [{	/** the rows to be inserted */
-	objects: Array<ResolverInputTypes["spotify_likes_insert_input"]>,	/** upsert condition */
-	on_conflict?: ResolverInputTypes["spotify_likes_on_conflict"] | undefined | null},ResolverInputTypes["spotify_likes_mutation_response"]],
-insert_spotify_likes_one?: [{	/** the row to be inserted */
-	object: ResolverInputTypes["spotify_likes_insert_input"],	/** upsert condition */
-	on_conflict?: ResolverInputTypes["spotify_likes_on_conflict"] | undefined | null},ResolverInputTypes["spotify_likes"]],
+insert_wevybe_BlockedHuman?: [{	/** the rows to be inserted */
+	objects: Array<ResolverInputTypes["wevybe_BlockedHuman_insert_input"]>,	/** upsert condition */
+	on_conflict?: ResolverInputTypes["wevybe_BlockedHuman_on_conflict"] | undefined | null},ResolverInputTypes["wevybe_BlockedHuman_mutation_response"]],
+insert_wevybe_BlockedHuman_one?: [{	/** the row to be inserted */
+	object: ResolverInputTypes["wevybe_BlockedHuman_insert_input"],	/** upsert condition */
+	on_conflict?: ResolverInputTypes["wevybe_BlockedHuman_on_conflict"] | undefined | null},ResolverInputTypes["wevybe_BlockedHuman"]],
+insert_wevybe_FarewelledHuman?: [{	/** the rows to be inserted */
+	objects: Array<ResolverInputTypes["wevybe_FarewelledHuman_insert_input"]>,	/** upsert condition */
+	on_conflict?: ResolverInputTypes["wevybe_FarewelledHuman_on_conflict"] | undefined | null},ResolverInputTypes["wevybe_FarewelledHuman_mutation_response"]],
+insert_wevybe_FarewelledHuman_one?: [{	/** the row to be inserted */
+	object: ResolverInputTypes["wevybe_FarewelledHuman_insert_input"],	/** upsert condition */
+	on_conflict?: ResolverInputTypes["wevybe_FarewelledHuman_on_conflict"] | undefined | null},ResolverInputTypes["wevybe_FarewelledHuman"]],
 insert_wevybe_Group?: [{	/** the rows to be inserted */
 	objects: Array<ResolverInputTypes["wevybe_Group_insert_input"]>,	/** upsert condition */
 	on_conflict?: ResolverInputTypes["wevybe_Group_on_conflict"] | undefined | null},ResolverInputTypes["wevybe_Group_mutation_response"]],
@@ -12660,9 +13807,21 @@ insert_wevybe_Key_one?: [{	/** the row to be inserted */
 insert_wevybe_Match?: [{	/** the rows to be inserted */
 	objects: Array<ResolverInputTypes["wevybe_Match_insert_input"]>,	/** upsert condition */
 	on_conflict?: ResolverInputTypes["wevybe_Match_on_conflict"] | undefined | null},ResolverInputTypes["wevybe_Match_mutation_response"]],
+insert_wevybe_MatchCode?: [{	/** the rows to be inserted */
+	objects: Array<ResolverInputTypes["wevybe_MatchCode_insert_input"]>,	/** upsert condition */
+	on_conflict?: ResolverInputTypes["wevybe_MatchCode_on_conflict"] | undefined | null},ResolverInputTypes["wevybe_MatchCode_mutation_response"]],
+insert_wevybe_MatchCode_one?: [{	/** the row to be inserted */
+	object: ResolverInputTypes["wevybe_MatchCode_insert_input"],	/** upsert condition */
+	on_conflict?: ResolverInputTypes["wevybe_MatchCode_on_conflict"] | undefined | null},ResolverInputTypes["wevybe_MatchCode"]],
 insert_wevybe_Match_one?: [{	/** the row to be inserted */
 	object: ResolverInputTypes["wevybe_Match_insert_input"],	/** upsert condition */
 	on_conflict?: ResolverInputTypes["wevybe_Match_on_conflict"] | undefined | null},ResolverInputTypes["wevybe_Match"]],
+insert_wevybe_PushDevice?: [{	/** the rows to be inserted */
+	objects: Array<ResolverInputTypes["wevybe_PushDevice_insert_input"]>,	/** upsert condition */
+	on_conflict?: ResolverInputTypes["wevybe_PushDevice_on_conflict"] | undefined | null},ResolverInputTypes["wevybe_PushDevice_mutation_response"]],
+insert_wevybe_PushDevice_one?: [{	/** the row to be inserted */
+	object: ResolverInputTypes["wevybe_PushDevice_insert_input"],	/** upsert condition */
+	on_conflict?: ResolverInputTypes["wevybe_PushDevice_on_conflict"] | undefined | null},ResolverInputTypes["wevybe_PushDevice"]],
 insert_wevybe_ServiceName?: [{	/** the rows to be inserted */
 	objects: Array<ResolverInputTypes["wevybe_ServiceName_insert_input"]>,	/** upsert condition */
 	on_conflict?: ResolverInputTypes["wevybe_ServiceName_on_conflict"] | undefined | null},ResolverInputTypes["wevybe_ServiceName_mutation_response"]],
@@ -12681,12 +13840,13 @@ insert_youtube_Human?: [{	/** the rows to be inserted */
 insert_youtube_Human_one?: [{	/** the row to be inserted */
 	object: ResolverInputTypes["youtube_Human_insert_input"],	/** upsert condition */
 	on_conflict?: ResolverInputTypes["youtube_Human_on_conflict"] | undefined | null},ResolverInputTypes["youtube_Human"]],
-invite?: [{	invite_code: number},ResolverInputTypes["inviteOutput"]],
+link_spotify?: [{	code: string,	redirect_uri: string},ResolverInputTypes["LinkSpotifyOutput"]],
 onboard?: [{	otp: string,	to: string},ResolverInputTypes["OnboardOutput"]],
 refresh_google_token?: [{	streaming_id: string},ResolverInputTypes["OAuthRefreshOutputGoogle"]],
-refresh_spotify_token?: [{	streaming_id: string},ResolverInputTypes["refreshOutput"]],
+	/** A mutation to be used for getting a fresh spotify. Only works for your own streaming_id */
+	refresh_spotify_token?:ResolverInputTypes["refreshOutput"],
 spend_key?: [{	key_id?: ResolverInputTypes["uuid"] | undefined | null,	spend_on_id: ResolverInputTypes["uuid"]},ResolverInputTypes["SpendKeyOutput"]],
-start_verify?: [{	channel?: string | undefined | null,	locale?: string | undefined | null,	/** Maybe add name here */
+start_verify?: [{	ctoken: string,	/** Maybe add name here */
 	to: string},ResolverInputTypes["SendVerifyCodeOutput"]],
 update_bighead_Accessory?: [{	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["bighead_Accessory_set_input"] | undefined | null,	/** filter the rows which have to be updated */
@@ -12886,6 +14046,9 @@ update_spotify_Like?: [{	/** increments the numeric columns with given value of 
 	_inc?: ResolverInputTypes["spotify_Like_inc_input"] | undefined | null,	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["spotify_Like_set_input"] | undefined | null,	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["spotify_Like_bool_exp"]},ResolverInputTypes["spotify_Like_mutation_response"]],
+update_spotify_Like_by_pk?: [{	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ResolverInputTypes["spotify_Like_inc_input"] | undefined | null,	/** sets the columns of the filtered rows to the given values */
+	_set?: ResolverInputTypes["spotify_Like_set_input"] | undefined | null,	pk_columns: ResolverInputTypes["spotify_Like_pk_columns_input"]},ResolverInputTypes["spotify_Like"]],
 update_spotify_Like_many?: [{	/** updates to execute, in order */
 	updates: Array<ResolverInputTypes["spotify_Like_updates"]>},ResolverInputTypes["spotify_Like_mutation_response"]],
 update_spotify_MatchPlaylist?: [{	/** increments the numeric columns with given value of the filtered values */
@@ -12897,15 +14060,24 @@ update_spotify_MatchPlaylist_by_pk?: [{	/** increments the numeric columns with 
 	_set?: ResolverInputTypes["spotify_MatchPlaylist_set_input"] | undefined | null,	pk_columns: ResolverInputTypes["spotify_MatchPlaylist_pk_columns_input"]},ResolverInputTypes["spotify_MatchPlaylist"]],
 update_spotify_MatchPlaylist_many?: [{	/** updates to execute, in order */
 	updates: Array<ResolverInputTypes["spotify_MatchPlaylist_updates"]>},ResolverInputTypes["spotify_MatchPlaylist_mutation_response"]],
-update_spotify_likes?: [{	/** increments the numeric columns with given value of the filtered values */
-	_inc?: ResolverInputTypes["spotify_likes_inc_input"] | undefined | null,	/** sets the columns of the filtered rows to the given values */
-	_set?: ResolverInputTypes["spotify_likes_set_input"] | undefined | null,	/** filter the rows which have to be updated */
-	where: ResolverInputTypes["spotify_likes_bool_exp"]},ResolverInputTypes["spotify_likes_mutation_response"]],
-update_spotify_likes_by_pk?: [{	/** increments the numeric columns with given value of the filtered values */
-	_inc?: ResolverInputTypes["spotify_likes_inc_input"] | undefined | null,	/** sets the columns of the filtered rows to the given values */
-	_set?: ResolverInputTypes["spotify_likes_set_input"] | undefined | null,	pk_columns: ResolverInputTypes["spotify_likes_pk_columns_input"]},ResolverInputTypes["spotify_likes"]],
-update_spotify_likes_many?: [{	/** updates to execute, in order */
-	updates: Array<ResolverInputTypes["spotify_likes_updates"]>},ResolverInputTypes["spotify_likes_mutation_response"]],
+update_wevybe_BlockedHuman?: [{	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ResolverInputTypes["wevybe_BlockedHuman_inc_input"] | undefined | null,	/** sets the columns of the filtered rows to the given values */
+	_set?: ResolverInputTypes["wevybe_BlockedHuman_set_input"] | undefined | null,	/** filter the rows which have to be updated */
+	where: ResolverInputTypes["wevybe_BlockedHuman_bool_exp"]},ResolverInputTypes["wevybe_BlockedHuman_mutation_response"]],
+update_wevybe_BlockedHuman_by_pk?: [{	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ResolverInputTypes["wevybe_BlockedHuman_inc_input"] | undefined | null,	/** sets the columns of the filtered rows to the given values */
+	_set?: ResolverInputTypes["wevybe_BlockedHuman_set_input"] | undefined | null,	pk_columns: ResolverInputTypes["wevybe_BlockedHuman_pk_columns_input"]},ResolverInputTypes["wevybe_BlockedHuman"]],
+update_wevybe_BlockedHuman_many?: [{	/** updates to execute, in order */
+	updates: Array<ResolverInputTypes["wevybe_BlockedHuman_updates"]>},ResolverInputTypes["wevybe_BlockedHuman_mutation_response"]],
+update_wevybe_FarewelledHuman?: [{	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ResolverInputTypes["wevybe_FarewelledHuman_inc_input"] | undefined | null,	/** sets the columns of the filtered rows to the given values */
+	_set?: ResolverInputTypes["wevybe_FarewelledHuman_set_input"] | undefined | null,	/** filter the rows which have to be updated */
+	where: ResolverInputTypes["wevybe_FarewelledHuman_bool_exp"]},ResolverInputTypes["wevybe_FarewelledHuman_mutation_response"]],
+update_wevybe_FarewelledHuman_by_pk?: [{	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ResolverInputTypes["wevybe_FarewelledHuman_inc_input"] | undefined | null,	/** sets the columns of the filtered rows to the given values */
+	_set?: ResolverInputTypes["wevybe_FarewelledHuman_set_input"] | undefined | null,	pk_columns: ResolverInputTypes["wevybe_FarewelledHuman_pk_columns_input"]},ResolverInputTypes["wevybe_FarewelledHuman"]],
+update_wevybe_FarewelledHuman_many?: [{	/** updates to execute, in order */
+	updates: Array<ResolverInputTypes["wevybe_FarewelledHuman_updates"]>},ResolverInputTypes["wevybe_FarewelledHuman_mutation_response"]],
 update_wevybe_Group?: [{	/** increments the numeric columns with given value of the filtered values */
 	_inc?: ResolverInputTypes["wevybe_Group_inc_input"] | undefined | null,	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["wevybe_Group_set_input"] | undefined | null,	/** filter the rows which have to be updated */
@@ -12955,11 +14127,27 @@ update_wevybe_Match?: [{	/** increments the numeric columns with given value of 
 	_inc?: ResolverInputTypes["wevybe_Match_inc_input"] | undefined | null,	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["wevybe_Match_set_input"] | undefined | null,	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["wevybe_Match_bool_exp"]},ResolverInputTypes["wevybe_Match_mutation_response"]],
+update_wevybe_MatchCode?: [{	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ResolverInputTypes["wevybe_MatchCode_inc_input"] | undefined | null,	/** sets the columns of the filtered rows to the given values */
+	_set?: ResolverInputTypes["wevybe_MatchCode_set_input"] | undefined | null,	/** filter the rows which have to be updated */
+	where: ResolverInputTypes["wevybe_MatchCode_bool_exp"]},ResolverInputTypes["wevybe_MatchCode_mutation_response"]],
+update_wevybe_MatchCode_by_pk?: [{	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ResolverInputTypes["wevybe_MatchCode_inc_input"] | undefined | null,	/** sets the columns of the filtered rows to the given values */
+	_set?: ResolverInputTypes["wevybe_MatchCode_set_input"] | undefined | null,	pk_columns: ResolverInputTypes["wevybe_MatchCode_pk_columns_input"]},ResolverInputTypes["wevybe_MatchCode"]],
+update_wevybe_MatchCode_many?: [{	/** updates to execute, in order */
+	updates: Array<ResolverInputTypes["wevybe_MatchCode_updates"]>},ResolverInputTypes["wevybe_MatchCode_mutation_response"]],
 update_wevybe_Match_by_pk?: [{	/** increments the numeric columns with given value of the filtered values */
 	_inc?: ResolverInputTypes["wevybe_Match_inc_input"] | undefined | null,	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["wevybe_Match_set_input"] | undefined | null,	pk_columns: ResolverInputTypes["wevybe_Match_pk_columns_input"]},ResolverInputTypes["wevybe_Match"]],
 update_wevybe_Match_many?: [{	/** updates to execute, in order */
 	updates: Array<ResolverInputTypes["wevybe_Match_updates"]>},ResolverInputTypes["wevybe_Match_mutation_response"]],
+update_wevybe_PushDevice?: [{	/** sets the columns of the filtered rows to the given values */
+	_set?: ResolverInputTypes["wevybe_PushDevice_set_input"] | undefined | null,	/** filter the rows which have to be updated */
+	where: ResolverInputTypes["wevybe_PushDevice_bool_exp"]},ResolverInputTypes["wevybe_PushDevice_mutation_response"]],
+update_wevybe_PushDevice_by_pk?: [{	/** sets the columns of the filtered rows to the given values */
+	_set?: ResolverInputTypes["wevybe_PushDevice_set_input"] | undefined | null,	pk_columns: ResolverInputTypes["wevybe_PushDevice_pk_columns_input"]},ResolverInputTypes["wevybe_PushDevice"]],
+update_wevybe_PushDevice_many?: [{	/** updates to execute, in order */
+	updates: Array<ResolverInputTypes["wevybe_PushDevice_updates"]>},ResolverInputTypes["wevybe_PushDevice_mutation_response"]],
 update_wevybe_ServiceName?: [{	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["wevybe_ServiceName_set_input"] | undefined | null,	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["wevybe_ServiceName_bool_exp"]},ResolverInputTypes["wevybe_ServiceName_mutation_response"]],
@@ -13300,6 +14488,7 @@ leaveamessage_Message_aggregate?: [{	/** distinct select on columns */
 	order_by?: Array<ResolverInputTypes["leaveamessage_Message_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["leaveamessage_Message_bool_exp"] | undefined | null},ResolverInputTypes["leaveamessage_Message_aggregate"]],
 leaveamessage_Message_by_pk?: [{	id: ResolverInputTypes["uuid"]},ResolverInputTypes["leaveamessage_Message"]],
+refresh_wevybe_token?: [{	token: string},ResolverInputTypes["WeVybeTokenRefreshOutput"]],
 spotify_DeltaPlaylist?: [{	/** distinct select on columns */
 	distinct_on?: Array<ResolverInputTypes["spotify_DeltaPlaylist_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
@@ -13312,7 +14501,9 @@ spotify_DeltaPlaylist_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
 	order_by?: Array<ResolverInputTypes["spotify_DeltaPlaylist_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["spotify_DeltaPlaylist_bool_exp"] | undefined | null},ResolverInputTypes["spotify_DeltaPlaylist_aggregate"]],
-spotify_DeltaPlaylist_by_pk?: [{	owner_streaming_id: string,	streaming_id: string},ResolverInputTypes["spotify_DeltaPlaylist"]],
+spotify_DeltaPlaylist_by_pk?: [{	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
+	human_id: ResolverInputTypes["uuid"],	/** Human id of the owner of the playlist */
+	owner_human_id: ResolverInputTypes["uuid"]},ResolverInputTypes["spotify_DeltaPlaylist"]],
 spotify_GeneralPlaylist?: [{	/** distinct select on columns */
 	distinct_on?: Array<ResolverInputTypes["spotify_GeneralPlaylist_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
@@ -13352,6 +14543,7 @@ spotify_Like_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
 	order_by?: Array<ResolverInputTypes["spotify_Like_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["spotify_Like_bool_exp"] | undefined | null},ResolverInputTypes["spotify_Like_aggregate"]],
+spotify_Like_by_pk?: [{	item_id: string,	item_type: string,	wevybe_id: ResolverInputTypes["uuid"]},ResolverInputTypes["spotify_Like"]],
 spotify_MatchPlaylist?: [{	/** distinct select on columns */
 	distinct_on?: Array<ResolverInputTypes["spotify_MatchPlaylist_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
@@ -13364,20 +14556,35 @@ spotify_MatchPlaylist_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
 	order_by?: Array<ResolverInputTypes["spotify_MatchPlaylist_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["spotify_MatchPlaylist_bool_exp"] | undefined | null},ResolverInputTypes["spotify_MatchPlaylist_aggregate"]],
-spotify_MatchPlaylist_by_pk?: [{	owner_streaming_id: string,	streaming_id: string},ResolverInputTypes["spotify_MatchPlaylist"]],
-spotify_likes?: [{	/** distinct select on columns */
-	distinct_on?: Array<ResolverInputTypes["spotify_likes_select_column"]> | undefined | null,	/** limit the number of rows returned */
+spotify_MatchPlaylist_by_pk?: [{	/** The WeVybe id of the human the playlist is with */
+	human_id: ResolverInputTypes["uuid"],	/** The WeVybe id of the owner of the playlist */
+	owner_human_id: ResolverInputTypes["uuid"]},ResolverInputTypes["spotify_MatchPlaylist"]],
+wevybe_BlockedHuman?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_BlockedHuman_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
-	order_by?: Array<ResolverInputTypes["spotify_likes_order_by"]> | undefined | null,	/** filter the rows returned */
-	where?: ResolverInputTypes["spotify_likes_bool_exp"] | undefined | null},ResolverInputTypes["spotify_likes"]],
-spotify_likes_aggregate?: [{	/** distinct select on columns */
-	distinct_on?: Array<ResolverInputTypes["spotify_likes_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	order_by?: Array<ResolverInputTypes["wevybe_BlockedHuman_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_BlockedHuman"]],
+wevybe_BlockedHuman_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_BlockedHuman_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
-	order_by?: Array<ResolverInputTypes["spotify_likes_order_by"]> | undefined | null,	/** filter the rows returned */
-	where?: ResolverInputTypes["spotify_likes_bool_exp"] | undefined | null},ResolverInputTypes["spotify_likes_aggregate"]],
-spotify_likes_by_pk?: [{	id: number},ResolverInputTypes["spotify_likes"]],
+	order_by?: Array<ResolverInputTypes["wevybe_BlockedHuman_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_BlockedHuman_aggregate"]],
+wevybe_BlockedHuman_by_pk?: [{	blocked_id: ResolverInputTypes["uuid"],	creator_id: ResolverInputTypes["uuid"]},ResolverInputTypes["wevybe_BlockedHuman"]],
+wevybe_FarewelledHuman?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_FarewelledHuman_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_FarewelledHuman_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_FarewelledHuman_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_FarewelledHuman"]],
+wevybe_FarewelledHuman_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_FarewelledHuman_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_FarewelledHuman_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_FarewelledHuman_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_FarewelledHuman_aggregate"]],
+wevybe_FarewelledHuman_by_pk?: [{	id: ResolverInputTypes["uuid"]},ResolverInputTypes["wevybe_FarewelledHuman"]],
 wevybe_Group?: [{	/** distinct select on columns */
 	distinct_on?: Array<ResolverInputTypes["wevybe_Group_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
@@ -13449,13 +14656,39 @@ wevybe_Match?: [{	/** distinct select on columns */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
 	order_by?: Array<ResolverInputTypes["wevybe_Match_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["wevybe_Match_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_Match"]],
+wevybe_MatchCode?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_MatchCode_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_MatchCode_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_MatchCode_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_MatchCode"]],
+wevybe_MatchCode_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_MatchCode_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_MatchCode_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_MatchCode_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_MatchCode_aggregate"]],
+wevybe_MatchCode_by_pk?: [{	code: string},ResolverInputTypes["wevybe_MatchCode"]],
 wevybe_Match_aggregate?: [{	/** distinct select on columns */
 	distinct_on?: Array<ResolverInputTypes["wevybe_Match_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
 	order_by?: Array<ResolverInputTypes["wevybe_Match_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["wevybe_Match_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_Match_aggregate"]],
-wevybe_Match_by_pk?: [{	id: ResolverInputTypes["bigint"]},ResolverInputTypes["wevybe_Match"]],
+wevybe_Match_by_pk?: [{	creator_id: ResolverInputTypes["uuid"],	receiver_id: ResolverInputTypes["uuid"]},ResolverInputTypes["wevybe_Match"]],
+wevybe_PushDevice?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_PushDevice_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_PushDevice_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_PushDevice_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_PushDevice"]],
+wevybe_PushDevice_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_PushDevice_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_PushDevice_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_PushDevice_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_PushDevice_aggregate"]],
+wevybe_PushDevice_by_pk?: [{	auth: string},ResolverInputTypes["wevybe_PushDevice"]],
 wevybe_ServiceName?: [{	/** distinct select on columns */
 	distinct_on?: Array<ResolverInputTypes["wevybe_ServiceName_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
@@ -13505,15 +14738,17 @@ youtube_Human_by_pk?: [{	streaming_id: string},ResolverInputTypes["youtube_Human
 	token_type?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
-	/** columns and relationships of "spotify.DeltaPlaylist" */
+	/** Its important that we do not take action on the playlists in hasura if the spotify account is unlinked  */
 ["spotify_DeltaPlaylist"]: AliasType<{
 	created_at?:boolean | `@${string}`,
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	/** Human id of the owner of the playlist */
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
+	/** uri of the playlist */
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregated selection of "spotify.DeltaPlaylist" */
@@ -13550,9 +14785,9 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_DeltaPlaylist_select_colu
 	created_at?: ResolverInputTypes["numeric_comparison_exp"] | undefined | null,
 	human_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
 	id?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
-	owner_streaming_id?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
+	owner_human_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
 	snapshot_id?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
-	streaming_id?: ResolverInputTypes["String_comparison_exp"] | undefined | null
+	uri?: ResolverInputTypes["String_comparison_exp"] | undefined | null
 };
 	/** unique or primary key constraints on table "spotify.DeltaPlaylist" */
 ["spotify_DeltaPlaylist_constraint"]:spotify_DeltaPlaylist_constraint;
@@ -13566,9 +14801,11 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_DeltaPlaylist_select_colu
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: ResolverInputTypes["uuid"] | undefined | null,
 	id?: string | undefined | null,
-	owner_streaming_id?: string | undefined | null,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: ResolverInputTypes["uuid"] | undefined | null,
 	snapshot_id?: string | undefined | null,
-	streaming_id?: string | undefined | null
+	/** uri of the playlist */
+	uri?: string | undefined | null
 };
 	/** aggregate max on columns */
 ["spotify_DeltaPlaylist_max_fields"]: AliasType<{
@@ -13576,9 +14813,11 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_DeltaPlaylist_select_colu
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	/** Human id of the owner of the playlist */
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
+	/** uri of the playlist */
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregate min on columns */
@@ -13587,9 +14826,11 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_DeltaPlaylist_select_colu
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	/** Human id of the owner of the playlist */
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
+	/** uri of the playlist */
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** response of any mutation on the table "spotify.DeltaPlaylist" */
@@ -13611,14 +14852,16 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_DeltaPlaylist_select_colu
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	human_id?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
-	owner_streaming_id?: ResolverInputTypes["order_by"] | undefined | null,
+	owner_human_id?: ResolverInputTypes["order_by"] | undefined | null,
 	snapshot_id?: ResolverInputTypes["order_by"] | undefined | null,
-	streaming_id?: ResolverInputTypes["order_by"] | undefined | null
+	uri?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** primary key columns input for table: spotify.DeltaPlaylist */
 ["spotify_DeltaPlaylist_pk_columns_input"]: {
-	owner_streaming_id: string,
-	streaming_id: string
+	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
+	human_id: ResolverInputTypes["uuid"],
+	/** Human id of the owner of the playlist */
+	owner_human_id: ResolverInputTypes["uuid"]
 };
 	/** select columns of table "spotify.DeltaPlaylist" */
 ["spotify_DeltaPlaylist_select_column"]:spotify_DeltaPlaylist_select_column;
@@ -13628,9 +14871,11 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_DeltaPlaylist_select_colu
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: ResolverInputTypes["uuid"] | undefined | null,
 	id?: string | undefined | null,
-	owner_streaming_id?: string | undefined | null,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: ResolverInputTypes["uuid"] | undefined | null,
 	snapshot_id?: string | undefined | null,
-	streaming_id?: string | undefined | null
+	/** uri of the playlist */
+	uri?: string | undefined | null
 };
 	/** aggregate stddev on columns */
 ["spotify_DeltaPlaylist_stddev_fields"]: AliasType<{
@@ -13660,9 +14905,11 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_DeltaPlaylist_select_colu
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: ResolverInputTypes["uuid"] | undefined | null,
 	id?: string | undefined | null,
-	owner_streaming_id?: string | undefined | null,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: ResolverInputTypes["uuid"] | undefined | null,
 	snapshot_id?: string | undefined | null,
-	streaming_id?: string | undefined | null
+	/** uri of the playlist */
+	uri?: string | undefined | null
 };
 	/** aggregate sum on columns */
 ["spotify_DeltaPlaylist_sum_fields"]: AliasType<{
@@ -13676,6 +14923,7 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_DeltaPlaylist_select_colu
 	_inc?: ResolverInputTypes["spotify_DeltaPlaylist_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["spotify_DeltaPlaylist_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["spotify_DeltaPlaylist_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -13693,12 +14941,13 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_DeltaPlaylist_select_colu
 	created_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
-	/** A created playlist we want to remember that does not fit in the other categories */
+	/** A created playlist we want to remember that does not fit in the other categories. Its important that we do not take action on the playlists in hasura if the spotify account is unlinked  */
 ["spotify_GeneralPlaylist"]: AliasType<{
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregated selection of "spotify.GeneralPlaylist" */
@@ -13734,8 +14983,9 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_GeneralPlaylist_select_co
 	_or?: Array<ResolverInputTypes["spotify_GeneralPlaylist_bool_exp"]> | undefined | null,
 	created_at?: ResolverInputTypes["numeric_comparison_exp"] | undefined | null,
 	id?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
-	owner_streaming_id?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
-	snapshot_id?: ResolverInputTypes["String_comparison_exp"] | undefined | null
+	owner_human_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
+	snapshot_id?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
+	uri?: ResolverInputTypes["String_comparison_exp"] | undefined | null
 };
 	/** unique or primary key constraints on table "spotify.GeneralPlaylist" */
 ["spotify_GeneralPlaylist_constraint"]:spotify_GeneralPlaylist_constraint;
@@ -13747,23 +14997,26 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_GeneralPlaylist_select_co
 ["spotify_GeneralPlaylist_insert_input"]: {
 	created_at?: ResolverInputTypes["numeric"] | undefined | null,
 	id?: string | undefined | null,
-	owner_streaming_id?: string | undefined | null,
-	snapshot_id?: string | undefined | null
+	owner_human_id?: ResolverInputTypes["uuid"] | undefined | null,
+	snapshot_id?: string | undefined | null,
+	uri?: string | undefined | null
 };
 	/** aggregate max on columns */
 ["spotify_GeneralPlaylist_max_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregate min on columns */
 ["spotify_GeneralPlaylist_min_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** response of any mutation on the table "spotify.GeneralPlaylist" */
@@ -13784,8 +15037,9 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_GeneralPlaylist_select_co
 ["spotify_GeneralPlaylist_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
-	owner_streaming_id?: ResolverInputTypes["order_by"] | undefined | null,
-	snapshot_id?: ResolverInputTypes["order_by"] | undefined | null
+	owner_human_id?: ResolverInputTypes["order_by"] | undefined | null,
+	snapshot_id?: ResolverInputTypes["order_by"] | undefined | null,
+	uri?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** primary key columns input for table: spotify.GeneralPlaylist */
 ["spotify_GeneralPlaylist_pk_columns_input"]: {
@@ -13797,8 +15051,9 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_GeneralPlaylist_select_co
 ["spotify_GeneralPlaylist_set_input"]: {
 	created_at?: ResolverInputTypes["numeric"] | undefined | null,
 	id?: string | undefined | null,
-	owner_streaming_id?: string | undefined | null,
-	snapshot_id?: string | undefined | null
+	owner_human_id?: ResolverInputTypes["uuid"] | undefined | null,
+	snapshot_id?: string | undefined | null,
+	uri?: string | undefined | null
 };
 	/** aggregate stddev on columns */
 ["spotify_GeneralPlaylist_stddev_fields"]: AliasType<{
@@ -13826,8 +15081,9 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_GeneralPlaylist_select_co
 ["spotify_GeneralPlaylist_stream_cursor_value_input"]: {
 	created_at?: ResolverInputTypes["numeric"] | undefined | null,
 	id?: string | undefined | null,
-	owner_streaming_id?: string | undefined | null,
-	snapshot_id?: string | undefined | null
+	owner_human_id?: ResolverInputTypes["uuid"] | undefined | null,
+	snapshot_id?: string | undefined | null,
+	uri?: string | undefined | null
 };
 	/** aggregate sum on columns */
 ["spotify_GeneralPlaylist_sum_fields"]: AliasType<{
@@ -13841,6 +15097,7 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_GeneralPlaylist_select_co
 	_inc?: ResolverInputTypes["spotify_GeneralPlaylist_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["spotify_GeneralPlaylist_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["spotify_GeneralPlaylist_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -13862,6 +15119,7 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_GeneralPlaylist_select_co
 ["spotify_Human"]: AliasType<{
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?:boolean | `@${string}`,
+	country?:boolean | `@${string}`,
 	expires_at?:boolean | `@${string}`,
 	/** An object relationship */
 	owner?:ResolverInputTypes["wevybe_Human"],
@@ -13910,6 +15168,7 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_Human_select_column"]> | 
 	_not?: ResolverInputTypes["spotify_Human_bool_exp"] | undefined | null,
 	_or?: Array<ResolverInputTypes["spotify_Human_bool_exp"]> | undefined | null,
 	access_token?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
+	country?: ResolverInputTypes["bpchar_comparison_exp"] | undefined | null,
 	expires_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null,
 	owner?: ResolverInputTypes["wevybe_Human_bool_exp"] | undefined | null,
 	owner_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
@@ -13930,6 +15189,7 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_Human_select_column"]> | 
 ["spotify_Human_insert_input"]: {
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined | null,
+	country?: ResolverInputTypes["bpchar"] | undefined | null,
 	expires_at?: ResolverInputTypes["bigint"] | undefined | null,
 	owner?: ResolverInputTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null,
 	/** "The human id of the owner of this service." */
@@ -13947,6 +15207,7 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_Human_select_column"]> | 
 ["spotify_Human_max_fields"]: AliasType<{
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?:boolean | `@${string}`,
+	country?:boolean | `@${string}`,
 	expires_at?:boolean | `@${string}`,
 	/** "The human id of the owner of this service." */
 	owner_id?:boolean | `@${string}`,
@@ -13964,6 +15225,7 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_Human_select_column"]> | 
 ["spotify_Human_min_fields"]: AliasType<{
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?:boolean | `@${string}`,
+	country?:boolean | `@${string}`,
 	expires_at?:boolean | `@${string}`,
 	/** "The human id of the owner of this service." */
 	owner_id?:boolean | `@${string}`,
@@ -14000,6 +15262,7 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_Human_select_column"]> | 
 	/** Ordering options when selecting data from "spotify.Human". */
 ["spotify_Human_order_by"]: {
 	access_token?: ResolverInputTypes["order_by"] | undefined | null,
+	country?: ResolverInputTypes["order_by"] | undefined | null,
 	expires_at?: ResolverInputTypes["order_by"] | undefined | null,
 	owner?: ResolverInputTypes["wevybe_Human_order_by"] | undefined | null,
 	owner_id?: ResolverInputTypes["order_by"] | undefined | null,
@@ -14020,6 +15283,7 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_Human_select_column"]> | 
 ["spotify_Human_set_input"]: {
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined | null,
+	country?: ResolverInputTypes["bpchar"] | undefined | null,
 	expires_at?: ResolverInputTypes["bigint"] | undefined | null,
 	/** "The human id of the owner of this service." */
 	owner_id?: ResolverInputTypes["uuid"] | undefined | null,
@@ -14061,6 +15325,7 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_Human_select_column"]> | 
 ["spotify_Human_stream_cursor_value_input"]: {
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined | null,
+	country?: ResolverInputTypes["bpchar"] | undefined | null,
 	expires_at?: ResolverInputTypes["bigint"] | undefined | null,
 	/** "The human id of the owner of this service." */
 	owner_id?: ResolverInputTypes["uuid"] | undefined | null,
@@ -14086,6 +15351,7 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_Human_select_column"]> | 
 	_inc?: ResolverInputTypes["spotify_Human_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["spotify_Human_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["spotify_Human_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -14161,6 +15427,8 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_Like_select_column"]> | u
 	streaming_id?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
 	wevybe_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null
 };
+	/** unique or primary key constraints on table "spotify.Like" */
+["spotify_Like_constraint"]:spotify_Like_constraint;
 	/** input type for incrementing numeric columns in table "spotify.Like" */
 ["spotify_Like_inc_input"]: {
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
@@ -14205,6 +15473,12 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_Like_select_column"]> | u
 	returning?:ResolverInputTypes["spotify_Like"],
 		__typename?: boolean | `@${string}`
 }>;
+	/** on_conflict condition type for table "spotify.Like" */
+["spotify_Like_on_conflict"]: {
+	constraint: ResolverInputTypes["spotify_Like_constraint"],
+	update_columns: Array<ResolverInputTypes["spotify_Like_update_column"]>,
+	where?: ResolverInputTypes["spotify_Like_bool_exp"] | undefined | null
+};
 	/** Ordering options when selecting data from "spotify.Like". */
 ["spotify_Like_order_by"]: {
 	SpotifyHuman?: ResolverInputTypes["spotify_Human_order_by"] | undefined | null,
@@ -14215,6 +15489,12 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_Like_select_column"]> | u
 	item_type?: ResolverInputTypes["order_by"] | undefined | null,
 	streaming_id?: ResolverInputTypes["order_by"] | undefined | null,
 	wevybe_id?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** primary key columns input for table: spotify.Like */
+["spotify_Like_pk_columns_input"]: {
+	item_id: string,
+	item_type: string,
+	wevybe_id: ResolverInputTypes["uuid"]
 };
 	/** select columns of table "spotify.Like" */
 ["spotify_Like_select_column"]:spotify_Like_select_column;
@@ -14267,11 +15547,14 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_Like_select_column"]> | u
 	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
+	/** update columns of table "spotify.Like" */
+["spotify_Like_update_column"]:spotify_Like_update_column;
 	["spotify_Like_updates"]: {
 	/** increments the numeric columns with given value of the filtered values */
 	_inc?: ResolverInputTypes["spotify_Like_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["spotify_Like_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["spotify_Like_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -14292,15 +15575,16 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_Like_select_column"]> | u
 	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
-	/** A table of match playlists  */
+	/** A table of match playlists- Its important that we do not take action on the playlists in hasura if the spotify account is unlinked  */
 ["spotify_MatchPlaylist"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregated selection of "spotify.MatchPlaylist" */
@@ -14337,9 +15621,9 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_MatchPlaylist_select_colu
 	created_at?: ResolverInputTypes["numeric_comparison_exp"] | undefined | null,
 	human_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
 	id?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
-	owner_streaming_id?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
+	owner_human_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
 	snapshot_id?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
-	streaming_id?: ResolverInputTypes["String_comparison_exp"] | undefined | null
+	uri?: ResolverInputTypes["String_comparison_exp"] | undefined | null
 };
 	/** unique or primary key constraints on table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_constraint"]:spotify_MatchPlaylist_constraint;
@@ -14350,33 +15634,36 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_MatchPlaylist_select_colu
 	/** input type for inserting data into table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_insert_input"]: {
 	created_at?: ResolverInputTypes["numeric"] | undefined | null,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: ResolverInputTypes["uuid"] | undefined | null,
 	id?: string | undefined | null,
-	owner_streaming_id?: string | undefined | null,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: ResolverInputTypes["uuid"] | undefined | null,
 	snapshot_id?: string | undefined | null,
-	streaming_id?: string | undefined | null
+	uri?: string | undefined | null
 };
 	/** aggregate max on columns */
 ["spotify_MatchPlaylist_max_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregate min on columns */
 ["spotify_MatchPlaylist_min_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	owner_streaming_id?:boolean | `@${string}`,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?:boolean | `@${string}`,
 	snapshot_id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
+	uri?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** response of any mutation on the table "spotify.MatchPlaylist" */
@@ -14398,26 +15685,29 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_MatchPlaylist_select_colu
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	human_id?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
-	owner_streaming_id?: ResolverInputTypes["order_by"] | undefined | null,
+	owner_human_id?: ResolverInputTypes["order_by"] | undefined | null,
 	snapshot_id?: ResolverInputTypes["order_by"] | undefined | null,
-	streaming_id?: ResolverInputTypes["order_by"] | undefined | null
+	uri?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** primary key columns input for table: spotify.MatchPlaylist */
 ["spotify_MatchPlaylist_pk_columns_input"]: {
-	owner_streaming_id: string,
-	streaming_id: string
+	/** The WeVybe id of the human the playlist is with */
+	human_id: ResolverInputTypes["uuid"],
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id: ResolverInputTypes["uuid"]
 };
 	/** select columns of table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_select_column"]:spotify_MatchPlaylist_select_column;
 	/** input type for updating data in table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_set_input"]: {
 	created_at?: ResolverInputTypes["numeric"] | undefined | null,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: ResolverInputTypes["uuid"] | undefined | null,
 	id?: string | undefined | null,
-	owner_streaming_id?: string | undefined | null,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: ResolverInputTypes["uuid"] | undefined | null,
 	snapshot_id?: string | undefined | null,
-	streaming_id?: string | undefined | null
+	uri?: string | undefined | null
 };
 	/** aggregate stddev on columns */
 ["spotify_MatchPlaylist_stddev_fields"]: AliasType<{
@@ -14444,12 +15734,13 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_MatchPlaylist_select_colu
 	/** Initial value of the column from where the streaming should start */
 ["spotify_MatchPlaylist_stream_cursor_value_input"]: {
 	created_at?: ResolverInputTypes["numeric"] | undefined | null,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: ResolverInputTypes["uuid"] | undefined | null,
 	id?: string | undefined | null,
-	owner_streaming_id?: string | undefined | null,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: ResolverInputTypes["uuid"] | undefined | null,
 	snapshot_id?: string | undefined | null,
-	streaming_id?: string | undefined | null
+	uri?: string | undefined | null
 };
 	/** aggregate sum on columns */
 ["spotify_MatchPlaylist_sum_fields"]: AliasType<{
@@ -14463,6 +15754,7 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_MatchPlaylist_select_colu
 	_inc?: ResolverInputTypes["spotify_MatchPlaylist_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["spotify_MatchPlaylist_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["spotify_MatchPlaylist_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -14478,190 +15770,6 @@ count?: [{	columns?: Array<ResolverInputTypes["spotify_MatchPlaylist_select_colu
 	/** aggregate variance on columns */
 ["spotify_MatchPlaylist_variance_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** columns and relationships of "spotify.likes" */
-["spotify_likes"]: AliasType<{
-	/** An object relationship */
-	SpotifyHuman?:ResolverInputTypes["spotify_Human"],
-	/** An object relationship */
-	WeVybeHuman?:ResolverInputTypes["wevybe_Human"],
-	human_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregated selection of "spotify.likes" */
-["spotify_likes_aggregate"]: AliasType<{
-	aggregate?:ResolverInputTypes["spotify_likes_aggregate_fields"],
-	nodes?:ResolverInputTypes["spotify_likes"],
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregate fields of "spotify.likes" */
-["spotify_likes_aggregate_fields"]: AliasType<{
-	avg?:ResolverInputTypes["spotify_likes_avg_fields"],
-count?: [{	columns?: Array<ResolverInputTypes["spotify_likes_select_column"]> | undefined | null,	distinct?: boolean | undefined | null},boolean | `@${string}`],
-	max?:ResolverInputTypes["spotify_likes_max_fields"],
-	min?:ResolverInputTypes["spotify_likes_min_fields"],
-	stddev?:ResolverInputTypes["spotify_likes_stddev_fields"],
-	stddev_pop?:ResolverInputTypes["spotify_likes_stddev_pop_fields"],
-	stddev_samp?:ResolverInputTypes["spotify_likes_stddev_samp_fields"],
-	sum?:ResolverInputTypes["spotify_likes_sum_fields"],
-	var_pop?:ResolverInputTypes["spotify_likes_var_pop_fields"],
-	var_samp?:ResolverInputTypes["spotify_likes_var_samp_fields"],
-	variance?:ResolverInputTypes["spotify_likes_variance_fields"],
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregate avg on columns */
-["spotify_likes_avg_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** Boolean expression to filter rows from the table "spotify.likes". All fields are combined with a logical 'AND'. */
-["spotify_likes_bool_exp"]: {
-	SpotifyHuman?: ResolverInputTypes["spotify_Human_bool_exp"] | undefined | null,
-	WeVybeHuman?: ResolverInputTypes["wevybe_Human_bool_exp"] | undefined | null,
-	_and?: Array<ResolverInputTypes["spotify_likes_bool_exp"]> | undefined | null,
-	_not?: ResolverInputTypes["spotify_likes_bool_exp"] | undefined | null,
-	_or?: Array<ResolverInputTypes["spotify_likes_bool_exp"]> | undefined | null,
-	human_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
-	id?: ResolverInputTypes["Int_comparison_exp"] | undefined | null,
-	streaming_id?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
-	track_id?: ResolverInputTypes["Int_comparison_exp"] | undefined | null
-};
-	/** unique or primary key constraints on table "spotify.likes" */
-["spotify_likes_constraint"]:spotify_likes_constraint;
-	/** input type for incrementing numeric columns in table "spotify.likes" */
-["spotify_likes_inc_input"]: {
-	id?: number | undefined | null,
-	track_id?: number | undefined | null
-};
-	/** input type for inserting data into table "spotify.likes" */
-["spotify_likes_insert_input"]: {
-	SpotifyHuman?: ResolverInputTypes["spotify_Human_obj_rel_insert_input"] | undefined | null,
-	WeVybeHuman?: ResolverInputTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null,
-	human_id?: ResolverInputTypes["uuid"] | undefined | null,
-	id?: number | undefined | null,
-	streaming_id?: string | undefined | null,
-	track_id?: number | undefined | null
-};
-	/** aggregate max on columns */
-["spotify_likes_max_fields"]: AliasType<{
-	human_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregate min on columns */
-["spotify_likes_min_fields"]: AliasType<{
-	human_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
-	streaming_id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** response of any mutation on the table "spotify.likes" */
-["spotify_likes_mutation_response"]: AliasType<{
-	/** number of rows affected by the mutation */
-	affected_rows?:boolean | `@${string}`,
-	/** data from the rows affected by the mutation */
-	returning?:ResolverInputTypes["spotify_likes"],
-		__typename?: boolean | `@${string}`
-}>;
-	/** on_conflict condition type for table "spotify.likes" */
-["spotify_likes_on_conflict"]: {
-	constraint: ResolverInputTypes["spotify_likes_constraint"],
-	update_columns: Array<ResolverInputTypes["spotify_likes_update_column"]>,
-	where?: ResolverInputTypes["spotify_likes_bool_exp"] | undefined | null
-};
-	/** Ordering options when selecting data from "spotify.likes". */
-["spotify_likes_order_by"]: {
-	SpotifyHuman?: ResolverInputTypes["spotify_Human_order_by"] | undefined | null,
-	WeVybeHuman?: ResolverInputTypes["wevybe_Human_order_by"] | undefined | null,
-	human_id?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null,
-	streaming_id?: ResolverInputTypes["order_by"] | undefined | null,
-	track_id?: ResolverInputTypes["order_by"] | undefined | null
-};
-	/** primary key columns input for table: spotify.likes */
-["spotify_likes_pk_columns_input"]: {
-	id: number
-};
-	/** select columns of table "spotify.likes" */
-["spotify_likes_select_column"]:spotify_likes_select_column;
-	/** input type for updating data in table "spotify.likes" */
-["spotify_likes_set_input"]: {
-	human_id?: ResolverInputTypes["uuid"] | undefined | null,
-	id?: number | undefined | null,
-	streaming_id?: string | undefined | null,
-	track_id?: number | undefined | null
-};
-	/** aggregate stddev on columns */
-["spotify_likes_stddev_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregate stddev_pop on columns */
-["spotify_likes_stddev_pop_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregate stddev_samp on columns */
-["spotify_likes_stddev_samp_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** Streaming cursor of the table "spotify_likes" */
-["spotify_likes_stream_cursor_input"]: {
-	/** Stream column input with initial value */
-	initial_value: ResolverInputTypes["spotify_likes_stream_cursor_value_input"],
-	/** cursor ordering */
-	ordering?: ResolverInputTypes["cursor_ordering"] | undefined | null
-};
-	/** Initial value of the column from where the streaming should start */
-["spotify_likes_stream_cursor_value_input"]: {
-	human_id?: ResolverInputTypes["uuid"] | undefined | null,
-	id?: number | undefined | null,
-	streaming_id?: string | undefined | null,
-	track_id?: number | undefined | null
-};
-	/** aggregate sum on columns */
-["spotify_likes_sum_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** update columns of table "spotify.likes" */
-["spotify_likes_update_column"]:spotify_likes_update_column;
-	["spotify_likes_updates"]: {
-	/** increments the numeric columns with given value of the filtered values */
-	_inc?: ResolverInputTypes["spotify_likes_inc_input"] | undefined | null,
-	/** sets the columns of the filtered rows to the given values */
-	_set?: ResolverInputTypes["spotify_likes_set_input"] | undefined | null,
-	where: ResolverInputTypes["spotify_likes_bool_exp"]
-};
-	/** aggregate var_pop on columns */
-["spotify_likes_var_pop_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregate var_samp on columns */
-["spotify_likes_var_samp_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`
-}>;
-	/** aggregate variance on columns */
-["spotify_likes_variance_fields"]: AliasType<{
-	id?:boolean | `@${string}`,
-	track_id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	["st_d_within_geography_input"]: {
@@ -15077,7 +16185,9 @@ spotify_DeltaPlaylist_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
 	order_by?: Array<ResolverInputTypes["spotify_DeltaPlaylist_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["spotify_DeltaPlaylist_bool_exp"] | undefined | null},ResolverInputTypes["spotify_DeltaPlaylist_aggregate"]],
-spotify_DeltaPlaylist_by_pk?: [{	owner_streaming_id: string,	streaming_id: string},ResolverInputTypes["spotify_DeltaPlaylist"]],
+spotify_DeltaPlaylist_by_pk?: [{	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
+	human_id: ResolverInputTypes["uuid"],	/** Human id of the owner of the playlist */
+	owner_human_id: ResolverInputTypes["uuid"]},ResolverInputTypes["spotify_DeltaPlaylist"]],
 spotify_DeltaPlaylist_stream?: [{	/** maximum number of rows returned in a single batch */
 	batch_size: number,	/** cursor to stream the results returned by the query */
 	cursor: Array<ResolverInputTypes["spotify_DeltaPlaylist_stream_cursor_input"] | undefined | null>,	/** filter the rows returned */
@@ -15129,6 +16239,7 @@ spotify_Like_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
 	order_by?: Array<ResolverInputTypes["spotify_Like_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["spotify_Like_bool_exp"] | undefined | null},ResolverInputTypes["spotify_Like_aggregate"]],
+spotify_Like_by_pk?: [{	item_id: string,	item_type: string,	wevybe_id: ResolverInputTypes["uuid"]},ResolverInputTypes["spotify_Like"]],
 spotify_Like_stream?: [{	/** maximum number of rows returned in a single batch */
 	batch_size: number,	/** cursor to stream the results returned by the query */
 	cursor: Array<ResolverInputTypes["spotify_Like_stream_cursor_input"] | undefined | null>,	/** filter the rows returned */
@@ -15145,28 +16256,47 @@ spotify_MatchPlaylist_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
 	order_by?: Array<ResolverInputTypes["spotify_MatchPlaylist_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["spotify_MatchPlaylist_bool_exp"] | undefined | null},ResolverInputTypes["spotify_MatchPlaylist_aggregate"]],
-spotify_MatchPlaylist_by_pk?: [{	owner_streaming_id: string,	streaming_id: string},ResolverInputTypes["spotify_MatchPlaylist"]],
+spotify_MatchPlaylist_by_pk?: [{	/** The WeVybe id of the human the playlist is with */
+	human_id: ResolverInputTypes["uuid"],	/** The WeVybe id of the owner of the playlist */
+	owner_human_id: ResolverInputTypes["uuid"]},ResolverInputTypes["spotify_MatchPlaylist"]],
 spotify_MatchPlaylist_stream?: [{	/** maximum number of rows returned in a single batch */
 	batch_size: number,	/** cursor to stream the results returned by the query */
 	cursor: Array<ResolverInputTypes["spotify_MatchPlaylist_stream_cursor_input"] | undefined | null>,	/** filter the rows returned */
 	where?: ResolverInputTypes["spotify_MatchPlaylist_bool_exp"] | undefined | null},ResolverInputTypes["spotify_MatchPlaylist"]],
-spotify_likes?: [{	/** distinct select on columns */
-	distinct_on?: Array<ResolverInputTypes["spotify_likes_select_column"]> | undefined | null,	/** limit the number of rows returned */
+wevybe_BlockedHuman?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_BlockedHuman_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
-	order_by?: Array<ResolverInputTypes["spotify_likes_order_by"]> | undefined | null,	/** filter the rows returned */
-	where?: ResolverInputTypes["spotify_likes_bool_exp"] | undefined | null},ResolverInputTypes["spotify_likes"]],
-spotify_likes_aggregate?: [{	/** distinct select on columns */
-	distinct_on?: Array<ResolverInputTypes["spotify_likes_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	order_by?: Array<ResolverInputTypes["wevybe_BlockedHuman_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_BlockedHuman"]],
+wevybe_BlockedHuman_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_BlockedHuman_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
-	order_by?: Array<ResolverInputTypes["spotify_likes_order_by"]> | undefined | null,	/** filter the rows returned */
-	where?: ResolverInputTypes["spotify_likes_bool_exp"] | undefined | null},ResolverInputTypes["spotify_likes_aggregate"]],
-spotify_likes_by_pk?: [{	id: number},ResolverInputTypes["spotify_likes"]],
-spotify_likes_stream?: [{	/** maximum number of rows returned in a single batch */
+	order_by?: Array<ResolverInputTypes["wevybe_BlockedHuman_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_BlockedHuman_aggregate"]],
+wevybe_BlockedHuman_by_pk?: [{	blocked_id: ResolverInputTypes["uuid"],	creator_id: ResolverInputTypes["uuid"]},ResolverInputTypes["wevybe_BlockedHuman"]],
+wevybe_BlockedHuman_stream?: [{	/** maximum number of rows returned in a single batch */
 	batch_size: number,	/** cursor to stream the results returned by the query */
-	cursor: Array<ResolverInputTypes["spotify_likes_stream_cursor_input"] | undefined | null>,	/** filter the rows returned */
-	where?: ResolverInputTypes["spotify_likes_bool_exp"] | undefined | null},ResolverInputTypes["spotify_likes"]],
+	cursor: Array<ResolverInputTypes["wevybe_BlockedHuman_stream_cursor_input"] | undefined | null>,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_BlockedHuman"]],
+wevybe_FarewelledHuman?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_FarewelledHuman_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_FarewelledHuman_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_FarewelledHuman_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_FarewelledHuman"]],
+wevybe_FarewelledHuman_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_FarewelledHuman_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_FarewelledHuman_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_FarewelledHuman_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_FarewelledHuman_aggregate"]],
+wevybe_FarewelledHuman_by_pk?: [{	id: ResolverInputTypes["uuid"]},ResolverInputTypes["wevybe_FarewelledHuman"]],
+wevybe_FarewelledHuman_stream?: [{	/** maximum number of rows returned in a single batch */
+	batch_size: number,	/** cursor to stream the results returned by the query */
+	cursor: Array<ResolverInputTypes["wevybe_FarewelledHuman_stream_cursor_input"] | undefined | null>,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_FarewelledHuman_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_FarewelledHuman"]],
 wevybe_Group?: [{	/** distinct select on columns */
 	distinct_on?: Array<ResolverInputTypes["wevybe_Group_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
@@ -15258,17 +16388,51 @@ wevybe_Match?: [{	/** distinct select on columns */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
 	order_by?: Array<ResolverInputTypes["wevybe_Match_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["wevybe_Match_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_Match"]],
+wevybe_MatchCode?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_MatchCode_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_MatchCode_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_MatchCode_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_MatchCode"]],
+wevybe_MatchCode_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_MatchCode_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_MatchCode_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_MatchCode_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_MatchCode_aggregate"]],
+wevybe_MatchCode_by_pk?: [{	code: string},ResolverInputTypes["wevybe_MatchCode"]],
+wevybe_MatchCode_stream?: [{	/** maximum number of rows returned in a single batch */
+	batch_size: number,	/** cursor to stream the results returned by the query */
+	cursor: Array<ResolverInputTypes["wevybe_MatchCode_stream_cursor_input"] | undefined | null>,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_MatchCode_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_MatchCode"]],
 wevybe_Match_aggregate?: [{	/** distinct select on columns */
 	distinct_on?: Array<ResolverInputTypes["wevybe_Match_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
 	order_by?: Array<ResolverInputTypes["wevybe_Match_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["wevybe_Match_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_Match_aggregate"]],
-wevybe_Match_by_pk?: [{	id: ResolverInputTypes["bigint"]},ResolverInputTypes["wevybe_Match"]],
+wevybe_Match_by_pk?: [{	creator_id: ResolverInputTypes["uuid"],	receiver_id: ResolverInputTypes["uuid"]},ResolverInputTypes["wevybe_Match"]],
 wevybe_Match_stream?: [{	/** maximum number of rows returned in a single batch */
 	batch_size: number,	/** cursor to stream the results returned by the query */
 	cursor: Array<ResolverInputTypes["wevybe_Match_stream_cursor_input"] | undefined | null>,	/** filter the rows returned */
 	where?: ResolverInputTypes["wevybe_Match_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_Match"]],
+wevybe_PushDevice?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_PushDevice_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_PushDevice_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_PushDevice_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_PushDevice"]],
+wevybe_PushDevice_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_PushDevice_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_PushDevice_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_PushDevice_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_PushDevice_aggregate"]],
+wevybe_PushDevice_by_pk?: [{	auth: string},ResolverInputTypes["wevybe_PushDevice"]],
+wevybe_PushDevice_stream?: [{	/** maximum number of rows returned in a single batch */
+	batch_size: number,	/** cursor to stream the results returned by the query */
+	cursor: Array<ResolverInputTypes["wevybe_PushDevice_stream_cursor_input"] | undefined | null>,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_PushDevice_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_PushDevice"]],
 wevybe_ServiceName?: [{	/** distinct select on columns */
 	distinct_on?: Array<ResolverInputTypes["wevybe_ServiceName_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
@@ -15335,6 +16499,430 @@ youtube_Human_stream?: [{	/** maximum number of rows returned in a single batch 
 	_neq?: ResolverInputTypes["uuid"] | undefined | null,
 	_nin?: Array<ResolverInputTypes["uuid"]> | undefined | null
 };
+	/** Here we store who has blocked who in the WeVybe network. When someone is blocked they don't recieve updates anymore. */
+["wevybe_BlockedHuman"]: AliasType<{
+	blocked_id?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	creator_id?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregated selection of "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_aggregate"]: AliasType<{
+	aggregate?:ResolverInputTypes["wevybe_BlockedHuman_aggregate_fields"],
+	nodes?:ResolverInputTypes["wevybe_BlockedHuman"],
+		__typename?: boolean | `@${string}`
+}>;
+	["wevybe_BlockedHuman_aggregate_bool_exp"]: {
+	count?: ResolverInputTypes["wevybe_BlockedHuman_aggregate_bool_exp_count"] | undefined | null
+};
+	["wevybe_BlockedHuman_aggregate_bool_exp_count"]: {
+	arguments?: Array<ResolverInputTypes["wevybe_BlockedHuman_select_column"]> | undefined | null,
+	distinct?: boolean | undefined | null,
+	filter?: ResolverInputTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null,
+	predicate: ResolverInputTypes["Int_comparison_exp"]
+};
+	/** aggregate fields of "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_aggregate_fields"]: AliasType<{
+	avg?:ResolverInputTypes["wevybe_BlockedHuman_avg_fields"],
+count?: [{	columns?: Array<ResolverInputTypes["wevybe_BlockedHuman_select_column"]> | undefined | null,	distinct?: boolean | undefined | null},boolean | `@${string}`],
+	max?:ResolverInputTypes["wevybe_BlockedHuman_max_fields"],
+	min?:ResolverInputTypes["wevybe_BlockedHuman_min_fields"],
+	stddev?:ResolverInputTypes["wevybe_BlockedHuman_stddev_fields"],
+	stddev_pop?:ResolverInputTypes["wevybe_BlockedHuman_stddev_pop_fields"],
+	stddev_samp?:ResolverInputTypes["wevybe_BlockedHuman_stddev_samp_fields"],
+	sum?:ResolverInputTypes["wevybe_BlockedHuman_sum_fields"],
+	var_pop?:ResolverInputTypes["wevybe_BlockedHuman_var_pop_fields"],
+	var_samp?:ResolverInputTypes["wevybe_BlockedHuman_var_samp_fields"],
+	variance?:ResolverInputTypes["wevybe_BlockedHuman_variance_fields"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by aggregate values of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_aggregate_order_by"]: {
+	avg?: ResolverInputTypes["wevybe_BlockedHuman_avg_order_by"] | undefined | null,
+	count?: ResolverInputTypes["order_by"] | undefined | null,
+	max?: ResolverInputTypes["wevybe_BlockedHuman_max_order_by"] | undefined | null,
+	min?: ResolverInputTypes["wevybe_BlockedHuman_min_order_by"] | undefined | null,
+	stddev?: ResolverInputTypes["wevybe_BlockedHuman_stddev_order_by"] | undefined | null,
+	stddev_pop?: ResolverInputTypes["wevybe_BlockedHuman_stddev_pop_order_by"] | undefined | null,
+	stddev_samp?: ResolverInputTypes["wevybe_BlockedHuman_stddev_samp_order_by"] | undefined | null,
+	sum?: ResolverInputTypes["wevybe_BlockedHuman_sum_order_by"] | undefined | null,
+	var_pop?: ResolverInputTypes["wevybe_BlockedHuman_var_pop_order_by"] | undefined | null,
+	var_samp?: ResolverInputTypes["wevybe_BlockedHuman_var_samp_order_by"] | undefined | null,
+	variance?: ResolverInputTypes["wevybe_BlockedHuman_variance_order_by"] | undefined | null
+};
+	/** input type for inserting array relation for remote table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_arr_rel_insert_input"]: {
+	data: Array<ResolverInputTypes["wevybe_BlockedHuman_insert_input"]>,
+	/** upsert condition */
+	on_conflict?: ResolverInputTypes["wevybe_BlockedHuman_on_conflict"] | undefined | null
+};
+	/** aggregate avg on columns */
+["wevybe_BlockedHuman_avg_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by avg() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_avg_order_by"]: {
+	created_at?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** Boolean expression to filter rows from the table "wevybe.BlockedHuman". All fields are combined with a logical 'AND'. */
+["wevybe_BlockedHuman_bool_exp"]: {
+	_and?: Array<ResolverInputTypes["wevybe_BlockedHuman_bool_exp"]> | undefined | null,
+	_not?: ResolverInputTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null,
+	_or?: Array<ResolverInputTypes["wevybe_BlockedHuman_bool_exp"]> | undefined | null,
+	blocked_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
+	created_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null,
+	creator_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null
+};
+	/** unique or primary key constraints on table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_constraint"]:wevybe_BlockedHuman_constraint;
+	/** input type for incrementing numeric columns in table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_inc_input"]: {
+	created_at?: ResolverInputTypes["bigint"] | undefined | null
+};
+	/** input type for inserting data into table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_insert_input"]: {
+	blocked_id?: ResolverInputTypes["uuid"] | undefined | null,
+	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	creator_id?: ResolverInputTypes["uuid"] | undefined | null
+};
+	/** aggregate max on columns */
+["wevybe_BlockedHuman_max_fields"]: AliasType<{
+	blocked_id?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	creator_id?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by max() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_max_order_by"]: {
+	blocked_id?: ResolverInputTypes["order_by"] | undefined | null,
+	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	creator_id?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** aggregate min on columns */
+["wevybe_BlockedHuman_min_fields"]: AliasType<{
+	blocked_id?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	creator_id?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by min() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_min_order_by"]: {
+	blocked_id?: ResolverInputTypes["order_by"] | undefined | null,
+	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	creator_id?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** response of any mutation on the table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_mutation_response"]: AliasType<{
+	/** number of rows affected by the mutation */
+	affected_rows?:boolean | `@${string}`,
+	/** data from the rows affected by the mutation */
+	returning?:ResolverInputTypes["wevybe_BlockedHuman"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** on_conflict condition type for table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_on_conflict"]: {
+	constraint: ResolverInputTypes["wevybe_BlockedHuman_constraint"],
+	update_columns: Array<ResolverInputTypes["wevybe_BlockedHuman_update_column"]>,
+	where?: ResolverInputTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null
+};
+	/** Ordering options when selecting data from "wevybe.BlockedHuman". */
+["wevybe_BlockedHuman_order_by"]: {
+	blocked_id?: ResolverInputTypes["order_by"] | undefined | null,
+	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	creator_id?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** primary key columns input for table: wevybe.BlockedHuman */
+["wevybe_BlockedHuman_pk_columns_input"]: {
+	blocked_id: ResolverInputTypes["uuid"],
+	creator_id: ResolverInputTypes["uuid"]
+};
+	/** select columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_select_column"]:wevybe_BlockedHuman_select_column;
+	/** input type for updating data in table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_set_input"]: {
+	blocked_id?: ResolverInputTypes["uuid"] | undefined | null,
+	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	creator_id?: ResolverInputTypes["uuid"] | undefined | null
+};
+	/** aggregate stddev on columns */
+["wevybe_BlockedHuman_stddev_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by stddev() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_stddev_order_by"]: {
+	created_at?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** aggregate stddev_pop on columns */
+["wevybe_BlockedHuman_stddev_pop_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by stddev_pop() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_stddev_pop_order_by"]: {
+	created_at?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** aggregate stddev_samp on columns */
+["wevybe_BlockedHuman_stddev_samp_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by stddev_samp() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_stddev_samp_order_by"]: {
+	created_at?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** Streaming cursor of the table "wevybe_BlockedHuman" */
+["wevybe_BlockedHuman_stream_cursor_input"]: {
+	/** Stream column input with initial value */
+	initial_value: ResolverInputTypes["wevybe_BlockedHuman_stream_cursor_value_input"],
+	/** cursor ordering */
+	ordering?: ResolverInputTypes["cursor_ordering"] | undefined | null
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_BlockedHuman_stream_cursor_value_input"]: {
+	blocked_id?: ResolverInputTypes["uuid"] | undefined | null,
+	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	creator_id?: ResolverInputTypes["uuid"] | undefined | null
+};
+	/** aggregate sum on columns */
+["wevybe_BlockedHuman_sum_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by sum() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_sum_order_by"]: {
+	created_at?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** update columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_update_column"]:wevybe_BlockedHuman_update_column;
+	["wevybe_BlockedHuman_updates"]: {
+	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ResolverInputTypes["wevybe_BlockedHuman_inc_input"] | undefined | null,
+	/** sets the columns of the filtered rows to the given values */
+	_set?: ResolverInputTypes["wevybe_BlockedHuman_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
+	where: ResolverInputTypes["wevybe_BlockedHuman_bool_exp"]
+};
+	/** aggregate var_pop on columns */
+["wevybe_BlockedHuman_var_pop_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by var_pop() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_var_pop_order_by"]: {
+	created_at?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** aggregate var_samp on columns */
+["wevybe_BlockedHuman_var_samp_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by var_samp() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_var_samp_order_by"]: {
+	created_at?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** aggregate variance on columns */
+["wevybe_BlockedHuman_variance_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** order by variance() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_variance_order_by"]: {
+	created_at?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** A table of all the WeVybe humans that are deleted */
+["wevybe_FarewelledHuman"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	id?:boolean | `@${string}`,
+	invited_by?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregated selection of "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_aggregate"]: AliasType<{
+	aggregate?:ResolverInputTypes["wevybe_FarewelledHuman_aggregate_fields"],
+	nodes?:ResolverInputTypes["wevybe_FarewelledHuman"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate fields of "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_aggregate_fields"]: AliasType<{
+	avg?:ResolverInputTypes["wevybe_FarewelledHuman_avg_fields"],
+count?: [{	columns?: Array<ResolverInputTypes["wevybe_FarewelledHuman_select_column"]> | undefined | null,	distinct?: boolean | undefined | null},boolean | `@${string}`],
+	max?:ResolverInputTypes["wevybe_FarewelledHuman_max_fields"],
+	min?:ResolverInputTypes["wevybe_FarewelledHuman_min_fields"],
+	stddev?:ResolverInputTypes["wevybe_FarewelledHuman_stddev_fields"],
+	stddev_pop?:ResolverInputTypes["wevybe_FarewelledHuman_stddev_pop_fields"],
+	stddev_samp?:ResolverInputTypes["wevybe_FarewelledHuman_stddev_samp_fields"],
+	sum?:ResolverInputTypes["wevybe_FarewelledHuman_sum_fields"],
+	var_pop?:ResolverInputTypes["wevybe_FarewelledHuman_var_pop_fields"],
+	var_samp?:ResolverInputTypes["wevybe_FarewelledHuman_var_samp_fields"],
+	variance?:ResolverInputTypes["wevybe_FarewelledHuman_variance_fields"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate avg on columns */
+["wevybe_FarewelledHuman_avg_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** Boolean expression to filter rows from the table "wevybe.FarewelledHuman". All fields are combined with a logical 'AND'. */
+["wevybe_FarewelledHuman_bool_exp"]: {
+	_and?: Array<ResolverInputTypes["wevybe_FarewelledHuman_bool_exp"]> | undefined | null,
+	_not?: ResolverInputTypes["wevybe_FarewelledHuman_bool_exp"] | undefined | null,
+	_or?: Array<ResolverInputTypes["wevybe_FarewelledHuman_bool_exp"]> | undefined | null,
+	created_at?: ResolverInputTypes["numeric_comparison_exp"] | undefined | null,
+	deleted_at?: ResolverInputTypes["numeric_comparison_exp"] | undefined | null,
+	id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
+	invited_by?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
+	together_since?: ResolverInputTypes["numeric_comparison_exp"] | undefined | null
+};
+	/** unique or primary key constraints on table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_constraint"]:wevybe_FarewelledHuman_constraint;
+	/** input type for incrementing numeric columns in table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_inc_input"]: {
+	created_at?: ResolverInputTypes["numeric"] | undefined | null,
+	deleted_at?: ResolverInputTypes["numeric"] | undefined | null,
+	together_since?: ResolverInputTypes["numeric"] | undefined | null
+};
+	/** input type for inserting data into table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_insert_input"]: {
+	created_at?: ResolverInputTypes["numeric"] | undefined | null,
+	deleted_at?: ResolverInputTypes["numeric"] | undefined | null,
+	id?: ResolverInputTypes["uuid"] | undefined | null,
+	invited_by?: ResolverInputTypes["uuid"] | undefined | null,
+	together_since?: ResolverInputTypes["numeric"] | undefined | null
+};
+	/** aggregate max on columns */
+["wevybe_FarewelledHuman_max_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	id?:boolean | `@${string}`,
+	invited_by?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate min on columns */
+["wevybe_FarewelledHuman_min_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	id?:boolean | `@${string}`,
+	invited_by?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** response of any mutation on the table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_mutation_response"]: AliasType<{
+	/** number of rows affected by the mutation */
+	affected_rows?:boolean | `@${string}`,
+	/** data from the rows affected by the mutation */
+	returning?:ResolverInputTypes["wevybe_FarewelledHuman"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** on_conflict condition type for table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_on_conflict"]: {
+	constraint: ResolverInputTypes["wevybe_FarewelledHuman_constraint"],
+	update_columns: Array<ResolverInputTypes["wevybe_FarewelledHuman_update_column"]>,
+	where?: ResolverInputTypes["wevybe_FarewelledHuman_bool_exp"] | undefined | null
+};
+	/** Ordering options when selecting data from "wevybe.FarewelledHuman". */
+["wevybe_FarewelledHuman_order_by"]: {
+	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	deleted_at?: ResolverInputTypes["order_by"] | undefined | null,
+	id?: ResolverInputTypes["order_by"] | undefined | null,
+	invited_by?: ResolverInputTypes["order_by"] | undefined | null,
+	together_since?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** primary key columns input for table: wevybe.FarewelledHuman */
+["wevybe_FarewelledHuman_pk_columns_input"]: {
+	id: ResolverInputTypes["uuid"]
+};
+	/** select columns of table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_select_column"]:wevybe_FarewelledHuman_select_column;
+	/** input type for updating data in table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_set_input"]: {
+	created_at?: ResolverInputTypes["numeric"] | undefined | null,
+	deleted_at?: ResolverInputTypes["numeric"] | undefined | null,
+	id?: ResolverInputTypes["uuid"] | undefined | null,
+	invited_by?: ResolverInputTypes["uuid"] | undefined | null,
+	together_since?: ResolverInputTypes["numeric"] | undefined | null
+};
+	/** aggregate stddev on columns */
+["wevybe_FarewelledHuman_stddev_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate stddev_pop on columns */
+["wevybe_FarewelledHuman_stddev_pop_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate stddev_samp on columns */
+["wevybe_FarewelledHuman_stddev_samp_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** Streaming cursor of the table "wevybe_FarewelledHuman" */
+["wevybe_FarewelledHuman_stream_cursor_input"]: {
+	/** Stream column input with initial value */
+	initial_value: ResolverInputTypes["wevybe_FarewelledHuman_stream_cursor_value_input"],
+	/** cursor ordering */
+	ordering?: ResolverInputTypes["cursor_ordering"] | undefined | null
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_FarewelledHuman_stream_cursor_value_input"]: {
+	created_at?: ResolverInputTypes["numeric"] | undefined | null,
+	deleted_at?: ResolverInputTypes["numeric"] | undefined | null,
+	id?: ResolverInputTypes["uuid"] | undefined | null,
+	invited_by?: ResolverInputTypes["uuid"] | undefined | null,
+	together_since?: ResolverInputTypes["numeric"] | undefined | null
+};
+	/** aggregate sum on columns */
+["wevybe_FarewelledHuman_sum_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** update columns of table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_update_column"]:wevybe_FarewelledHuman_update_column;
+	["wevybe_FarewelledHuman_updates"]: {
+	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ResolverInputTypes["wevybe_FarewelledHuman_inc_input"] | undefined | null,
+	/** sets the columns of the filtered rows to the given values */
+	_set?: ResolverInputTypes["wevybe_FarewelledHuman_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
+	where: ResolverInputTypes["wevybe_FarewelledHuman_bool_exp"]
+};
+	/** aggregate var_pop on columns */
+["wevybe_FarewelledHuman_var_pop_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate var_samp on columns */
+["wevybe_FarewelledHuman_var_samp_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate variance on columns */
+["wevybe_FarewelledHuman_variance_fields"]: AliasType<{
+	created_at?:boolean | `@${string}`,
+	deleted_at?:boolean | `@${string}`,
+	together_since?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
 	/** Groups in the WeVybe network */
 ["wevybe_Group"]: AliasType<{
 	created_at?:boolean | `@${string}`,
@@ -15342,7 +16930,8 @@ youtube_Human_stream?: [{	/** maximum number of rows returned in a single batch 
 	creator?:ResolverInputTypes["wevybe_Human"],
 	creator_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	image?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
 members?: [{	/** distinct select on columns */
 	distinct_on?: Array<ResolverInputTypes["wevybe_GroupMember_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
@@ -15355,6 +16944,7 @@ members_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
 	order_by?: Array<ResolverInputTypes["wevybe_GroupMember_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["wevybe_GroupMember_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_GroupMember_aggregate"]],
+	members_updated_at?:boolean | `@${string}`,
 moderators?: [{	/** distinct select on columns */
 	distinct_on?: Array<ResolverInputTypes["wevybe_GroupModerator_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
@@ -15374,13 +16964,14 @@ moderators_aggregate?: [{	/** distinct select on columns */
 	/** A member of a group */
 ["wevybe_GroupMember"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted?:boolean | `@${string}`,
 	/** An object relationship */
 	group?:ResolverInputTypes["wevybe_Group"],
 	group_id?:boolean | `@${string}`,
 	/** An object relationship */
 	human?:ResolverInputTypes["wevybe_Human"],
 	human_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregated selection of "wevybe.GroupMember" */
@@ -15390,7 +16981,21 @@ moderators_aggregate?: [{	/** distinct select on columns */
 		__typename?: boolean | `@${string}`
 }>;
 	["wevybe_GroupMember_aggregate_bool_exp"]: {
+	bool_and?: ResolverInputTypes["wevybe_GroupMember_aggregate_bool_exp_bool_and"] | undefined | null,
+	bool_or?: ResolverInputTypes["wevybe_GroupMember_aggregate_bool_exp_bool_or"] | undefined | null,
 	count?: ResolverInputTypes["wevybe_GroupMember_aggregate_bool_exp_count"] | undefined | null
+};
+	["wevybe_GroupMember_aggregate_bool_exp_bool_and"]: {
+	arguments: ResolverInputTypes["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns"],
+	distinct?: boolean | undefined | null,
+	filter?: ResolverInputTypes["wevybe_GroupMember_bool_exp"] | undefined | null,
+	predicate: ResolverInputTypes["Boolean_comparison_exp"]
+};
+	["wevybe_GroupMember_aggregate_bool_exp_bool_or"]: {
+	arguments: ResolverInputTypes["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns"],
+	distinct?: boolean | undefined | null,
+	filter?: ResolverInputTypes["wevybe_GroupMember_bool_exp"] | undefined | null,
+	predicate: ResolverInputTypes["Boolean_comparison_exp"]
 };
 	["wevybe_GroupMember_aggregate_bool_exp_count"]: {
 	arguments?: Array<ResolverInputTypes["wevybe_GroupMember_select_column"]> | undefined | null,
@@ -15448,11 +17053,11 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupMember_select_column"
 	_not?: ResolverInputTypes["wevybe_GroupMember_bool_exp"] | undefined | null,
 	_or?: Array<ResolverInputTypes["wevybe_GroupMember_bool_exp"]> | undefined | null,
 	created_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null,
+	deleted?: ResolverInputTypes["Boolean_comparison_exp"] | undefined | null,
 	group?: ResolverInputTypes["wevybe_Group_bool_exp"] | undefined | null,
 	group_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
 	human?: ResolverInputTypes["wevybe_Human_bool_exp"] | undefined | null,
-	human_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
-	id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null
+	human_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null
 };
 	/** unique or primary key constraints on table "wevybe.GroupMember" */
 ["wevybe_GroupMember_constraint"]:wevybe_GroupMember_constraint;
@@ -15463,41 +17068,38 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupMember_select_column"
 	/** input type for inserting data into table "wevybe.GroupMember" */
 ["wevybe_GroupMember_insert_input"]: {
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted?: boolean | undefined | null,
 	group?: ResolverInputTypes["wevybe_Group_obj_rel_insert_input"] | undefined | null,
 	group_id?: ResolverInputTypes["uuid"] | undefined | null,
 	human?: ResolverInputTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null,
-	human_id?: ResolverInputTypes["uuid"] | undefined | null,
-	id?: ResolverInputTypes["uuid"] | undefined | null
+	human_id?: ResolverInputTypes["uuid"] | undefined | null
 };
 	/** aggregate max on columns */
 ["wevybe_GroupMember_max_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
 	group_id?:boolean | `@${string}`,
 	human_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by max() on columns of table "wevybe.GroupMember" */
 ["wevybe_GroupMember_max_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	group_id?: ResolverInputTypes["order_by"] | undefined | null,
-	human_id?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null
+	human_id?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate min on columns */
 ["wevybe_GroupMember_min_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
 	group_id?:boolean | `@${string}`,
 	human_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by min() on columns of table "wevybe.GroupMember" */
 ["wevybe_GroupMember_min_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	group_id?: ResolverInputTypes["order_by"] | undefined | null,
-	human_id?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null
+	human_id?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** response of any mutation on the table "wevybe.GroupMember" */
 ["wevybe_GroupMember_mutation_response"]: AliasType<{
@@ -15522,11 +17124,11 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupMember_select_column"
 	/** Ordering options when selecting data from "wevybe.GroupMember". */
 ["wevybe_GroupMember_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	deleted?: ResolverInputTypes["order_by"] | undefined | null,
 	group?: ResolverInputTypes["wevybe_Group_order_by"] | undefined | null,
 	group_id?: ResolverInputTypes["order_by"] | undefined | null,
 	human?: ResolverInputTypes["wevybe_Human_order_by"] | undefined | null,
-	human_id?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null
+	human_id?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** primary key columns input for table: wevybe.GroupMember */
 ["wevybe_GroupMember_pk_columns_input"]: {
@@ -15535,12 +17137,17 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupMember_select_column"
 };
 	/** select columns of table "wevybe.GroupMember" */
 ["wevybe_GroupMember_select_column"]:wevybe_GroupMember_select_column;
+	/** select "wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns" columns of table "wevybe.GroupMember" */
+["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns"]:wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns;
+	/** select "wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns" columns of table "wevybe.GroupMember" */
+["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns"]:wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns;
 	/** input type for updating data in table "wevybe.GroupMember" */
 ["wevybe_GroupMember_set_input"]: {
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted?: boolean | undefined | null,
 	group_id?: ResolverInputTypes["uuid"] | undefined | null,
-	human_id?: ResolverInputTypes["uuid"] | undefined | null,
-	id?: ResolverInputTypes["uuid"] | undefined | null
+	human_id?: ResolverInputTypes["uuid"] | undefined | null
 };
 	/** aggregate stddev on columns */
 ["wevybe_GroupMember_stddev_fields"]: AliasType<{
@@ -15579,9 +17186,10 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupMember_select_column"
 	/** Initial value of the column from where the streaming should start */
 ["wevybe_GroupMember_stream_cursor_value_input"]: {
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted?: boolean | undefined | null,
 	group_id?: ResolverInputTypes["uuid"] | undefined | null,
-	human_id?: ResolverInputTypes["uuid"] | undefined | null,
-	id?: ResolverInputTypes["uuid"] | undefined | null
+	human_id?: ResolverInputTypes["uuid"] | undefined | null
 };
 	/** aggregate sum on columns */
 ["wevybe_GroupMember_sum_fields"]: AliasType<{
@@ -15599,6 +17207,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupMember_select_column"
 	_inc?: ResolverInputTypes["wevybe_GroupMember_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["wevybe_GroupMember_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["wevybe_GroupMember_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -15635,6 +17244,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupMember_select_column"
 	/** An object relationship */
 	group_member?:ResolverInputTypes["wevybe_GroupMember"],
 	human_id?:boolean | `@${string}`,
+	/** I checked and we can actually remove this column just like members */
 	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -15720,6 +17330,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupModerator_select_colu
 	group_id?: ResolverInputTypes["uuid"] | undefined | null,
 	group_member?: ResolverInputTypes["wevybe_GroupMember_obj_rel_insert_input"] | undefined | null,
 	human_id?: ResolverInputTypes["uuid"] | undefined | null,
+	/** I checked and we can actually remove this column just like members */
 	id?: ResolverInputTypes["uuid"] | undefined | null
 };
 	/** aggregate max on columns */
@@ -15727,6 +17338,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupModerator_select_colu
 	created_at?:boolean | `@${string}`,
 	group_id?:boolean | `@${string}`,
 	human_id?:boolean | `@${string}`,
+	/** I checked and we can actually remove this column just like members */
 	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -15735,6 +17347,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupModerator_select_colu
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	group_id?: ResolverInputTypes["order_by"] | undefined | null,
 	human_id?: ResolverInputTypes["order_by"] | undefined | null,
+	/** I checked and we can actually remove this column just like members */
 	id?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate min on columns */
@@ -15742,6 +17355,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupModerator_select_colu
 	created_at?:boolean | `@${string}`,
 	group_id?:boolean | `@${string}`,
 	human_id?:boolean | `@${string}`,
+	/** I checked and we can actually remove this column just like members */
 	id?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
@@ -15750,6 +17364,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupModerator_select_colu
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	group_id?: ResolverInputTypes["order_by"] | undefined | null,
 	human_id?: ResolverInputTypes["order_by"] | undefined | null,
+	/** I checked and we can actually remove this column just like members */
 	id?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** response of any mutation on the table "wevybe.GroupModerator" */
@@ -15786,6 +17401,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupModerator_select_colu
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	group_id?: ResolverInputTypes["uuid"] | undefined | null,
 	human_id?: ResolverInputTypes["uuid"] | undefined | null,
+	/** I checked and we can actually remove this column just like members */
 	id?: ResolverInputTypes["uuid"] | undefined | null
 };
 	/** aggregate stddev on columns */
@@ -15827,6 +17443,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupModerator_select_colu
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	group_id?: ResolverInputTypes["uuid"] | undefined | null,
 	human_id?: ResolverInputTypes["uuid"] | undefined | null,
+	/** I checked and we can actually remove this column just like members */
 	id?: ResolverInputTypes["uuid"] | undefined | null
 };
 	/** aggregate sum on columns */
@@ -15845,6 +17462,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_GroupModerator_select_colu
 	_inc?: ResolverInputTypes["wevybe_GroupModerator_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["wevybe_GroupModerator_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["wevybe_GroupModerator_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -15927,12 +17545,16 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Group_select_column"]> | u
 	/** aggregate avg on columns */
 ["wevybe_Group_avg_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by avg() on columns of table "wevybe.Group" */
 ["wevybe_Group_avg_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** Boolean expression to filter rows from the table "wevybe.Group". All fields are combined with a logical 'AND'. */
@@ -15944,12 +17566,13 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Group_select_column"]> | u
 	creator?: ResolverInputTypes["wevybe_Human_bool_exp"] | undefined | null,
 	creator_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
 	id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
-	image?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
+	member_count?: ResolverInputTypes["Int_comparison_exp"] | undefined | null,
 	members?: ResolverInputTypes["wevybe_GroupMember_bool_exp"] | undefined | null,
 	members_aggregate?: ResolverInputTypes["wevybe_GroupMember_aggregate_bool_exp"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null,
 	moderators?: ResolverInputTypes["wevybe_GroupModerator_bool_exp"] | undefined | null,
 	moderators_aggregate?: ResolverInputTypes["wevybe_GroupModerator_aggregate_bool_exp"] | undefined | null,
-	name?: ResolverInputTypes["bpchar_comparison_exp"] | undefined | null,
+	name?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
 	updated_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null
 };
 	/** unique or primary key constraints on table "wevybe.Group" */
@@ -15957,6 +17580,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Group_select_column"]> | u
 	/** input type for incrementing numeric columns in table "wevybe.Group" */
 ["wevybe_Group_inc_input"]: {
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["bigint"] | undefined | null,
 	updated_at?: ResolverInputTypes["bigint"] | undefined | null
 };
 	/** input type for inserting data into table "wevybe.Group" */
@@ -15965,10 +17589,10 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Group_select_column"]> | u
 	creator?: ResolverInputTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null,
 	creator_id?: ResolverInputTypes["uuid"] | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
-	image?: string | undefined | null,
 	members?: ResolverInputTypes["wevybe_GroupMember_arr_rel_insert_input"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["bigint"] | undefined | null,
 	moderators?: ResolverInputTypes["wevybe_GroupModerator_arr_rel_insert_input"] | undefined | null,
-	name?: ResolverInputTypes["bpchar"] | undefined | null,
+	name?: string | undefined | null,
 	updated_at?: ResolverInputTypes["bigint"] | undefined | null
 };
 	/** aggregate max on columns */
@@ -15976,7 +17600,9 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Group_select_column"]> | u
 	created_at?:boolean | `@${string}`,
 	creator_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	image?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	name?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
@@ -15986,7 +17612,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Group_select_column"]> | u
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	creator_id?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
-	image?: ResolverInputTypes["order_by"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["order_by"] | undefined | null,
 	name?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
@@ -15995,7 +17621,9 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Group_select_column"]> | u
 	created_at?:boolean | `@${string}`,
 	creator_id?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
-	image?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	name?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
@@ -16005,7 +17633,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Group_select_column"]> | u
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	creator_id?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
-	image?: ResolverInputTypes["order_by"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["order_by"] | undefined | null,
 	name?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
@@ -16035,8 +17663,9 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Group_select_column"]> | u
 	creator?: ResolverInputTypes["wevybe_Human_order_by"] | undefined | null,
 	creator_id?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
-	image?: ResolverInputTypes["order_by"] | undefined | null,
+	member_count?: ResolverInputTypes["order_by"] | undefined | null,
 	members_aggregate?: ResolverInputTypes["wevybe_GroupMember_aggregate_order_by"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["order_by"] | undefined | null,
 	moderators_aggregate?: ResolverInputTypes["wevybe_GroupModerator_aggregate_order_by"] | undefined | null,
 	name?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
@@ -16052,41 +17681,53 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Group_select_column"]> | u
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	creator_id?: ResolverInputTypes["uuid"] | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
-	image?: string | undefined | null,
-	name?: ResolverInputTypes["bpchar"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["bigint"] | undefined | null,
+	name?: string | undefined | null,
 	updated_at?: ResolverInputTypes["bigint"] | undefined | null
 };
 	/** aggregate stddev on columns */
 ["wevybe_Group_stddev_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev() on columns of table "wevybe.Group" */
 ["wevybe_Group_stddev_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate stddev_pop on columns */
 ["wevybe_Group_stddev_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev_pop() on columns of table "wevybe.Group" */
 ["wevybe_Group_stddev_pop_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate stddev_samp on columns */
 ["wevybe_Group_stddev_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev_samp() on columns of table "wevybe.Group" */
 ["wevybe_Group_stddev_samp_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** Streaming cursor of the table "wevybe_Group" */
@@ -16101,19 +17742,23 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Group_select_column"]> | u
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	creator_id?: ResolverInputTypes["uuid"] | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
-	image?: string | undefined | null,
-	name?: ResolverInputTypes["bpchar"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["bigint"] | undefined | null,
+	name?: string | undefined | null,
 	updated_at?: ResolverInputTypes["bigint"] | undefined | null
 };
 	/** aggregate sum on columns */
 ["wevybe_Group_sum_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by sum() on columns of table "wevybe.Group" */
 ["wevybe_Group_sum_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** update columns of table "wevybe.Group" */
@@ -16123,39 +17768,52 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Group_select_column"]> | u
 	_inc?: ResolverInputTypes["wevybe_Group_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["wevybe_Group_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["wevybe_Group_bool_exp"]
 };
 	/** aggregate var_pop on columns */
 ["wevybe_Group_var_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by var_pop() on columns of table "wevybe.Group" */
 ["wevybe_Group_var_pop_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate var_samp on columns */
 ["wevybe_Group_var_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by var_samp() on columns of table "wevybe.Group" */
 ["wevybe_Group_var_samp_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate variance on columns */
 ["wevybe_Group_variance_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** A computed field which returns the number of members in this group */
+	member_count?:boolean | `@${string}`,
+	members_updated_at?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by variance() on columns of table "wevybe.Group" */
 ["wevybe_Group_variance_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	members_updated_at?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** The humans in the wevybe network.  */
@@ -16190,7 +17848,20 @@ groups_aggregate?: [{	/** distinct select on columns */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
 	order_by?: Array<ResolverInputTypes["wevybe_GroupMember_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["wevybe_GroupMember_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_GroupMember_aggregate"]],
+has_blocked?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_BlockedHuman_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_BlockedHuman_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_BlockedHuman"]],
+has_blocked_aggregate?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_BlockedHuman_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_BlockedHuman_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_BlockedHuman_aggregate"]],
 	id?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	invited_by?:boolean | `@${string}`,
 	/** An object relationship */
@@ -16213,19 +17884,19 @@ keys?: [{	/** distinct select on columns */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
 	order_by?: Array<ResolverInputTypes["wevybe_Key_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["wevybe_Key_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_Key"]],
-keysBySpendOn?: [{	/** distinct select on columns */
-	distinct_on?: Array<ResolverInputTypes["wevybe_Key_select_column"]> | undefined | null,	/** limit the number of rows returned */
-	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
-	offset?: number | undefined | null,	/** sort the rows by one or more columns */
-	order_by?: Array<ResolverInputTypes["wevybe_Key_order_by"]> | undefined | null,	/** filter the rows returned */
-	where?: ResolverInputTypes["wevybe_Key_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_Key"]],
-keysBySpendOn_aggregate?: [{	/** distinct select on columns */
+keys_aggregate?: [{	/** distinct select on columns */
 	distinct_on?: Array<ResolverInputTypes["wevybe_Key_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
 	order_by?: Array<ResolverInputTypes["wevybe_Key_order_by"]> | undefined | null,	/** filter the rows returned */
 	where?: ResolverInputTypes["wevybe_Key_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_Key_aggregate"]],
-keys_aggregate?: [{	/** distinct select on columns */
+keys_by_spend_on?: [{	/** distinct select on columns */
+	distinct_on?: Array<ResolverInputTypes["wevybe_Key_select_column"]> | undefined | null,	/** limit the number of rows returned */
+	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
+	offset?: number | undefined | null,	/** sort the rows by one or more columns */
+	order_by?: Array<ResolverInputTypes["wevybe_Key_order_by"]> | undefined | null,	/** filter the rows returned */
+	where?: ResolverInputTypes["wevybe_Key_bool_exp"] | undefined | null},ResolverInputTypes["wevybe_Key"]],
+keys_by_spend_on_aggregate?: [{	/** distinct select on columns */
 	distinct_on?: Array<ResolverInputTypes["wevybe_Key_select_column"]> | undefined | null,	/** limit the number of rows returned */
 	limit?: number | undefined | null,	/** skip the first n rows. Use only with order_by */
 	offset?: number | undefined | null,	/** sort the rows by one or more columns */
@@ -16263,6 +17934,7 @@ matched_with_me_aggregate?: [{	/** distinct select on columns */
 	push_p256dh?:boolean | `@${string}`,
 	/** An object relationship */
 	spotify?:ResolverInputTypes["spotify_Human"],
+	status?:boolean | `@${string}`,
 	stripe_id?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_member?:boolean | `@${string}`,
@@ -16341,6 +18013,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** aggregate avg on columns */
 ["wevybe_Human_avg_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -16350,6 +18023,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** order by avg() on columns of table "wevybe.Human" */
 ["wevybe_Human_avg_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ResolverInputTypes["order_by"] | undefined | null,
 	timezone_offset?: ResolverInputTypes["order_by"] | undefined | null,
 	together_since?: ResolverInputTypes["order_by"] | undefined | null,
@@ -16369,6 +18043,8 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	email_notifications?: ResolverInputTypes["Boolean_comparison_exp"] | undefined | null,
 	groups?: ResolverInputTypes["wevybe_GroupMember_bool_exp"] | undefined | null,
 	groups_aggregate?: ResolverInputTypes["wevybe_GroupMember_aggregate_bool_exp"] | undefined | null,
+	has_blocked?: ResolverInputTypes["wevybe_BlockedHuman_bool_exp"] | undefined | null,
+	has_blocked_aggregate?: ResolverInputTypes["wevybe_BlockedHuman_aggregate_bool_exp"] | undefined | null,
 	id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
 	invite_code?: ResolverInputTypes["Int_comparison_exp"] | undefined | null,
 	invited_by?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
@@ -16376,9 +18052,9 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	invited_humans?: ResolverInputTypes["wevybe_Human_bool_exp"] | undefined | null,
 	invited_humans_aggregate?: ResolverInputTypes["wevybe_Human_aggregate_bool_exp"] | undefined | null,
 	keys?: ResolverInputTypes["wevybe_Key_bool_exp"] | undefined | null,
-	keysBySpendOn?: ResolverInputTypes["wevybe_Key_bool_exp"] | undefined | null,
-	keysBySpendOn_aggregate?: ResolverInputTypes["wevybe_Key_aggregate_bool_exp"] | undefined | null,
 	keys_aggregate?: ResolverInputTypes["wevybe_Key_aggregate_bool_exp"] | undefined | null,
+	keys_by_spend_on?: ResolverInputTypes["wevybe_Key_bool_exp"] | undefined | null,
+	keys_by_spend_on_aggregate?: ResolverInputTypes["wevybe_Key_aggregate_bool_exp"] | undefined | null,
 	matched_with?: ResolverInputTypes["wevybe_Match_bool_exp"] | undefined | null,
 	matched_with_aggregate?: ResolverInputTypes["wevybe_Match_aggregate_bool_exp"] | undefined | null,
 	matched_with_me?: ResolverInputTypes["wevybe_Match_bool_exp"] | undefined | null,
@@ -16390,6 +18066,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	push_notifications?: ResolverInputTypes["Boolean_comparison_exp"] | undefined | null,
 	push_p256dh?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
 	spotify?: ResolverInputTypes["spotify_Human_bool_exp"] | undefined | null,
+	status?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
 	stripe_id?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
 	timezone_offset?: ResolverInputTypes["Int_comparison_exp"] | undefined | null,
 	together_member?: ResolverInputTypes["Boolean_comparison_exp"] | undefined | null,
@@ -16403,6 +18080,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** input type for incrementing numeric columns in table "wevybe.Human" */
 ["wevybe_Human_inc_input"]: {
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined | null,
 	timezone_offset?: number | undefined | null,
 	together_since?: ResolverInputTypes["bigint"] | undefined | null,
@@ -16417,13 +18095,15 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	email?: string | undefined | null,
 	email_notifications?: boolean | undefined | null,
 	groups?: ResolverInputTypes["wevybe_GroupMember_arr_rel_insert_input"] | undefined | null,
+	has_blocked?: ResolverInputTypes["wevybe_BlockedHuman_arr_rel_insert_input"] | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined | null,
 	invited_by?: ResolverInputTypes["uuid"] | undefined | null,
 	invited_by_human?: ResolverInputTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null,
 	invited_humans?: ResolverInputTypes["wevybe_Human_arr_rel_insert_input"] | undefined | null,
 	keys?: ResolverInputTypes["wevybe_Key_arr_rel_insert_input"] | undefined | null,
-	keysBySpendOn?: ResolverInputTypes["wevybe_Key_arr_rel_insert_input"] | undefined | null,
+	keys_by_spend_on?: ResolverInputTypes["wevybe_Key_arr_rel_insert_input"] | undefined | null,
 	matched_with?: ResolverInputTypes["wevybe_Match_arr_rel_insert_input"] | undefined | null,
 	matched_with_me?: ResolverInputTypes["wevybe_Match_arr_rel_insert_input"] | undefined | null,
 	name?: string | undefined | null,
@@ -16433,6 +18113,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	push_notifications?: boolean | undefined | null,
 	push_p256dh?: string | undefined | null,
 	spotify?: ResolverInputTypes["spotify_Human_obj_rel_insert_input"] | undefined | null,
+	status?: string | undefined | null,
 	stripe_id?: string | undefined | null,
 	timezone_offset?: number | undefined | null,
 	together_member?: boolean | undefined | null,
@@ -16448,6 +18129,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	currency?:boolean | `@${string}`,
 	email?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	invited_by?:boolean | `@${string}`,
 	name?:boolean | `@${string}`,
@@ -16455,6 +18137,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	push_auth?:boolean | `@${string}`,
 	push_endpoint?:boolean | `@${string}`,
 	push_p256dh?:boolean | `@${string}`,
+	status?:boolean | `@${string}`,
 	stripe_id?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -16469,6 +18152,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	currency?: ResolverInputTypes["order_by"] | undefined | null,
 	email?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ResolverInputTypes["order_by"] | undefined | null,
 	invited_by?: ResolverInputTypes["order_by"] | undefined | null,
 	name?: ResolverInputTypes["order_by"] | undefined | null,
@@ -16476,6 +18160,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	push_auth?: ResolverInputTypes["order_by"] | undefined | null,
 	push_endpoint?: ResolverInputTypes["order_by"] | undefined | null,
 	push_p256dh?: ResolverInputTypes["order_by"] | undefined | null,
+	status?: ResolverInputTypes["order_by"] | undefined | null,
 	stripe_id?: ResolverInputTypes["order_by"] | undefined | null,
 	timezone_offset?: ResolverInputTypes["order_by"] | undefined | null,
 	together_since?: ResolverInputTypes["order_by"] | undefined | null,
@@ -16489,6 +18174,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	currency?:boolean | `@${string}`,
 	email?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	invited_by?:boolean | `@${string}`,
 	name?:boolean | `@${string}`,
@@ -16496,6 +18182,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	push_auth?:boolean | `@${string}`,
 	push_endpoint?:boolean | `@${string}`,
 	push_p256dh?:boolean | `@${string}`,
+	status?:boolean | `@${string}`,
 	stripe_id?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -16510,6 +18197,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	currency?: ResolverInputTypes["order_by"] | undefined | null,
 	email?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ResolverInputTypes["order_by"] | undefined | null,
 	invited_by?: ResolverInputTypes["order_by"] | undefined | null,
 	name?: ResolverInputTypes["order_by"] | undefined | null,
@@ -16517,6 +18205,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	push_auth?: ResolverInputTypes["order_by"] | undefined | null,
 	push_endpoint?: ResolverInputTypes["order_by"] | undefined | null,
 	push_p256dh?: ResolverInputTypes["order_by"] | undefined | null,
+	status?: ResolverInputTypes["order_by"] | undefined | null,
 	stripe_id?: ResolverInputTypes["order_by"] | undefined | null,
 	timezone_offset?: ResolverInputTypes["order_by"] | undefined | null,
 	together_since?: ResolverInputTypes["order_by"] | undefined | null,
@@ -16553,13 +18242,14 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	email?: ResolverInputTypes["order_by"] | undefined | null,
 	email_notifications?: ResolverInputTypes["order_by"] | undefined | null,
 	groups_aggregate?: ResolverInputTypes["wevybe_GroupMember_aggregate_order_by"] | undefined | null,
+	has_blocked_aggregate?: ResolverInputTypes["wevybe_BlockedHuman_aggregate_order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
 	invite_code?: ResolverInputTypes["order_by"] | undefined | null,
 	invited_by?: ResolverInputTypes["order_by"] | undefined | null,
 	invited_by_human?: ResolverInputTypes["wevybe_Human_order_by"] | undefined | null,
 	invited_humans_aggregate?: ResolverInputTypes["wevybe_Human_aggregate_order_by"] | undefined | null,
-	keysBySpendOn_aggregate?: ResolverInputTypes["wevybe_Key_aggregate_order_by"] | undefined | null,
 	keys_aggregate?: ResolverInputTypes["wevybe_Key_aggregate_order_by"] | undefined | null,
+	keys_by_spend_on_aggregate?: ResolverInputTypes["wevybe_Key_aggregate_order_by"] | undefined | null,
 	matched_with_aggregate?: ResolverInputTypes["wevybe_Match_aggregate_order_by"] | undefined | null,
 	matched_with_me_aggregate?: ResolverInputTypes["wevybe_Match_aggregate_order_by"] | undefined | null,
 	name?: ResolverInputTypes["order_by"] | undefined | null,
@@ -16569,6 +18259,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	push_notifications?: ResolverInputTypes["order_by"] | undefined | null,
 	push_p256dh?: ResolverInputTypes["order_by"] | undefined | null,
 	spotify?: ResolverInputTypes["spotify_Human_order_by"] | undefined | null,
+	status?: ResolverInputTypes["order_by"] | undefined | null,
 	stripe_id?: ResolverInputTypes["order_by"] | undefined | null,
 	timezone_offset?: ResolverInputTypes["order_by"] | undefined | null,
 	together_member?: ResolverInputTypes["order_by"] | undefined | null,
@@ -16594,6 +18285,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	email?: string | undefined | null,
 	email_notifications?: boolean | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined | null,
 	invited_by?: ResolverInputTypes["uuid"] | undefined | null,
 	name?: string | undefined | null,
@@ -16602,6 +18294,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	push_endpoint?: string | undefined | null,
 	push_notifications?: boolean | undefined | null,
 	push_p256dh?: string | undefined | null,
+	status?: string | undefined | null,
 	stripe_id?: string | undefined | null,
 	timezone_offset?: number | undefined | null,
 	together_member?: boolean | undefined | null,
@@ -16613,6 +18306,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** aggregate stddev on columns */
 ["wevybe_Human_stddev_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -16622,6 +18316,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** order by stddev() on columns of table "wevybe.Human" */
 ["wevybe_Human_stddev_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ResolverInputTypes["order_by"] | undefined | null,
 	timezone_offset?: ResolverInputTypes["order_by"] | undefined | null,
 	together_since?: ResolverInputTypes["order_by"] | undefined | null,
@@ -16630,6 +18325,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** aggregate stddev_pop on columns */
 ["wevybe_Human_stddev_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -16639,6 +18335,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** order by stddev_pop() on columns of table "wevybe.Human" */
 ["wevybe_Human_stddev_pop_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ResolverInputTypes["order_by"] | undefined | null,
 	timezone_offset?: ResolverInputTypes["order_by"] | undefined | null,
 	together_since?: ResolverInputTypes["order_by"] | undefined | null,
@@ -16647,6 +18344,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** aggregate stddev_samp on columns */
 ["wevybe_Human_stddev_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -16656,6 +18354,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** order by stddev_samp() on columns of table "wevybe.Human" */
 ["wevybe_Human_stddev_samp_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ResolverInputTypes["order_by"] | undefined | null,
 	timezone_offset?: ResolverInputTypes["order_by"] | undefined | null,
 	together_since?: ResolverInputTypes["order_by"] | undefined | null,
@@ -16675,6 +18374,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	email?: string | undefined | null,
 	email_notifications?: boolean | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined | null,
 	invited_by?: ResolverInputTypes["uuid"] | undefined | null,
 	name?: string | undefined | null,
@@ -16683,6 +18383,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	push_endpoint?: string | undefined | null,
 	push_notifications?: boolean | undefined | null,
 	push_p256dh?: string | undefined | null,
+	status?: string | undefined | null,
 	stripe_id?: string | undefined | null,
 	timezone_offset?: number | undefined | null,
 	together_member?: boolean | undefined | null,
@@ -16694,6 +18395,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** aggregate sum on columns */
 ["wevybe_Human_sum_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -16703,6 +18405,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** order by sum() on columns of table "wevybe.Human" */
 ["wevybe_Human_sum_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ResolverInputTypes["order_by"] | undefined | null,
 	timezone_offset?: ResolverInputTypes["order_by"] | undefined | null,
 	together_since?: ResolverInputTypes["order_by"] | undefined | null,
@@ -16715,11 +18418,13 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	_inc?: ResolverInputTypes["wevybe_Human_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["wevybe_Human_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["wevybe_Human_bool_exp"]
 };
 	/** aggregate var_pop on columns */
 ["wevybe_Human_var_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -16729,6 +18434,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** order by var_pop() on columns of table "wevybe.Human" */
 ["wevybe_Human_var_pop_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ResolverInputTypes["order_by"] | undefined | null,
 	timezone_offset?: ResolverInputTypes["order_by"] | undefined | null,
 	together_since?: ResolverInputTypes["order_by"] | undefined | null,
@@ -16737,6 +18443,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** aggregate var_samp on columns */
 ["wevybe_Human_var_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -16746,6 +18453,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** order by var_samp() on columns of table "wevybe.Human" */
 ["wevybe_Human_var_samp_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ResolverInputTypes["order_by"] | undefined | null,
 	timezone_offset?: ResolverInputTypes["order_by"] | undefined | null,
 	together_since?: ResolverInputTypes["order_by"] | undefined | null,
@@ -16754,6 +18462,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** aggregate variance on columns */
 ["wevybe_Human_variance_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?:boolean | `@${string}`,
 	timezone_offset?:boolean | `@${string}`,
 	together_since?:boolean | `@${string}`,
@@ -16763,6 +18472,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** order by variance() on columns of table "wevybe.Human" */
 ["wevybe_Human_variance_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ResolverInputTypes["order_by"] | undefined | null,
 	timezone_offset?: ResolverInputTypes["order_by"] | undefined | null,
 	together_since?: ResolverInputTypes["order_by"] | undefined | null,
@@ -16771,8 +18481,11 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Human_select_column"]> | u
 	/** The keys that you can use to sync up with people */
 ["wevybe_Key"]: AliasType<{
 	created_at?:boolean | `@${string}`,
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled?:boolean | `@${string}`,
 	id?:boolean | `@${string}`,
 	invited?:boolean | `@${string}`,
+	muted?:boolean | `@${string}`,
 	/** An object relationship */
 	owner?:ResolverInputTypes["wevybe_Human"],
 	owner_id?:boolean | `@${string}`,
@@ -16864,8 +18577,10 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Key_select_column"]> | und
 	_not?: ResolverInputTypes["wevybe_Key_bool_exp"] | undefined | null,
 	_or?: Array<ResolverInputTypes["wevybe_Key_bool_exp"]> | undefined | null,
 	created_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null,
+	disabled?: ResolverInputTypes["Boolean_comparison_exp"] | undefined | null,
 	id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
 	invited?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
+	muted?: ResolverInputTypes["Boolean_comparison_exp"] | undefined | null,
 	owner?: ResolverInputTypes["wevybe_Human_bool_exp"] | undefined | null,
 	owner_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
 	spent_on?: ResolverInputTypes["wevybe_Human_bool_exp"] | undefined | null,
@@ -16883,8 +18598,11 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Key_select_column"]> | und
 	/** input type for inserting data into table "wevybe.Key" */
 ["wevybe_Key_insert_input"]: {
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled?: boolean | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
 	invited?: ResolverInputTypes["uuid"] | undefined | null,
+	muted?: boolean | undefined | null,
 	owner?: ResolverInputTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null,
 	owner_id?: ResolverInputTypes["uuid"] | undefined | null,
 	spent_on?: ResolverInputTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null,
@@ -16947,8 +18665,10 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Key_select_column"]> | und
 	/** Ordering options when selecting data from "wevybe.Key". */
 ["wevybe_Key_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	disabled?: ResolverInputTypes["order_by"] | undefined | null,
 	id?: ResolverInputTypes["order_by"] | undefined | null,
 	invited?: ResolverInputTypes["order_by"] | undefined | null,
+	muted?: ResolverInputTypes["order_by"] | undefined | null,
 	owner?: ResolverInputTypes["wevybe_Human_order_by"] | undefined | null,
 	owner_id?: ResolverInputTypes["order_by"] | undefined | null,
 	spent_on?: ResolverInputTypes["wevybe_Human_order_by"] | undefined | null,
@@ -16969,8 +18689,11 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Key_select_column"]> | und
 	/** input type for updating data in table "wevybe.Key" */
 ["wevybe_Key_set_input"]: {
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled?: boolean | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
 	invited?: ResolverInputTypes["uuid"] | undefined | null,
+	muted?: boolean | undefined | null,
 	owner_id?: ResolverInputTypes["uuid"] | undefined | null,
 	spent_on_id?: ResolverInputTypes["uuid"] | undefined | null,
 	subscription?: boolean | undefined | null,
@@ -17019,8 +18742,11 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Key_select_column"]> | und
 	/** Initial value of the column from where the streaming should start */
 ["wevybe_Key_stream_cursor_value_input"]: {
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled?: boolean | undefined | null,
 	id?: ResolverInputTypes["uuid"] | undefined | null,
 	invited?: ResolverInputTypes["uuid"] | undefined | null,
+	muted?: boolean | undefined | null,
 	owner_id?: ResolverInputTypes["uuid"] | undefined | null,
 	spent_on_id?: ResolverInputTypes["uuid"] | undefined | null,
 	subscription?: boolean | undefined | null,
@@ -17044,6 +18770,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Key_select_column"]> | und
 	_inc?: ResolverInputTypes["wevybe_Key_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["wevybe_Key_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["wevybe_Key_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -17079,17 +18806,256 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Key_select_column"]> | und
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
-	/** A Match on the WeVybe network */
+	/** A Match on the WeVybe Network  */
 ["wevybe_Match"]: AliasType<{
+	/** Code that was used to create match */
+	code?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	/** An object relationship */
 	creator?:ResolverInputTypes["wevybe_Human"],
 	creator_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
-	receiver_id?:boolean | `@${string}`,
+	hidden?:boolean | `@${string}`,
 	/** An object relationship */
-	reciever?:ResolverInputTypes["wevybe_Human"],
+	receiver?:ResolverInputTypes["wevybe_Human"],
+	receiver_id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** Stores the match codes used to create matches between people, DONT DELETE THESE because then the match goes as well */
+["wevybe_MatchCode"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	code?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** An object relationship */
+	creator?:ResolverInputTypes["wevybe_Human"],
+	creator_id?:boolean | `@${string}`,
+	/** Wether or not this invite should become invalid after being used */
+	forever?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregated selection of "wevybe.MatchCode" */
+["wevybe_MatchCode_aggregate"]: AliasType<{
+	aggregate?:ResolverInputTypes["wevybe_MatchCode_aggregate_fields"],
+	nodes?:ResolverInputTypes["wevybe_MatchCode"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate fields of "wevybe.MatchCode" */
+["wevybe_MatchCode_aggregate_fields"]: AliasType<{
+	avg?:ResolverInputTypes["wevybe_MatchCode_avg_fields"],
+count?: [{	columns?: Array<ResolverInputTypes["wevybe_MatchCode_select_column"]> | undefined | null,	distinct?: boolean | undefined | null},boolean | `@${string}`],
+	max?:ResolverInputTypes["wevybe_MatchCode_max_fields"],
+	min?:ResolverInputTypes["wevybe_MatchCode_min_fields"],
+	stddev?:ResolverInputTypes["wevybe_MatchCode_stddev_fields"],
+	stddev_pop?:ResolverInputTypes["wevybe_MatchCode_stddev_pop_fields"],
+	stddev_samp?:ResolverInputTypes["wevybe_MatchCode_stddev_samp_fields"],
+	sum?:ResolverInputTypes["wevybe_MatchCode_sum_fields"],
+	var_pop?:ResolverInputTypes["wevybe_MatchCode_var_pop_fields"],
+	var_samp?:ResolverInputTypes["wevybe_MatchCode_var_samp_fields"],
+	variance?:ResolverInputTypes["wevybe_MatchCode_variance_fields"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate avg on columns */
+["wevybe_MatchCode_avg_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** Boolean expression to filter rows from the table "wevybe.MatchCode". All fields are combined with a logical 'AND'. */
+["wevybe_MatchCode_bool_exp"]: {
+	_and?: Array<ResolverInputTypes["wevybe_MatchCode_bool_exp"]> | undefined | null,
+	_not?: ResolverInputTypes["wevybe_MatchCode_bool_exp"] | undefined | null,
+	_or?: Array<ResolverInputTypes["wevybe_MatchCode_bool_exp"]> | undefined | null,
+	clicks?: ResolverInputTypes["Int_comparison_exp"] | undefined | null,
+	code?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
+	created_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null,
+	creator?: ResolverInputTypes["wevybe_Human_bool_exp"] | undefined | null,
+	creator_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
+	forever?: ResolverInputTypes["Boolean_comparison_exp"] | undefined | null,
+	used_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null
+};
+	/** unique or primary key constraints on table "wevybe.MatchCode" */
+["wevybe_MatchCode_constraint"]:wevybe_MatchCode_constraint;
+	/** input type for incrementing numeric columns in table "wevybe.MatchCode" */
+["wevybe_MatchCode_inc_input"]: {
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined | null,
+	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ResolverInputTypes["bigint"] | undefined | null
+};
+	/** input type for inserting data into table "wevybe.MatchCode" */
+["wevybe_MatchCode_insert_input"]: {
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined | null,
+	code?: string | undefined | null,
+	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	creator?: ResolverInputTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null,
+	creator_id?: ResolverInputTypes["uuid"] | undefined | null,
+	/** Wether or not this invite should become invalid after being used */
+	forever?: boolean | undefined | null,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ResolverInputTypes["bigint"] | undefined | null
+};
+	/** aggregate max on columns */
+["wevybe_MatchCode_max_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	code?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	creator_id?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate min on columns */
+["wevybe_MatchCode_min_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	code?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	creator_id?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** response of any mutation on the table "wevybe.MatchCode" */
+["wevybe_MatchCode_mutation_response"]: AliasType<{
+	/** number of rows affected by the mutation */
+	affected_rows?:boolean | `@${string}`,
+	/** data from the rows affected by the mutation */
+	returning?:ResolverInputTypes["wevybe_MatchCode"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** on_conflict condition type for table "wevybe.MatchCode" */
+["wevybe_MatchCode_on_conflict"]: {
+	constraint: ResolverInputTypes["wevybe_MatchCode_constraint"],
+	update_columns: Array<ResolverInputTypes["wevybe_MatchCode_update_column"]>,
+	where?: ResolverInputTypes["wevybe_MatchCode_bool_exp"] | undefined | null
+};
+	/** Ordering options when selecting data from "wevybe.MatchCode". */
+["wevybe_MatchCode_order_by"]: {
+	clicks?: ResolverInputTypes["order_by"] | undefined | null,
+	code?: ResolverInputTypes["order_by"] | undefined | null,
+	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	creator?: ResolverInputTypes["wevybe_Human_order_by"] | undefined | null,
+	creator_id?: ResolverInputTypes["order_by"] | undefined | null,
+	forever?: ResolverInputTypes["order_by"] | undefined | null,
+	used_at?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** primary key columns input for table: wevybe.MatchCode */
+["wevybe_MatchCode_pk_columns_input"]: {
+	code: string
+};
+	/** select columns of table "wevybe.MatchCode" */
+["wevybe_MatchCode_select_column"]:wevybe_MatchCode_select_column;
+	/** input type for updating data in table "wevybe.MatchCode" */
+["wevybe_MatchCode_set_input"]: {
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined | null,
+	code?: string | undefined | null,
+	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	creator_id?: ResolverInputTypes["uuid"] | undefined | null,
+	/** Wether or not this invite should become invalid after being used */
+	forever?: boolean | undefined | null,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ResolverInputTypes["bigint"] | undefined | null
+};
+	/** aggregate stddev on columns */
+["wevybe_MatchCode_stddev_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate stddev_pop on columns */
+["wevybe_MatchCode_stddev_pop_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate stddev_samp on columns */
+["wevybe_MatchCode_stddev_samp_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** Streaming cursor of the table "wevybe_MatchCode" */
+["wevybe_MatchCode_stream_cursor_input"]: {
+	/** Stream column input with initial value */
+	initial_value: ResolverInputTypes["wevybe_MatchCode_stream_cursor_value_input"],
+	/** cursor ordering */
+	ordering?: ResolverInputTypes["cursor_ordering"] | undefined | null
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_MatchCode_stream_cursor_value_input"]: {
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined | null,
+	code?: string | undefined | null,
+	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	creator_id?: ResolverInputTypes["uuid"] | undefined | null,
+	/** Wether or not this invite should become invalid after being used */
+	forever?: boolean | undefined | null,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ResolverInputTypes["bigint"] | undefined | null
+};
+	/** aggregate sum on columns */
+["wevybe_MatchCode_sum_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** update columns of table "wevybe.MatchCode" */
+["wevybe_MatchCode_update_column"]:wevybe_MatchCode_update_column;
+	["wevybe_MatchCode_updates"]: {
+	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ResolverInputTypes["wevybe_MatchCode_inc_input"] | undefined | null,
+	/** sets the columns of the filtered rows to the given values */
+	_set?: ResolverInputTypes["wevybe_MatchCode_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
+	where: ResolverInputTypes["wevybe_MatchCode_bool_exp"]
+};
+	/** aggregate var_pop on columns */
+["wevybe_MatchCode_var_pop_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate var_samp on columns */
+["wevybe_MatchCode_var_samp_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate variance on columns */
+["wevybe_MatchCode_variance_fields"]: AliasType<{
+	/** Number of times this invite match code has been used */
+	clicks?:boolean | `@${string}`,
+	created_at?:boolean | `@${string}`,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** aggregated selection of "wevybe.Match" */
@@ -17099,7 +19065,21 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Key_select_column"]> | und
 		__typename?: boolean | `@${string}`
 }>;
 	["wevybe_Match_aggregate_bool_exp"]: {
+	bool_and?: ResolverInputTypes["wevybe_Match_aggregate_bool_exp_bool_and"] | undefined | null,
+	bool_or?: ResolverInputTypes["wevybe_Match_aggregate_bool_exp_bool_or"] | undefined | null,
 	count?: ResolverInputTypes["wevybe_Match_aggregate_bool_exp_count"] | undefined | null
+};
+	["wevybe_Match_aggregate_bool_exp_bool_and"]: {
+	arguments: ResolverInputTypes["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns"],
+	distinct?: boolean | undefined | null,
+	filter?: ResolverInputTypes["wevybe_Match_bool_exp"] | undefined | null,
+	predicate: ResolverInputTypes["Boolean_comparison_exp"]
+};
+	["wevybe_Match_aggregate_bool_exp_bool_or"]: {
+	arguments: ResolverInputTypes["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns"],
+	distinct?: boolean | undefined | null,
+	filter?: ResolverInputTypes["wevybe_Match_bool_exp"] | undefined | null,
+	predicate: ResolverInputTypes["Boolean_comparison_exp"]
 };
 	["wevybe_Match_aggregate_bool_exp_count"]: {
 	arguments?: Array<ResolverInputTypes["wevybe_Match_select_column"]> | undefined | null,
@@ -17145,14 +19125,12 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Match_select_column"]> | u
 	/** aggregate avg on columns */
 ["wevybe_Match_avg_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by avg() on columns of table "wevybe.Match" */
 ["wevybe_Match_avg_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** Boolean expression to filter rows from the table "wevybe.Match". All fields are combined with a logical 'AND'. */
@@ -17160,12 +19138,13 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Match_select_column"]> | u
 	_and?: Array<ResolverInputTypes["wevybe_Match_bool_exp"]> | undefined | null,
 	_not?: ResolverInputTypes["wevybe_Match_bool_exp"] | undefined | null,
 	_or?: Array<ResolverInputTypes["wevybe_Match_bool_exp"]> | undefined | null,
+	code?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
 	created_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null,
 	creator?: ResolverInputTypes["wevybe_Human_bool_exp"] | undefined | null,
 	creator_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
-	id?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null,
+	hidden?: ResolverInputTypes["Boolean_comparison_exp"] | undefined | null,
+	receiver?: ResolverInputTypes["wevybe_Human_bool_exp"] | undefined | null,
 	receiver_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
-	reciever?: ResolverInputTypes["wevybe_Human_bool_exp"] | undefined | null,
 	updated_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null
 };
 	/** unique or primary key constraints on table "wevybe.Match" */
@@ -17173,50 +19152,55 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Match_select_column"]> | u
 	/** input type for incrementing numeric columns in table "wevybe.Match" */
 ["wevybe_Match_inc_input"]: {
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
-	id?: ResolverInputTypes["bigint"] | undefined | null,
 	updated_at?: ResolverInputTypes["bigint"] | undefined | null
 };
 	/** input type for inserting data into table "wevybe.Match" */
 ["wevybe_Match_insert_input"]: {
+	/** Code that was used to create match */
+	code?: string | undefined | null,
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	creator?: ResolverInputTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null,
 	creator_id?: ResolverInputTypes["uuid"] | undefined | null,
-	id?: ResolverInputTypes["bigint"] | undefined | null,
+	hidden?: boolean | undefined | null,
+	receiver?: ResolverInputTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null,
 	receiver_id?: ResolverInputTypes["uuid"] | undefined | null,
-	reciever?: ResolverInputTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null,
 	updated_at?: ResolverInputTypes["bigint"] | undefined | null
 };
 	/** aggregate max on columns */
 ["wevybe_Match_max_fields"]: AliasType<{
+	/** Code that was used to create match */
+	code?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	creator_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	receiver_id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by max() on columns of table "wevybe.Match" */
 ["wevybe_Match_max_order_by"]: {
+	/** Code that was used to create match */
+	code?: ResolverInputTypes["order_by"] | undefined | null,
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	creator_id?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null,
 	receiver_id?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate min on columns */
 ["wevybe_Match_min_fields"]: AliasType<{
+	/** Code that was used to create match */
+	code?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
 	creator_id?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	receiver_id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by min() on columns of table "wevybe.Match" */
 ["wevybe_Match_min_order_by"]: {
+	/** Code that was used to create match */
+	code?: ResolverInputTypes["order_by"] | undefined | null,
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	creator_id?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null,
 	receiver_id?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
@@ -17236,65 +19220,67 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Match_select_column"]> | u
 };
 	/** Ordering options when selecting data from "wevybe.Match". */
 ["wevybe_Match_order_by"]: {
+	code?: ResolverInputTypes["order_by"] | undefined | null,
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
 	creator?: ResolverInputTypes["wevybe_Human_order_by"] | undefined | null,
 	creator_id?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null,
+	hidden?: ResolverInputTypes["order_by"] | undefined | null,
+	receiver?: ResolverInputTypes["wevybe_Human_order_by"] | undefined | null,
 	receiver_id?: ResolverInputTypes["order_by"] | undefined | null,
-	reciever?: ResolverInputTypes["wevybe_Human_order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** primary key columns input for table: wevybe.Match */
 ["wevybe_Match_pk_columns_input"]: {
-	id: ResolverInputTypes["bigint"]
+	creator_id: ResolverInputTypes["uuid"],
+	receiver_id: ResolverInputTypes["uuid"]
 };
 	/** select columns of table "wevybe.Match" */
 ["wevybe_Match_select_column"]:wevybe_Match_select_column;
+	/** select "wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns" columns of table "wevybe.Match" */
+["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns"]:wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns;
+	/** select "wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns" columns of table "wevybe.Match" */
+["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns"]:wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns;
 	/** input type for updating data in table "wevybe.Match" */
 ["wevybe_Match_set_input"]: {
+	/** Code that was used to create match */
+	code?: string | undefined | null,
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	creator_id?: ResolverInputTypes["uuid"] | undefined | null,
-	id?: ResolverInputTypes["bigint"] | undefined | null,
+	hidden?: boolean | undefined | null,
 	receiver_id?: ResolverInputTypes["uuid"] | undefined | null,
 	updated_at?: ResolverInputTypes["bigint"] | undefined | null
 };
 	/** aggregate stddev on columns */
 ["wevybe_Match_stddev_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev() on columns of table "wevybe.Match" */
 ["wevybe_Match_stddev_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate stddev_pop on columns */
 ["wevybe_Match_stddev_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev_pop() on columns of table "wevybe.Match" */
 ["wevybe_Match_stddev_pop_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate stddev_samp on columns */
 ["wevybe_Match_stddev_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by stddev_samp() on columns of table "wevybe.Match" */
 ["wevybe_Match_stddev_samp_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** Streaming cursor of the table "wevybe_Match" */
@@ -17306,23 +19292,23 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Match_select_column"]> | u
 };
 	/** Initial value of the column from where the streaming should start */
 ["wevybe_Match_stream_cursor_value_input"]: {
+	/** Code that was used to create match */
+	code?: string | undefined | null,
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
 	creator_id?: ResolverInputTypes["uuid"] | undefined | null,
-	id?: ResolverInputTypes["bigint"] | undefined | null,
+	hidden?: boolean | undefined | null,
 	receiver_id?: ResolverInputTypes["uuid"] | undefined | null,
 	updated_at?: ResolverInputTypes["bigint"] | undefined | null
 };
 	/** aggregate sum on columns */
 ["wevybe_Match_sum_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by sum() on columns of table "wevybe.Match" */
 ["wevybe_Match_sum_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** update columns of table "wevybe.Match" */
@@ -17332,46 +19318,159 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Match_select_column"]> | u
 	_inc?: ResolverInputTypes["wevybe_Match_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["wevybe_Match_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["wevybe_Match_bool_exp"]
 };
 	/** aggregate var_pop on columns */
 ["wevybe_Match_var_pop_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by var_pop() on columns of table "wevybe.Match" */
 ["wevybe_Match_var_pop_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate var_samp on columns */
 ["wevybe_Match_var_samp_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by var_samp() on columns of table "wevybe.Match" */
 ["wevybe_Match_var_samp_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
 };
 	/** aggregate variance on columns */
 ["wevybe_Match_variance_fields"]: AliasType<{
 	created_at?:boolean | `@${string}`,
-	id?:boolean | `@${string}`,
 	updated_at?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	/** order by variance() on columns of table "wevybe.Match" */
 ["wevybe_Match_variance_order_by"]: {
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
-	id?: ResolverInputTypes["order_by"] | undefined | null,
 	updated_at?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** Devices we can send push notifications to */
+["wevybe_PushDevice"]: AliasType<{
+	auth?:boolean | `@${string}`,
+	endpoint?:boolean | `@${string}`,
+	owner_id?:boolean | `@${string}`,
+	p256ph?:boolean | `@${string}`,
+	subbed?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregated selection of "wevybe.PushDevice" */
+["wevybe_PushDevice_aggregate"]: AliasType<{
+	aggregate?:ResolverInputTypes["wevybe_PushDevice_aggregate_fields"],
+	nodes?:ResolverInputTypes["wevybe_PushDevice"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate fields of "wevybe.PushDevice" */
+["wevybe_PushDevice_aggregate_fields"]: AliasType<{
+count?: [{	columns?: Array<ResolverInputTypes["wevybe_PushDevice_select_column"]> | undefined | null,	distinct?: boolean | undefined | null},boolean | `@${string}`],
+	max?:ResolverInputTypes["wevybe_PushDevice_max_fields"],
+	min?:ResolverInputTypes["wevybe_PushDevice_min_fields"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** Boolean expression to filter rows from the table "wevybe.PushDevice". All fields are combined with a logical 'AND'. */
+["wevybe_PushDevice_bool_exp"]: {
+	_and?: Array<ResolverInputTypes["wevybe_PushDevice_bool_exp"]> | undefined | null,
+	_not?: ResolverInputTypes["wevybe_PushDevice_bool_exp"] | undefined | null,
+	_or?: Array<ResolverInputTypes["wevybe_PushDevice_bool_exp"]> | undefined | null,
+	auth?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
+	endpoint?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
+	owner_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
+	p256ph?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
+	subbed?: ResolverInputTypes["Boolean_comparison_exp"] | undefined | null
+};
+	/** unique or primary key constraints on table "wevybe.PushDevice" */
+["wevybe_PushDevice_constraint"]:wevybe_PushDevice_constraint;
+	/** input type for inserting data into table "wevybe.PushDevice" */
+["wevybe_PushDevice_insert_input"]: {
+	auth?: string | undefined | null,
+	endpoint?: string | undefined | null,
+	owner_id?: ResolverInputTypes["uuid"] | undefined | null,
+	p256ph?: string | undefined | null,
+	subbed?: boolean | undefined | null
+};
+	/** aggregate max on columns */
+["wevybe_PushDevice_max_fields"]: AliasType<{
+	auth?:boolean | `@${string}`,
+	endpoint?:boolean | `@${string}`,
+	owner_id?:boolean | `@${string}`,
+	p256ph?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** aggregate min on columns */
+["wevybe_PushDevice_min_fields"]: AliasType<{
+	auth?:boolean | `@${string}`,
+	endpoint?:boolean | `@${string}`,
+	owner_id?:boolean | `@${string}`,
+	p256ph?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
+	/** response of any mutation on the table "wevybe.PushDevice" */
+["wevybe_PushDevice_mutation_response"]: AliasType<{
+	/** number of rows affected by the mutation */
+	affected_rows?:boolean | `@${string}`,
+	/** data from the rows affected by the mutation */
+	returning?:ResolverInputTypes["wevybe_PushDevice"],
+		__typename?: boolean | `@${string}`
+}>;
+	/** on_conflict condition type for table "wevybe.PushDevice" */
+["wevybe_PushDevice_on_conflict"]: {
+	constraint: ResolverInputTypes["wevybe_PushDevice_constraint"],
+	update_columns: Array<ResolverInputTypes["wevybe_PushDevice_update_column"]>,
+	where?: ResolverInputTypes["wevybe_PushDevice_bool_exp"] | undefined | null
+};
+	/** Ordering options when selecting data from "wevybe.PushDevice". */
+["wevybe_PushDevice_order_by"]: {
+	auth?: ResolverInputTypes["order_by"] | undefined | null,
+	endpoint?: ResolverInputTypes["order_by"] | undefined | null,
+	owner_id?: ResolverInputTypes["order_by"] | undefined | null,
+	p256ph?: ResolverInputTypes["order_by"] | undefined | null,
+	subbed?: ResolverInputTypes["order_by"] | undefined | null
+};
+	/** primary key columns input for table: wevybe.PushDevice */
+["wevybe_PushDevice_pk_columns_input"]: {
+	auth: string
+};
+	/** select columns of table "wevybe.PushDevice" */
+["wevybe_PushDevice_select_column"]:wevybe_PushDevice_select_column;
+	/** input type for updating data in table "wevybe.PushDevice" */
+["wevybe_PushDevice_set_input"]: {
+	auth?: string | undefined | null,
+	endpoint?: string | undefined | null,
+	owner_id?: ResolverInputTypes["uuid"] | undefined | null,
+	p256ph?: string | undefined | null,
+	subbed?: boolean | undefined | null
+};
+	/** Streaming cursor of the table "wevybe_PushDevice" */
+["wevybe_PushDevice_stream_cursor_input"]: {
+	/** Stream column input with initial value */
+	initial_value: ResolverInputTypes["wevybe_PushDevice_stream_cursor_value_input"],
+	/** cursor ordering */
+	ordering?: ResolverInputTypes["cursor_ordering"] | undefined | null
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_PushDevice_stream_cursor_value_input"]: {
+	auth?: string | undefined | null,
+	endpoint?: string | undefined | null,
+	owner_id?: ResolverInputTypes["uuid"] | undefined | null,
+	p256ph?: string | undefined | null,
+	subbed?: boolean | undefined | null
+};
+	/** update columns of table "wevybe.PushDevice" */
+["wevybe_PushDevice_update_column"]:wevybe_PushDevice_update_column;
+	["wevybe_PushDevice_updates"]: {
+	/** sets the columns of the filtered rows to the given values */
+	_set?: ResolverInputTypes["wevybe_PushDevice_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
+	where: ResolverInputTypes["wevybe_PushDevice_bool_exp"]
 };
 	/** All possible streaming services that are supported */
 ["wevybe_ServiceName"]: AliasType<{
@@ -17458,6 +19557,7 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_ServiceName_select_column"
 	["wevybe_ServiceName_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["wevybe_ServiceName_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["wevybe_ServiceName_bool_exp"]
 };
 	/** Single value store */
@@ -17553,14 +19653,15 @@ count?: [{	columns?: Array<ResolverInputTypes["wevybe_Vars_select_column"]> | un
 	["wevybe_Vars_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["wevybe_Vars_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["wevybe_Vars_bool_exp"]
 };
 	/** Youtube Human */
 ["youtube_Human"]: AliasType<{
-	/** An object relationship */
-	Owner?:ResolverInputTypes["wevybe_Human"],
 	access_token?:boolean | `@${string}`,
 	created_at?:boolean | `@${string}`,
+	/** An object relationship */
+	dontusethis?:ResolverInputTypes["wevybe_Human"],
 	expires_at?:boolean | `@${string}`,
 	/** An object relationship */
 	owner?:ResolverInputTypes["wevybe_Human"],
@@ -17603,12 +19704,12 @@ count?: [{	columns?: Array<ResolverInputTypes["youtube_Human_select_column"]> | 
 }>;
 	/** Boolean expression to filter rows from the table "youtube.Human". All fields are combined with a logical 'AND'. */
 ["youtube_Human_bool_exp"]: {
-	Owner?: ResolverInputTypes["wevybe_Human_bool_exp"] | undefined | null,
 	_and?: Array<ResolverInputTypes["youtube_Human_bool_exp"]> | undefined | null,
 	_not?: ResolverInputTypes["youtube_Human_bool_exp"] | undefined | null,
 	_or?: Array<ResolverInputTypes["youtube_Human_bool_exp"]> | undefined | null,
 	access_token?: ResolverInputTypes["String_comparison_exp"] | undefined | null,
 	created_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null,
+	dontusethis?: ResolverInputTypes["wevybe_Human_bool_exp"] | undefined | null,
 	expires_at?: ResolverInputTypes["bigint_comparison_exp"] | undefined | null,
 	owner?: ResolverInputTypes["wevybe_Human_bool_exp"] | undefined | null,
 	owner_id?: ResolverInputTypes["uuid_comparison_exp"] | undefined | null,
@@ -17629,9 +19730,9 @@ count?: [{	columns?: Array<ResolverInputTypes["youtube_Human_select_column"]> | 
 };
 	/** input type for inserting data into table "youtube.Human" */
 ["youtube_Human_insert_input"]: {
-	Owner?: ResolverInputTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null,
 	access_token?: string | undefined | null,
 	created_at?: ResolverInputTypes["bigint"] | undefined | null,
+	dontusethis?: ResolverInputTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null,
 	expires_at?: ResolverInputTypes["bigint"] | undefined | null,
 	owner?: ResolverInputTypes["wevybe_Human_obj_rel_insert_input"] | undefined | null,
 	owner_id?: ResolverInputTypes["uuid"] | undefined | null,
@@ -17692,9 +19793,9 @@ count?: [{	columns?: Array<ResolverInputTypes["youtube_Human_select_column"]> | 
 };
 	/** Ordering options when selecting data from "youtube.Human". */
 ["youtube_Human_order_by"]: {
-	Owner?: ResolverInputTypes["wevybe_Human_order_by"] | undefined | null,
 	access_token?: ResolverInputTypes["order_by"] | undefined | null,
 	created_at?: ResolverInputTypes["order_by"] | undefined | null,
+	dontusethis?: ResolverInputTypes["wevybe_Human_order_by"] | undefined | null,
 	expires_at?: ResolverInputTypes["order_by"] | undefined | null,
 	owner?: ResolverInputTypes["wevybe_Human_order_by"] | undefined | null,
 	owner_id?: ResolverInputTypes["order_by"] | undefined | null,
@@ -17779,6 +19880,7 @@ count?: [{	columns?: Array<ResolverInputTypes["youtube_Human_select_column"]> | 
 	_inc?: ResolverInputTypes["youtube_Human_inc_input"] | undefined | null,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ResolverInputTypes["youtube_Human_set_input"] | undefined | null,
+	/** filter the rows which have to be updated */
 	where: ResolverInputTypes["youtube_Human_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -17817,6 +19919,25 @@ export type ModelTypes = {
 	_neq?: boolean | undefined,
 	_nin?: Array<boolean> | undefined
 };
+	["EstablishDuomatchMessage"]:EstablishDuomatchMessage;
+	["EstablishDuomatchOutput"]: {
+		human?: ModelTypes["wevybe_Human"] | undefined,
+	message: ModelTypes["EstablishDuomatchMessage"],
+	success: boolean,
+	their_human_id?: ModelTypes["uuid"] | undefined
+};
+	["FarewellOutput"]: {
+		message: string,
+	success: boolean
+};
+	["IncreaseSpotifyScopesOutput"]: {
+		access_token?: string | undefined,
+	expires_at?: number | undefined,
+	message?: string | undefined,
+	scope?: string | undefined,
+	success: boolean,
+	token_type?: string | undefined
+};
 	/** Boolean expression to compare columns of type "Int". All fields are combined with logical 'AND'. */
 ["Int_comparison_exp"]: {
 	_eq?: number | undefined,
@@ -17828,6 +19949,18 @@ export type ModelTypes = {
 	_lte?: number | undefined,
 	_neq?: number | undefined,
 	_nin?: Array<number> | undefined
+};
+	["LinkSpotifyOutput"]: {
+		access_token?: string | undefined,
+	country?: string | undefined,
+	display_name?: string | undefined,
+	expires_at?: number | undefined,
+	message?: string | undefined,
+	product?: string | undefined,
+	scope?: string | undefined,
+	streaming_id?: string | undefined,
+	success: boolean,
+	token_type?: string | undefined
 };
 	["OAuthOutput"]: {
 		access_token: string,
@@ -17847,15 +19980,14 @@ export type ModelTypes = {
 };
 	["OnboardOutput"]: {
 		WeVybeId?: ModelTypes["uuid"] | undefined,
+	expires_at?: number | undefined,
 	human?: ModelTypes["wevybe_Human"] | undefined,
 	message?: string | undefined,
 	success: boolean,
-	/** jwe_token is an encrypted jwt token with a phone it sends back a valid jwt token with the wevybe human id */
 	token?: string | undefined
 };
 	["SendVerifyCodeOutput"]: {
-		code?: string | undefined,
-	message?: string | undefined,
+		message?: string | undefined,
 	success: boolean
 };
 	["SpendKeyOutput"]: {
@@ -17895,6 +20027,12 @@ export type ModelTypes = {
 	_regex?: string | undefined,
 	/** does the column match the given SQL regular expression */
 	_similar?: string | undefined
+};
+	["WeVybeTokenRefreshOutput"]: {
+		expires_at?: number | undefined,
+	message?: string | undefined,
+	success: boolean,
+	token?: string | undefined
 };
 	/** Accessory table for bigheads */
 ["bighead_Accessory"]: {
@@ -17981,6 +20119,7 @@ export type ModelTypes = {
 	["bighead_Accessory_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_Accessory_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_Accessory_bool_exp"]
 };
 	/** The table of BigHeads */
@@ -18194,6 +20333,7 @@ export type ModelTypes = {
 	["bighead_BigHead_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_BigHead_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_BigHead_bool_exp"]
 };
 	/** columns and relationships of "bighead.Body" */
@@ -18281,6 +20421,7 @@ export type ModelTypes = {
 	["bighead_Body_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_Body_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_Body_bool_exp"]
 };
 	/** columns and relationships of "bighead.Clothing" */
@@ -18372,6 +20513,7 @@ export type ModelTypes = {
 	["bighead_ClothingColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_ClothingColor_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_ClothingColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Clothing" */
@@ -18455,6 +20597,7 @@ export type ModelTypes = {
 	["bighead_Clothing_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_Clothing_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_Clothing_bool_exp"]
 };
 	/** columns and relationships of "bighead.Eyebrows" */
@@ -18542,6 +20685,7 @@ export type ModelTypes = {
 	["bighead_Eyebrows_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_Eyebrows_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_Eyebrows_bool_exp"]
 };
 	/** columns and relationships of "bighead.Eyes" */
@@ -18629,6 +20773,7 @@ export type ModelTypes = {
 	["bighead_Eyes_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_Eyes_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_Eyes_bool_exp"]
 };
 	/** columns and relationships of "bighead.Facialhair" */
@@ -18720,6 +20865,7 @@ export type ModelTypes = {
 	["bighead_FacialhairColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_FacialhairColor_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_FacialhairColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Facialhair" */
@@ -18803,6 +20949,7 @@ export type ModelTypes = {
 	["bighead_Facialhair_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_Facialhair_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_Facialhair_bool_exp"]
 };
 	/** columns and relationships of "bighead.Graphic" */
@@ -18890,6 +21037,7 @@ export type ModelTypes = {
 	["bighead_Graphic_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_Graphic_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_Graphic_bool_exp"]
 };
 	/** columns and relationships of "bighead.Hair" */
@@ -18972,6 +21120,7 @@ export type ModelTypes = {
 	["bighead_HairColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_HairColor_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_HairColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Hair" */
@@ -19055,6 +21204,7 @@ export type ModelTypes = {
 	["bighead_Hair_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_Hair_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_Hair_bool_exp"]
 };
 	/** columns and relationships of "bighead.Hat" */
@@ -19146,6 +21296,7 @@ export type ModelTypes = {
 	["bighead_HatColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_HatColor_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_HatColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Hat" */
@@ -19229,6 +21380,7 @@ export type ModelTypes = {
 	["bighead_Hat_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_Hat_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_Hat_bool_exp"]
 };
 	/** columns and relationships of "bighead.Lashes" */
@@ -19316,6 +21468,7 @@ export type ModelTypes = {
 	["bighead_Lashes_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_Lashes_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_Lashes_bool_exp"]
 };
 	/** columns and relationships of "bighead.LipColor" */
@@ -19403,6 +21556,7 @@ export type ModelTypes = {
 	["bighead_LipColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_LipColor_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_LipColor_bool_exp"]
 };
 	/** columns and relationships of "bighead.Mouth" */
@@ -19490,6 +21644,7 @@ export type ModelTypes = {
 	["bighead_Mouth_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_Mouth_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_Mouth_bool_exp"]
 };
 	/** columns and relationships of "bighead.Shape" */
@@ -19581,6 +21736,7 @@ export type ModelTypes = {
 	["bighead_ShapeColor_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_ShapeColor_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_ShapeColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Shape" */
@@ -19664,6 +21820,7 @@ export type ModelTypes = {
 	["bighead_Shape_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_Shape_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_Shape_bool_exp"]
 };
 	/** You can't exstend this one */
@@ -19751,6 +21908,7 @@ export type ModelTypes = {
 	["bighead_Skintone_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["bighead_Skintone_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["bighead_Skintone_bool_exp"]
 };
 	["bigint"]:any;
@@ -20049,6 +22207,7 @@ export type ModelTypes = {
 	_inc?: ModelTypes["leaveamessage_AuthLinks_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["leaveamessage_AuthLinks_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["leaveamessage_AuthLinks_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -20253,6 +22412,7 @@ export type ModelTypes = {
 	_inc?: ModelTypes["leaveamessage_Human_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["leaveamessage_Human_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["leaveamessage_Human_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -20271,6 +22431,8 @@ export type ModelTypes = {
 ["leaveamessage_Message"]: {
 		/** An object relationship */
 	Human: ModelTypes["leaveamessage_Human"],
+	/** An object relationship */
+	Receiver?: ModelTypes["leaveamessage_Human"] | undefined,
 	author_id: ModelTypes["uuid"],
 	created_at: ModelTypes["bigint"],
 	expires_at?: ModelTypes["bigint"] | undefined,
@@ -20342,6 +22504,7 @@ export type ModelTypes = {
 	/** Boolean expression to filter rows from the table "leaveamessage.Message". All fields are combined with a logical 'AND'. */
 ["leaveamessage_Message_bool_exp"]: {
 	Human?: ModelTypes["leaveamessage_Human_bool_exp"] | undefined,
+	Receiver?: ModelTypes["leaveamessage_Human_bool_exp"] | undefined,
 	_and?: Array<ModelTypes["leaveamessage_Message_bool_exp"]> | undefined,
 	_not?: ModelTypes["leaveamessage_Message_bool_exp"] | undefined,
 	_or?: Array<ModelTypes["leaveamessage_Message_bool_exp"]> | undefined,
@@ -20363,6 +22526,7 @@ export type ModelTypes = {
 	/** input type for inserting data into table "leaveamessage.Message" */
 ["leaveamessage_Message_insert_input"]: {
 	Human?: ModelTypes["leaveamessage_Human_obj_rel_insert_input"] | undefined,
+	Receiver?: ModelTypes["leaveamessage_Human_obj_rel_insert_input"] | undefined,
 	author_id?: ModelTypes["uuid"] | undefined,
 	created_at?: ModelTypes["bigint"] | undefined,
 	expires_at?: ModelTypes["bigint"] | undefined,
@@ -20433,6 +22597,7 @@ export type ModelTypes = {
 	/** Ordering options when selecting data from "leaveamessage.Message". */
 ["leaveamessage_Message_order_by"]: {
 	Human?: ModelTypes["leaveamessage_Human_order_by"] | undefined,
+	Receiver?: ModelTypes["leaveamessage_Human_order_by"] | undefined,
 	author_id?: ModelTypes["order_by"] | undefined,
 	created_at?: ModelTypes["order_by"] | undefined,
 	expires_at?: ModelTypes["order_by"] | undefined,
@@ -20524,6 +22689,7 @@ export type ModelTypes = {
 	_inc?: ModelTypes["leaveamessage_Message_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["leaveamessage_Message_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["leaveamessage_Message_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -20558,7 +22724,9 @@ export type ModelTypes = {
 };
 	/** mutation root */
 ["mutation_root"]: {
-		/** delete data from the table: "bighead.Accessory" */
+		/** Claim to be invited by another human (who joined before you) */
+	claim_tobe_invited?: ModelTypes["inviteOutput"] | undefined,
+	/** delete data from the table: "bighead.Accessory" */
 	delete_bighead_Accessory?: ModelTypes["bighead_Accessory_mutation_response"] | undefined,
 	/** delete single row from the table: "bighead.Accessory" */
 	delete_bighead_Accessory_by_pk?: ModelTypes["bighead_Accessory"] | undefined,
@@ -20664,14 +22832,20 @@ export type ModelTypes = {
 	delete_spotify_Human_by_pk?: ModelTypes["spotify_Human"] | undefined,
 	/** delete data from the table: "spotify.Like" */
 	delete_spotify_Like?: ModelTypes["spotify_Like_mutation_response"] | undefined,
+	/** delete single row from the table: "spotify.Like" */
+	delete_spotify_Like_by_pk?: ModelTypes["spotify_Like"] | undefined,
 	/** delete data from the table: "spotify.MatchPlaylist" */
 	delete_spotify_MatchPlaylist?: ModelTypes["spotify_MatchPlaylist_mutation_response"] | undefined,
 	/** delete single row from the table: "spotify.MatchPlaylist" */
 	delete_spotify_MatchPlaylist_by_pk?: ModelTypes["spotify_MatchPlaylist"] | undefined,
-	/** delete data from the table: "spotify.likes" */
-	delete_spotify_likes?: ModelTypes["spotify_likes_mutation_response"] | undefined,
-	/** delete single row from the table: "spotify.likes" */
-	delete_spotify_likes_by_pk?: ModelTypes["spotify_likes"] | undefined,
+	/** delete data from the table: "wevybe.BlockedHuman" */
+	delete_wevybe_BlockedHuman?: ModelTypes["wevybe_BlockedHuman_mutation_response"] | undefined,
+	/** delete single row from the table: "wevybe.BlockedHuman" */
+	delete_wevybe_BlockedHuman_by_pk?: ModelTypes["wevybe_BlockedHuman"] | undefined,
+	/** delete data from the table: "wevybe.FarewelledHuman" */
+	delete_wevybe_FarewelledHuman?: ModelTypes["wevybe_FarewelledHuman_mutation_response"] | undefined,
+	/** delete single row from the table: "wevybe.FarewelledHuman" */
+	delete_wevybe_FarewelledHuman_by_pk?: ModelTypes["wevybe_FarewelledHuman"] | undefined,
 	/** delete data from the table: "wevybe.Group" */
 	delete_wevybe_Group?: ModelTypes["wevybe_Group_mutation_response"] | undefined,
 	/** delete data from the table: "wevybe.GroupMember" */
@@ -20694,8 +22868,16 @@ export type ModelTypes = {
 	delete_wevybe_Key_by_pk?: ModelTypes["wevybe_Key"] | undefined,
 	/** delete data from the table: "wevybe.Match" */
 	delete_wevybe_Match?: ModelTypes["wevybe_Match_mutation_response"] | undefined,
+	/** delete data from the table: "wevybe.MatchCode" */
+	delete_wevybe_MatchCode?: ModelTypes["wevybe_MatchCode_mutation_response"] | undefined,
+	/** delete single row from the table: "wevybe.MatchCode" */
+	delete_wevybe_MatchCode_by_pk?: ModelTypes["wevybe_MatchCode"] | undefined,
 	/** delete single row from the table: "wevybe.Match" */
 	delete_wevybe_Match_by_pk?: ModelTypes["wevybe_Match"] | undefined,
+	/** delete data from the table: "wevybe.PushDevice" */
+	delete_wevybe_PushDevice?: ModelTypes["wevybe_PushDevice_mutation_response"] | undefined,
+	/** delete single row from the table: "wevybe.PushDevice" */
+	delete_wevybe_PushDevice_by_pk?: ModelTypes["wevybe_PushDevice"] | undefined,
 	/** delete data from the table: "wevybe.ServiceName" */
 	delete_wevybe_ServiceName?: ModelTypes["wevybe_ServiceName_mutation_response"] | undefined,
 	/** delete single row from the table: "wevybe.ServiceName" */
@@ -20708,8 +22890,13 @@ export type ModelTypes = {
 	delete_youtube_Human?: ModelTypes["youtube_Human_mutation_response"] | undefined,
 	/** delete single row from the table: "youtube.Human" */
 	delete_youtube_Human_by_pk?: ModelTypes["youtube_Human"] | undefined,
+	establish_duomatch: ModelTypes["EstablishDuomatchOutput"],
+	/** Action to fully delete a human */
+	farewell: ModelTypes["FarewellOutput"],
 	/** google_grant */
 	google_grant?: ModelTypes["OAuthOutput"] | undefined,
+	/** Increase spotify scopes */
+	increase_spotify_scopes?: ModelTypes["IncreaseSpotifyScopesOutput"] | undefined,
 	/** insert data into the table: "bighead.Accessory" */
 	insert_bighead_Accessory?: ModelTypes["bighead_Accessory_mutation_response"] | undefined,
 	/** insert a single row into the table: "bighead.Accessory" */
@@ -20822,10 +23009,14 @@ export type ModelTypes = {
 	insert_spotify_MatchPlaylist?: ModelTypes["spotify_MatchPlaylist_mutation_response"] | undefined,
 	/** insert a single row into the table: "spotify.MatchPlaylist" */
 	insert_spotify_MatchPlaylist_one?: ModelTypes["spotify_MatchPlaylist"] | undefined,
-	/** insert data into the table: "spotify.likes" */
-	insert_spotify_likes?: ModelTypes["spotify_likes_mutation_response"] | undefined,
-	/** insert a single row into the table: "spotify.likes" */
-	insert_spotify_likes_one?: ModelTypes["spotify_likes"] | undefined,
+	/** insert data into the table: "wevybe.BlockedHuman" */
+	insert_wevybe_BlockedHuman?: ModelTypes["wevybe_BlockedHuman_mutation_response"] | undefined,
+	/** insert a single row into the table: "wevybe.BlockedHuman" */
+	insert_wevybe_BlockedHuman_one?: ModelTypes["wevybe_BlockedHuman"] | undefined,
+	/** insert data into the table: "wevybe.FarewelledHuman" */
+	insert_wevybe_FarewelledHuman?: ModelTypes["wevybe_FarewelledHuman_mutation_response"] | undefined,
+	/** insert a single row into the table: "wevybe.FarewelledHuman" */
+	insert_wevybe_FarewelledHuman_one?: ModelTypes["wevybe_FarewelledHuman"] | undefined,
 	/** insert data into the table: "wevybe.Group" */
 	insert_wevybe_Group?: ModelTypes["wevybe_Group_mutation_response"] | undefined,
 	/** insert data into the table: "wevybe.GroupMember" */
@@ -20848,8 +23039,16 @@ export type ModelTypes = {
 	insert_wevybe_Key_one?: ModelTypes["wevybe_Key"] | undefined,
 	/** insert data into the table: "wevybe.Match" */
 	insert_wevybe_Match?: ModelTypes["wevybe_Match_mutation_response"] | undefined,
+	/** insert data into the table: "wevybe.MatchCode" */
+	insert_wevybe_MatchCode?: ModelTypes["wevybe_MatchCode_mutation_response"] | undefined,
+	/** insert a single row into the table: "wevybe.MatchCode" */
+	insert_wevybe_MatchCode_one?: ModelTypes["wevybe_MatchCode"] | undefined,
 	/** insert a single row into the table: "wevybe.Match" */
 	insert_wevybe_Match_one?: ModelTypes["wevybe_Match"] | undefined,
+	/** insert data into the table: "wevybe.PushDevice" */
+	insert_wevybe_PushDevice?: ModelTypes["wevybe_PushDevice_mutation_response"] | undefined,
+	/** insert a single row into the table: "wevybe.PushDevice" */
+	insert_wevybe_PushDevice_one?: ModelTypes["wevybe_PushDevice"] | undefined,
 	/** insert data into the table: "wevybe.ServiceName" */
 	insert_wevybe_ServiceName?: ModelTypes["wevybe_ServiceName_mutation_response"] | undefined,
 	/** insert a single row into the table: "wevybe.ServiceName" */
@@ -20862,13 +23061,13 @@ export type ModelTypes = {
 	insert_youtube_Human?: ModelTypes["youtube_Human_mutation_response"] | undefined,
 	/** insert a single row into the table: "youtube.Human" */
 	insert_youtube_Human_one?: ModelTypes["youtube_Human"] | undefined,
-	/** MutationinvitingWeVybeHumans */
-	invite?: ModelTypes["inviteOutput"] | undefined,
-	/** onboard the user! */
+	/** Linking spotify in the cloud function */
+	link_spotify?: ModelTypes["LinkSpotifyOutput"] | undefined,
+	/** Onboard yourself into the WeVybe network with a phone and otp code */
 	onboard?: ModelTypes["OnboardOutput"] | undefined,
 	/** Refresh google/youtube tokens */
 	refresh_google_token?: ModelTypes["OAuthRefreshOutputGoogle"] | undefined,
-	/** A mutation to be used for getting a fresh spotify token from a streaming id */
+	/** A mutation to be used for getting a fresh spotify. Only works for your own streaming_id */
 	refresh_spotify_token?: ModelTypes["refreshOutput"] | undefined,
 	spend_key?: ModelTypes["SpendKeyOutput"] | undefined,
 	start_verify?: ModelTypes["SendVerifyCodeOutput"] | undefined,
@@ -21030,6 +23229,8 @@ export type ModelTypes = {
 	update_spotify_Human_many?: Array<ModelTypes["spotify_Human_mutation_response"] | undefined> | undefined,
 	/** update data of the table: "spotify.Like" */
 	update_spotify_Like?: ModelTypes["spotify_Like_mutation_response"] | undefined,
+	/** update single row of the table: "spotify.Like" */
+	update_spotify_Like_by_pk?: ModelTypes["spotify_Like"] | undefined,
 	/** update multiples rows of table: "spotify.Like" */
 	update_spotify_Like_many?: Array<ModelTypes["spotify_Like_mutation_response"] | undefined> | undefined,
 	/** update data of the table: "spotify.MatchPlaylist" */
@@ -21038,12 +23239,18 @@ export type ModelTypes = {
 	update_spotify_MatchPlaylist_by_pk?: ModelTypes["spotify_MatchPlaylist"] | undefined,
 	/** update multiples rows of table: "spotify.MatchPlaylist" */
 	update_spotify_MatchPlaylist_many?: Array<ModelTypes["spotify_MatchPlaylist_mutation_response"] | undefined> | undefined,
-	/** update data of the table: "spotify.likes" */
-	update_spotify_likes?: ModelTypes["spotify_likes_mutation_response"] | undefined,
-	/** update single row of the table: "spotify.likes" */
-	update_spotify_likes_by_pk?: ModelTypes["spotify_likes"] | undefined,
-	/** update multiples rows of table: "spotify.likes" */
-	update_spotify_likes_many?: Array<ModelTypes["spotify_likes_mutation_response"] | undefined> | undefined,
+	/** update data of the table: "wevybe.BlockedHuman" */
+	update_wevybe_BlockedHuman?: ModelTypes["wevybe_BlockedHuman_mutation_response"] | undefined,
+	/** update single row of the table: "wevybe.BlockedHuman" */
+	update_wevybe_BlockedHuman_by_pk?: ModelTypes["wevybe_BlockedHuman"] | undefined,
+	/** update multiples rows of table: "wevybe.BlockedHuman" */
+	update_wevybe_BlockedHuman_many?: Array<ModelTypes["wevybe_BlockedHuman_mutation_response"] | undefined> | undefined,
+	/** update data of the table: "wevybe.FarewelledHuman" */
+	update_wevybe_FarewelledHuman?: ModelTypes["wevybe_FarewelledHuman_mutation_response"] | undefined,
+	/** update single row of the table: "wevybe.FarewelledHuman" */
+	update_wevybe_FarewelledHuman_by_pk?: ModelTypes["wevybe_FarewelledHuman"] | undefined,
+	/** update multiples rows of table: "wevybe.FarewelledHuman" */
+	update_wevybe_FarewelledHuman_many?: Array<ModelTypes["wevybe_FarewelledHuman_mutation_response"] | undefined> | undefined,
 	/** update data of the table: "wevybe.Group" */
 	update_wevybe_Group?: ModelTypes["wevybe_Group_mutation_response"] | undefined,
 	/** update data of the table: "wevybe.GroupMember" */
@@ -21076,10 +23283,22 @@ export type ModelTypes = {
 	update_wevybe_Key_many?: Array<ModelTypes["wevybe_Key_mutation_response"] | undefined> | undefined,
 	/** update data of the table: "wevybe.Match" */
 	update_wevybe_Match?: ModelTypes["wevybe_Match_mutation_response"] | undefined,
+	/** update data of the table: "wevybe.MatchCode" */
+	update_wevybe_MatchCode?: ModelTypes["wevybe_MatchCode_mutation_response"] | undefined,
+	/** update single row of the table: "wevybe.MatchCode" */
+	update_wevybe_MatchCode_by_pk?: ModelTypes["wevybe_MatchCode"] | undefined,
+	/** update multiples rows of table: "wevybe.MatchCode" */
+	update_wevybe_MatchCode_many?: Array<ModelTypes["wevybe_MatchCode_mutation_response"] | undefined> | undefined,
 	/** update single row of the table: "wevybe.Match" */
 	update_wevybe_Match_by_pk?: ModelTypes["wevybe_Match"] | undefined,
 	/** update multiples rows of table: "wevybe.Match" */
 	update_wevybe_Match_many?: Array<ModelTypes["wevybe_Match_mutation_response"] | undefined> | undefined,
+	/** update data of the table: "wevybe.PushDevice" */
+	update_wevybe_PushDevice?: ModelTypes["wevybe_PushDevice_mutation_response"] | undefined,
+	/** update single row of the table: "wevybe.PushDevice" */
+	update_wevybe_PushDevice_by_pk?: ModelTypes["wevybe_PushDevice"] | undefined,
+	/** update multiples rows of table: "wevybe.PushDevice" */
+	update_wevybe_PushDevice_many?: Array<ModelTypes["wevybe_PushDevice_mutation_response"] | undefined> | undefined,
 	/** update data of the table: "wevybe.ServiceName" */
 	update_wevybe_ServiceName?: ModelTypes["wevybe_ServiceName_mutation_response"] | undefined,
 	/** update single row of the table: "wevybe.ServiceName" */
@@ -21252,6 +23471,8 @@ export type ModelTypes = {
 	leaveamessage_Message_aggregate: ModelTypes["leaveamessage_Message_aggregate"],
 	/** fetch data from the table: "leaveamessage.Message" using primary key columns */
 	leaveamessage_Message_by_pk?: ModelTypes["leaveamessage_Message"] | undefined,
+	/** Action to refresh your WeVybe jwt */
+	refresh_wevybe_token?: ModelTypes["WeVybeTokenRefreshOutput"] | undefined,
 	/** fetch data from the table: "spotify.DeltaPlaylist" */
 	spotify_DeltaPlaylist: Array<ModelTypes["spotify_DeltaPlaylist"]>,
 	/** fetch aggregated fields from the table: "spotify.DeltaPlaylist" */
@@ -21274,18 +23495,26 @@ export type ModelTypes = {
 	spotify_Like: Array<ModelTypes["spotify_Like"]>,
 	/** fetch aggregated fields from the table: "spotify.Like" */
 	spotify_Like_aggregate: ModelTypes["spotify_Like_aggregate"],
+	/** fetch data from the table: "spotify.Like" using primary key columns */
+	spotify_Like_by_pk?: ModelTypes["spotify_Like"] | undefined,
 	/** fetch data from the table: "spotify.MatchPlaylist" */
 	spotify_MatchPlaylist: Array<ModelTypes["spotify_MatchPlaylist"]>,
 	/** fetch aggregated fields from the table: "spotify.MatchPlaylist" */
 	spotify_MatchPlaylist_aggregate: ModelTypes["spotify_MatchPlaylist_aggregate"],
 	/** fetch data from the table: "spotify.MatchPlaylist" using primary key columns */
 	spotify_MatchPlaylist_by_pk?: ModelTypes["spotify_MatchPlaylist"] | undefined,
-	/** fetch data from the table: "spotify.likes" */
-	spotify_likes: Array<ModelTypes["spotify_likes"]>,
-	/** fetch aggregated fields from the table: "spotify.likes" */
-	spotify_likes_aggregate: ModelTypes["spotify_likes_aggregate"],
-	/** fetch data from the table: "spotify.likes" using primary key columns */
-	spotify_likes_by_pk?: ModelTypes["spotify_likes"] | undefined,
+	/** fetch data from the table: "wevybe.BlockedHuman" */
+	wevybe_BlockedHuman: Array<ModelTypes["wevybe_BlockedHuman"]>,
+	/** fetch aggregated fields from the table: "wevybe.BlockedHuman" */
+	wevybe_BlockedHuman_aggregate: ModelTypes["wevybe_BlockedHuman_aggregate"],
+	/** fetch data from the table: "wevybe.BlockedHuman" using primary key columns */
+	wevybe_BlockedHuman_by_pk?: ModelTypes["wevybe_BlockedHuman"] | undefined,
+	/** fetch data from the table: "wevybe.FarewelledHuman" */
+	wevybe_FarewelledHuman: Array<ModelTypes["wevybe_FarewelledHuman"]>,
+	/** fetch aggregated fields from the table: "wevybe.FarewelledHuman" */
+	wevybe_FarewelledHuman_aggregate: ModelTypes["wevybe_FarewelledHuman_aggregate"],
+	/** fetch data from the table: "wevybe.FarewelledHuman" using primary key columns */
+	wevybe_FarewelledHuman_by_pk?: ModelTypes["wevybe_FarewelledHuman"] | undefined,
 	/** fetch data from the table: "wevybe.Group" */
 	wevybe_Group: Array<ModelTypes["wevybe_Group"]>,
 	/** fetch data from the table: "wevybe.GroupMember" */
@@ -21318,10 +23547,22 @@ export type ModelTypes = {
 	wevybe_Key_by_pk?: ModelTypes["wevybe_Key"] | undefined,
 	/** fetch data from the table: "wevybe.Match" */
 	wevybe_Match: Array<ModelTypes["wevybe_Match"]>,
+	/** fetch data from the table: "wevybe.MatchCode" */
+	wevybe_MatchCode: Array<ModelTypes["wevybe_MatchCode"]>,
+	/** fetch aggregated fields from the table: "wevybe.MatchCode" */
+	wevybe_MatchCode_aggregate: ModelTypes["wevybe_MatchCode_aggregate"],
+	/** fetch data from the table: "wevybe.MatchCode" using primary key columns */
+	wevybe_MatchCode_by_pk?: ModelTypes["wevybe_MatchCode"] | undefined,
 	/** fetch aggregated fields from the table: "wevybe.Match" */
 	wevybe_Match_aggregate: ModelTypes["wevybe_Match_aggregate"],
 	/** fetch data from the table: "wevybe.Match" using primary key columns */
 	wevybe_Match_by_pk?: ModelTypes["wevybe_Match"] | undefined,
+	/** fetch data from the table: "wevybe.PushDevice" */
+	wevybe_PushDevice: Array<ModelTypes["wevybe_PushDevice"]>,
+	/** fetch aggregated fields from the table: "wevybe.PushDevice" */
+	wevybe_PushDevice_aggregate: ModelTypes["wevybe_PushDevice_aggregate"],
+	/** fetch data from the table: "wevybe.PushDevice" using primary key columns */
+	wevybe_PushDevice_by_pk?: ModelTypes["wevybe_PushDevice"] | undefined,
 	/** fetch data from the table: "wevybe.ServiceName" */
 	wevybe_ServiceName: Array<ModelTypes["wevybe_ServiceName"]>,
 	/** fetch aggregated fields from the table: "wevybe.ServiceName" */
@@ -21348,15 +23589,17 @@ export type ModelTypes = {
 	streaming_id: string,
 	token_type: string
 };
-	/** columns and relationships of "spotify.DeltaPlaylist" */
+	/** Its important that we do not take action on the playlists in hasura if the spotify account is unlinked  */
 ["spotify_DeltaPlaylist"]: {
 		created_at: ModelTypes["numeric"],
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id: ModelTypes["uuid"],
 	id: string,
-	owner_streaming_id: string,
+	/** Human id of the owner of the playlist */
+	owner_human_id: ModelTypes["uuid"],
 	snapshot_id: string,
-	streaming_id: string
+	/** uri of the playlist */
+	uri: string
 };
 	/** aggregated selection of "spotify.DeltaPlaylist" */
 ["spotify_DeltaPlaylist_aggregate"]: {
@@ -21389,9 +23632,9 @@ export type ModelTypes = {
 	created_at?: ModelTypes["numeric_comparison_exp"] | undefined,
 	human_id?: ModelTypes["uuid_comparison_exp"] | undefined,
 	id?: ModelTypes["String_comparison_exp"] | undefined,
-	owner_streaming_id?: ModelTypes["String_comparison_exp"] | undefined,
+	owner_human_id?: ModelTypes["uuid_comparison_exp"] | undefined,
 	snapshot_id?: ModelTypes["String_comparison_exp"] | undefined,
-	streaming_id?: ModelTypes["String_comparison_exp"] | undefined
+	uri?: ModelTypes["String_comparison_exp"] | undefined
 };
 	["spotify_DeltaPlaylist_constraint"]:spotify_DeltaPlaylist_constraint;
 	/** input type for incrementing numeric columns in table "spotify.DeltaPlaylist" */
@@ -21404,9 +23647,11 @@ export type ModelTypes = {
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: ModelTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: ModelTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	/** uri of the playlist */
+	uri?: string | undefined
 };
 	/** aggregate max on columns */
 ["spotify_DeltaPlaylist_max_fields"]: {
@@ -21414,9 +23659,11 @@ export type ModelTypes = {
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: ModelTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: ModelTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	/** uri of the playlist */
+	uri?: string | undefined
 };
 	/** aggregate min on columns */
 ["spotify_DeltaPlaylist_min_fields"]: {
@@ -21424,9 +23671,11 @@ export type ModelTypes = {
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: ModelTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: ModelTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	/** uri of the playlist */
+	uri?: string | undefined
 };
 	/** response of any mutation on the table "spotify.DeltaPlaylist" */
 ["spotify_DeltaPlaylist_mutation_response"]: {
@@ -21446,14 +23695,16 @@ export type ModelTypes = {
 	created_at?: ModelTypes["order_by"] | undefined,
 	human_id?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
-	owner_streaming_id?: ModelTypes["order_by"] | undefined,
+	owner_human_id?: ModelTypes["order_by"] | undefined,
 	snapshot_id?: ModelTypes["order_by"] | undefined,
-	streaming_id?: ModelTypes["order_by"] | undefined
+	uri?: ModelTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: spotify.DeltaPlaylist */
 ["spotify_DeltaPlaylist_pk_columns_input"]: {
-	owner_streaming_id: string,
-	streaming_id: string
+	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
+	human_id: ModelTypes["uuid"],
+	/** Human id of the owner of the playlist */
+	owner_human_id: ModelTypes["uuid"]
 };
 	["spotify_DeltaPlaylist_select_column"]:spotify_DeltaPlaylist_select_column;
 	/** input type for updating data in table "spotify.DeltaPlaylist" */
@@ -21462,9 +23713,11 @@ export type ModelTypes = {
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: ModelTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: ModelTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	/** uri of the playlist */
+	uri?: string | undefined
 };
 	/** aggregate stddev on columns */
 ["spotify_DeltaPlaylist_stddev_fields"]: {
@@ -21491,9 +23744,11 @@ export type ModelTypes = {
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: ModelTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: ModelTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	/** uri of the playlist */
+	uri?: string | undefined
 };
 	/** aggregate sum on columns */
 ["spotify_DeltaPlaylist_sum_fields"]: {
@@ -21505,6 +23760,7 @@ export type ModelTypes = {
 	_inc?: ModelTypes["spotify_DeltaPlaylist_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["spotify_DeltaPlaylist_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["spotify_DeltaPlaylist_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -21519,12 +23775,13 @@ export type ModelTypes = {
 ["spotify_DeltaPlaylist_variance_fields"]: {
 		created_at?: number | undefined
 };
-	/** A created playlist we want to remember that does not fit in the other categories */
+	/** A created playlist we want to remember that does not fit in the other categories. Its important that we do not take action on the playlists in hasura if the spotify account is unlinked  */
 ["spotify_GeneralPlaylist"]: {
 		created_at: ModelTypes["numeric"],
 	id: string,
-	owner_streaming_id: string,
-	snapshot_id: string
+	owner_human_id: ModelTypes["uuid"],
+	snapshot_id: string,
+	uri: string
 };
 	/** aggregated selection of "spotify.GeneralPlaylist" */
 ["spotify_GeneralPlaylist_aggregate"]: {
@@ -21556,8 +23813,9 @@ export type ModelTypes = {
 	_or?: Array<ModelTypes["spotify_GeneralPlaylist_bool_exp"]> | undefined,
 	created_at?: ModelTypes["numeric_comparison_exp"] | undefined,
 	id?: ModelTypes["String_comparison_exp"] | undefined,
-	owner_streaming_id?: ModelTypes["String_comparison_exp"] | undefined,
-	snapshot_id?: ModelTypes["String_comparison_exp"] | undefined
+	owner_human_id?: ModelTypes["uuid_comparison_exp"] | undefined,
+	snapshot_id?: ModelTypes["String_comparison_exp"] | undefined,
+	uri?: ModelTypes["String_comparison_exp"] | undefined
 };
 	["spotify_GeneralPlaylist_constraint"]:spotify_GeneralPlaylist_constraint;
 	/** input type for incrementing numeric columns in table "spotify.GeneralPlaylist" */
@@ -21568,22 +23826,25 @@ export type ModelTypes = {
 ["spotify_GeneralPlaylist_insert_input"]: {
 	created_at?: ModelTypes["numeric"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
-	snapshot_id?: string | undefined
+	owner_human_id?: ModelTypes["uuid"] | undefined,
+	snapshot_id?: string | undefined,
+	uri?: string | undefined
 };
 	/** aggregate max on columns */
 ["spotify_GeneralPlaylist_max_fields"]: {
 		created_at?: ModelTypes["numeric"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
-	snapshot_id?: string | undefined
+	owner_human_id?: ModelTypes["uuid"] | undefined,
+	snapshot_id?: string | undefined,
+	uri?: string | undefined
 };
 	/** aggregate min on columns */
 ["spotify_GeneralPlaylist_min_fields"]: {
 		created_at?: ModelTypes["numeric"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
-	snapshot_id?: string | undefined
+	owner_human_id?: ModelTypes["uuid"] | undefined,
+	snapshot_id?: string | undefined,
+	uri?: string | undefined
 };
 	/** response of any mutation on the table "spotify.GeneralPlaylist" */
 ["spotify_GeneralPlaylist_mutation_response"]: {
@@ -21602,8 +23863,9 @@ export type ModelTypes = {
 ["spotify_GeneralPlaylist_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
-	owner_streaming_id?: ModelTypes["order_by"] | undefined,
-	snapshot_id?: ModelTypes["order_by"] | undefined
+	owner_human_id?: ModelTypes["order_by"] | undefined,
+	snapshot_id?: ModelTypes["order_by"] | undefined,
+	uri?: ModelTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: spotify.GeneralPlaylist */
 ["spotify_GeneralPlaylist_pk_columns_input"]: {
@@ -21614,8 +23876,9 @@ export type ModelTypes = {
 ["spotify_GeneralPlaylist_set_input"]: {
 	created_at?: ModelTypes["numeric"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
-	snapshot_id?: string | undefined
+	owner_human_id?: ModelTypes["uuid"] | undefined,
+	snapshot_id?: string | undefined,
+	uri?: string | undefined
 };
 	/** aggregate stddev on columns */
 ["spotify_GeneralPlaylist_stddev_fields"]: {
@@ -21640,8 +23903,9 @@ export type ModelTypes = {
 ["spotify_GeneralPlaylist_stream_cursor_value_input"]: {
 	created_at?: ModelTypes["numeric"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
-	snapshot_id?: string | undefined
+	owner_human_id?: ModelTypes["uuid"] | undefined,
+	snapshot_id?: string | undefined,
+	uri?: string | undefined
 };
 	/** aggregate sum on columns */
 ["spotify_GeneralPlaylist_sum_fields"]: {
@@ -21653,6 +23917,7 @@ export type ModelTypes = {
 	_inc?: ModelTypes["spotify_GeneralPlaylist_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["spotify_GeneralPlaylist_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["spotify_GeneralPlaylist_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -21671,6 +23936,7 @@ export type ModelTypes = {
 ["spotify_Human"]: {
 		/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token: string,
+	country: ModelTypes["bpchar"],
 	expires_at: ModelTypes["bigint"],
 	/** An object relationship */
 	owner: ModelTypes["wevybe_Human"],
@@ -21715,6 +23981,7 @@ export type ModelTypes = {
 	_not?: ModelTypes["spotify_Human_bool_exp"] | undefined,
 	_or?: Array<ModelTypes["spotify_Human_bool_exp"]> | undefined,
 	access_token?: ModelTypes["String_comparison_exp"] | undefined,
+	country?: ModelTypes["bpchar_comparison_exp"] | undefined,
 	expires_at?: ModelTypes["bigint_comparison_exp"] | undefined,
 	owner?: ModelTypes["wevybe_Human_bool_exp"] | undefined,
 	owner_id?: ModelTypes["uuid_comparison_exp"] | undefined,
@@ -21734,6 +24001,7 @@ export type ModelTypes = {
 ["spotify_Human_insert_input"]: {
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined,
+	country?: ModelTypes["bpchar"] | undefined,
 	expires_at?: ModelTypes["bigint"] | undefined,
 	owner?: ModelTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	/** "The human id of the owner of this service." */
@@ -21751,6 +24019,7 @@ export type ModelTypes = {
 ["spotify_Human_max_fields"]: {
 		/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined,
+	country?: ModelTypes["bpchar"] | undefined,
 	expires_at?: ModelTypes["bigint"] | undefined,
 	/** "The human id of the owner of this service." */
 	owner_id?: ModelTypes["uuid"] | undefined,
@@ -21767,6 +24036,7 @@ export type ModelTypes = {
 ["spotify_Human_min_fields"]: {
 		/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined,
+	country?: ModelTypes["bpchar"] | undefined,
 	expires_at?: ModelTypes["bigint"] | undefined,
 	/** "The human id of the owner of this service." */
 	owner_id?: ModelTypes["uuid"] | undefined,
@@ -21801,6 +24071,7 @@ export type ModelTypes = {
 	/** Ordering options when selecting data from "spotify.Human". */
 ["spotify_Human_order_by"]: {
 	access_token?: ModelTypes["order_by"] | undefined,
+	country?: ModelTypes["order_by"] | undefined,
 	expires_at?: ModelTypes["order_by"] | undefined,
 	owner?: ModelTypes["wevybe_Human_order_by"] | undefined,
 	owner_id?: ModelTypes["order_by"] | undefined,
@@ -21820,6 +24091,7 @@ export type ModelTypes = {
 ["spotify_Human_set_input"]: {
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined,
+	country?: ModelTypes["bpchar"] | undefined,
 	expires_at?: ModelTypes["bigint"] | undefined,
 	/** "The human id of the owner of this service." */
 	owner_id?: ModelTypes["uuid"] | undefined,
@@ -21858,6 +24130,7 @@ export type ModelTypes = {
 ["spotify_Human_stream_cursor_value_input"]: {
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined,
+	country?: ModelTypes["bpchar"] | undefined,
 	expires_at?: ModelTypes["bigint"] | undefined,
 	/** "The human id of the owner of this service." */
 	owner_id?: ModelTypes["uuid"] | undefined,
@@ -21881,6 +24154,7 @@ export type ModelTypes = {
 	_inc?: ModelTypes["spotify_Human_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["spotify_Human_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["spotify_Human_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -21949,6 +24223,7 @@ export type ModelTypes = {
 	streaming_id?: ModelTypes["String_comparison_exp"] | undefined,
 	wevybe_id?: ModelTypes["uuid_comparison_exp"] | undefined
 };
+	["spotify_Like_constraint"]:spotify_Like_constraint;
 	/** input type for incrementing numeric columns in table "spotify.Like" */
 ["spotify_Like_inc_input"]: {
 	created_at?: ModelTypes["bigint"] | undefined,
@@ -21990,6 +24265,12 @@ export type ModelTypes = {
 	/** data from the rows affected by the mutation */
 	returning: Array<ModelTypes["spotify_Like"]>
 };
+	/** on_conflict condition type for table "spotify.Like" */
+["spotify_Like_on_conflict"]: {
+	constraint: ModelTypes["spotify_Like_constraint"],
+	update_columns: Array<ModelTypes["spotify_Like_update_column"]>,
+	where?: ModelTypes["spotify_Like_bool_exp"] | undefined
+};
 	/** Ordering options when selecting data from "spotify.Like". */
 ["spotify_Like_order_by"]: {
 	SpotifyHuman?: ModelTypes["spotify_Human_order_by"] | undefined,
@@ -22000,6 +24281,12 @@ export type ModelTypes = {
 	item_type?: ModelTypes["order_by"] | undefined,
 	streaming_id?: ModelTypes["order_by"] | undefined,
 	wevybe_id?: ModelTypes["order_by"] | undefined
+};
+	/** primary key columns input for table: spotify.Like */
+["spotify_Like_pk_columns_input"]: {
+	item_id: string,
+	item_type: string,
+	wevybe_id: ModelTypes["uuid"]
 };
 	["spotify_Like_select_column"]:spotify_Like_select_column;
 	/** input type for updating data in table "spotify.Like" */
@@ -22047,11 +24334,13 @@ export type ModelTypes = {
 		created_at?: ModelTypes["bigint"] | undefined,
 	id?: number | undefined
 };
+	["spotify_Like_update_column"]:spotify_Like_update_column;
 	["spotify_Like_updates"]: {
 	/** increments the numeric columns with given value of the filtered values */
 	_inc?: ModelTypes["spotify_Like_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["spotify_Like_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["spotify_Like_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -22069,15 +24358,16 @@ export type ModelTypes = {
 		created_at?: number | undefined,
 	id?: number | undefined
 };
-	/** A table of match playlists  */
+	/** A table of match playlists- Its important that we do not take action on the playlists in hasura if the spotify account is unlinked  */
 ["spotify_MatchPlaylist"]: {
 		created_at: ModelTypes["numeric"],
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id: ModelTypes["uuid"],
 	id: string,
-	owner_streaming_id: string,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id: ModelTypes["uuid"],
 	snapshot_id: string,
-	streaming_id: string
+	uri: string
 };
 	/** aggregated selection of "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_aggregate"]: {
@@ -22110,9 +24400,9 @@ export type ModelTypes = {
 	created_at?: ModelTypes["numeric_comparison_exp"] | undefined,
 	human_id?: ModelTypes["uuid_comparison_exp"] | undefined,
 	id?: ModelTypes["String_comparison_exp"] | undefined,
-	owner_streaming_id?: ModelTypes["String_comparison_exp"] | undefined,
+	owner_human_id?: ModelTypes["uuid_comparison_exp"] | undefined,
 	snapshot_id?: ModelTypes["String_comparison_exp"] | undefined,
-	streaming_id?: ModelTypes["String_comparison_exp"] | undefined
+	uri?: ModelTypes["String_comparison_exp"] | undefined
 };
 	["spotify_MatchPlaylist_constraint"]:spotify_MatchPlaylist_constraint;
 	/** input type for incrementing numeric columns in table "spotify.MatchPlaylist" */
@@ -22122,32 +24412,35 @@ export type ModelTypes = {
 	/** input type for inserting data into table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_insert_input"]: {
 	created_at?: ModelTypes["numeric"] | undefined,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: ModelTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: ModelTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	uri?: string | undefined
 };
 	/** aggregate max on columns */
 ["spotify_MatchPlaylist_max_fields"]: {
 		created_at?: ModelTypes["numeric"] | undefined,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: ModelTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: ModelTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	uri?: string | undefined
 };
 	/** aggregate min on columns */
 ["spotify_MatchPlaylist_min_fields"]: {
 		created_at?: ModelTypes["numeric"] | undefined,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: ModelTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: ModelTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	uri?: string | undefined
 };
 	/** response of any mutation on the table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_mutation_response"]: {
@@ -22167,25 +24460,28 @@ export type ModelTypes = {
 	created_at?: ModelTypes["order_by"] | undefined,
 	human_id?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
-	owner_streaming_id?: ModelTypes["order_by"] | undefined,
+	owner_human_id?: ModelTypes["order_by"] | undefined,
 	snapshot_id?: ModelTypes["order_by"] | undefined,
-	streaming_id?: ModelTypes["order_by"] | undefined
+	uri?: ModelTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: spotify.MatchPlaylist */
 ["spotify_MatchPlaylist_pk_columns_input"]: {
-	owner_streaming_id: string,
-	streaming_id: string
+	/** The WeVybe id of the human the playlist is with */
+	human_id: ModelTypes["uuid"],
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id: ModelTypes["uuid"]
 };
 	["spotify_MatchPlaylist_select_column"]:spotify_MatchPlaylist_select_column;
 	/** input type for updating data in table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_set_input"]: {
 	created_at?: ModelTypes["numeric"] | undefined,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: ModelTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: ModelTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	uri?: string | undefined
 };
 	/** aggregate stddev on columns */
 ["spotify_MatchPlaylist_stddev_fields"]: {
@@ -22209,12 +24505,13 @@ export type ModelTypes = {
 	/** Initial value of the column from where the streaming should start */
 ["spotify_MatchPlaylist_stream_cursor_value_input"]: {
 	created_at?: ModelTypes["numeric"] | undefined,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: ModelTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: ModelTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	uri?: string | undefined
 };
 	/** aggregate sum on columns */
 ["spotify_MatchPlaylist_sum_fields"]: {
@@ -22226,6 +24523,7 @@ export type ModelTypes = {
 	_inc?: ModelTypes["spotify_MatchPlaylist_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["spotify_MatchPlaylist_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["spotify_MatchPlaylist_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -22239,173 +24537,6 @@ export type ModelTypes = {
 	/** aggregate variance on columns */
 ["spotify_MatchPlaylist_variance_fields"]: {
 		created_at?: number | undefined
-};
-	/** columns and relationships of "spotify.likes" */
-["spotify_likes"]: {
-		/** An object relationship */
-	SpotifyHuman: ModelTypes["spotify_Human"],
-	/** An object relationship */
-	WeVybeHuman: ModelTypes["wevybe_Human"],
-	human_id: ModelTypes["uuid"],
-	id: number,
-	streaming_id: string,
-	track_id: number
-};
-	/** aggregated selection of "spotify.likes" */
-["spotify_likes_aggregate"]: {
-		aggregate?: ModelTypes["spotify_likes_aggregate_fields"] | undefined,
-	nodes: Array<ModelTypes["spotify_likes"]>
-};
-	/** aggregate fields of "spotify.likes" */
-["spotify_likes_aggregate_fields"]: {
-		avg?: ModelTypes["spotify_likes_avg_fields"] | undefined,
-	count: number,
-	max?: ModelTypes["spotify_likes_max_fields"] | undefined,
-	min?: ModelTypes["spotify_likes_min_fields"] | undefined,
-	stddev?: ModelTypes["spotify_likes_stddev_fields"] | undefined,
-	stddev_pop?: ModelTypes["spotify_likes_stddev_pop_fields"] | undefined,
-	stddev_samp?: ModelTypes["spotify_likes_stddev_samp_fields"] | undefined,
-	sum?: ModelTypes["spotify_likes_sum_fields"] | undefined,
-	var_pop?: ModelTypes["spotify_likes_var_pop_fields"] | undefined,
-	var_samp?: ModelTypes["spotify_likes_var_samp_fields"] | undefined,
-	variance?: ModelTypes["spotify_likes_variance_fields"] | undefined
-};
-	/** aggregate avg on columns */
-["spotify_likes_avg_fields"]: {
-		id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** Boolean expression to filter rows from the table "spotify.likes". All fields are combined with a logical 'AND'. */
-["spotify_likes_bool_exp"]: {
-	SpotifyHuman?: ModelTypes["spotify_Human_bool_exp"] | undefined,
-	WeVybeHuman?: ModelTypes["wevybe_Human_bool_exp"] | undefined,
-	_and?: Array<ModelTypes["spotify_likes_bool_exp"]> | undefined,
-	_not?: ModelTypes["spotify_likes_bool_exp"] | undefined,
-	_or?: Array<ModelTypes["spotify_likes_bool_exp"]> | undefined,
-	human_id?: ModelTypes["uuid_comparison_exp"] | undefined,
-	id?: ModelTypes["Int_comparison_exp"] | undefined,
-	streaming_id?: ModelTypes["String_comparison_exp"] | undefined,
-	track_id?: ModelTypes["Int_comparison_exp"] | undefined
-};
-	["spotify_likes_constraint"]:spotify_likes_constraint;
-	/** input type for incrementing numeric columns in table "spotify.likes" */
-["spotify_likes_inc_input"]: {
-	id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** input type for inserting data into table "spotify.likes" */
-["spotify_likes_insert_input"]: {
-	SpotifyHuman?: ModelTypes["spotify_Human_obj_rel_insert_input"] | undefined,
-	WeVybeHuman?: ModelTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
-	human_id?: ModelTypes["uuid"] | undefined,
-	id?: number | undefined,
-	streaming_id?: string | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate max on columns */
-["spotify_likes_max_fields"]: {
-		human_id?: ModelTypes["uuid"] | undefined,
-	id?: number | undefined,
-	streaming_id?: string | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate min on columns */
-["spotify_likes_min_fields"]: {
-		human_id?: ModelTypes["uuid"] | undefined,
-	id?: number | undefined,
-	streaming_id?: string | undefined,
-	track_id?: number | undefined
-};
-	/** response of any mutation on the table "spotify.likes" */
-["spotify_likes_mutation_response"]: {
-		/** number of rows affected by the mutation */
-	affected_rows: number,
-	/** data from the rows affected by the mutation */
-	returning: Array<ModelTypes["spotify_likes"]>
-};
-	/** on_conflict condition type for table "spotify.likes" */
-["spotify_likes_on_conflict"]: {
-	constraint: ModelTypes["spotify_likes_constraint"],
-	update_columns: Array<ModelTypes["spotify_likes_update_column"]>,
-	where?: ModelTypes["spotify_likes_bool_exp"] | undefined
-};
-	/** Ordering options when selecting data from "spotify.likes". */
-["spotify_likes_order_by"]: {
-	SpotifyHuman?: ModelTypes["spotify_Human_order_by"] | undefined,
-	WeVybeHuman?: ModelTypes["wevybe_Human_order_by"] | undefined,
-	human_id?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined,
-	streaming_id?: ModelTypes["order_by"] | undefined,
-	track_id?: ModelTypes["order_by"] | undefined
-};
-	/** primary key columns input for table: spotify.likes */
-["spotify_likes_pk_columns_input"]: {
-	id: number
-};
-	["spotify_likes_select_column"]:spotify_likes_select_column;
-	/** input type for updating data in table "spotify.likes" */
-["spotify_likes_set_input"]: {
-	human_id?: ModelTypes["uuid"] | undefined,
-	id?: number | undefined,
-	streaming_id?: string | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate stddev on columns */
-["spotify_likes_stddev_fields"]: {
-		id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate stddev_pop on columns */
-["spotify_likes_stddev_pop_fields"]: {
-		id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate stddev_samp on columns */
-["spotify_likes_stddev_samp_fields"]: {
-		id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** Streaming cursor of the table "spotify_likes" */
-["spotify_likes_stream_cursor_input"]: {
-	/** Stream column input with initial value */
-	initial_value: ModelTypes["spotify_likes_stream_cursor_value_input"],
-	/** cursor ordering */
-	ordering?: ModelTypes["cursor_ordering"] | undefined
-};
-	/** Initial value of the column from where the streaming should start */
-["spotify_likes_stream_cursor_value_input"]: {
-	human_id?: ModelTypes["uuid"] | undefined,
-	id?: number | undefined,
-	streaming_id?: string | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate sum on columns */
-["spotify_likes_sum_fields"]: {
-		id?: number | undefined,
-	track_id?: number | undefined
-};
-	["spotify_likes_update_column"]:spotify_likes_update_column;
-	["spotify_likes_updates"]: {
-	/** increments the numeric columns with given value of the filtered values */
-	_inc?: ModelTypes["spotify_likes_inc_input"] | undefined,
-	/** sets the columns of the filtered rows to the given values */
-	_set?: ModelTypes["spotify_likes_set_input"] | undefined,
-	where: ModelTypes["spotify_likes_bool_exp"]
-};
-	/** aggregate var_pop on columns */
-["spotify_likes_var_pop_fields"]: {
-		id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate var_samp on columns */
-["spotify_likes_var_samp_fields"]: {
-		id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate variance on columns */
-["spotify_likes_variance_fields"]: {
-		id?: number | undefined,
-	track_id?: number | undefined
 };
 	["st_d_within_geography_input"]: {
 	distance: number,
@@ -22629,6 +24760,8 @@ export type ModelTypes = {
 	spotify_Like: Array<ModelTypes["spotify_Like"]>,
 	/** fetch aggregated fields from the table: "spotify.Like" */
 	spotify_Like_aggregate: ModelTypes["spotify_Like_aggregate"],
+	/** fetch data from the table: "spotify.Like" using primary key columns */
+	spotify_Like_by_pk?: ModelTypes["spotify_Like"] | undefined,
 	/** fetch data from the table in a streaming manner: "spotify.Like" */
 	spotify_Like_stream: Array<ModelTypes["spotify_Like"]>,
 	/** fetch data from the table: "spotify.MatchPlaylist" */
@@ -22639,14 +24772,22 @@ export type ModelTypes = {
 	spotify_MatchPlaylist_by_pk?: ModelTypes["spotify_MatchPlaylist"] | undefined,
 	/** fetch data from the table in a streaming manner: "spotify.MatchPlaylist" */
 	spotify_MatchPlaylist_stream: Array<ModelTypes["spotify_MatchPlaylist"]>,
-	/** fetch data from the table: "spotify.likes" */
-	spotify_likes: Array<ModelTypes["spotify_likes"]>,
-	/** fetch aggregated fields from the table: "spotify.likes" */
-	spotify_likes_aggregate: ModelTypes["spotify_likes_aggregate"],
-	/** fetch data from the table: "spotify.likes" using primary key columns */
-	spotify_likes_by_pk?: ModelTypes["spotify_likes"] | undefined,
-	/** fetch data from the table in a streaming manner: "spotify.likes" */
-	spotify_likes_stream: Array<ModelTypes["spotify_likes"]>,
+	/** fetch data from the table: "wevybe.BlockedHuman" */
+	wevybe_BlockedHuman: Array<ModelTypes["wevybe_BlockedHuman"]>,
+	/** fetch aggregated fields from the table: "wevybe.BlockedHuman" */
+	wevybe_BlockedHuman_aggregate: ModelTypes["wevybe_BlockedHuman_aggregate"],
+	/** fetch data from the table: "wevybe.BlockedHuman" using primary key columns */
+	wevybe_BlockedHuman_by_pk?: ModelTypes["wevybe_BlockedHuman"] | undefined,
+	/** fetch data from the table in a streaming manner: "wevybe.BlockedHuman" */
+	wevybe_BlockedHuman_stream: Array<ModelTypes["wevybe_BlockedHuman"]>,
+	/** fetch data from the table: "wevybe.FarewelledHuman" */
+	wevybe_FarewelledHuman: Array<ModelTypes["wevybe_FarewelledHuman"]>,
+	/** fetch aggregated fields from the table: "wevybe.FarewelledHuman" */
+	wevybe_FarewelledHuman_aggregate: ModelTypes["wevybe_FarewelledHuman_aggregate"],
+	/** fetch data from the table: "wevybe.FarewelledHuman" using primary key columns */
+	wevybe_FarewelledHuman_by_pk?: ModelTypes["wevybe_FarewelledHuman"] | undefined,
+	/** fetch data from the table in a streaming manner: "wevybe.FarewelledHuman" */
+	wevybe_FarewelledHuman_stream: Array<ModelTypes["wevybe_FarewelledHuman"]>,
 	/** fetch data from the table: "wevybe.Group" */
 	wevybe_Group: Array<ModelTypes["wevybe_Group"]>,
 	/** fetch data from the table: "wevybe.GroupMember" */
@@ -22689,12 +24830,28 @@ export type ModelTypes = {
 	wevybe_Key_stream: Array<ModelTypes["wevybe_Key"]>,
 	/** fetch data from the table: "wevybe.Match" */
 	wevybe_Match: Array<ModelTypes["wevybe_Match"]>,
+	/** fetch data from the table: "wevybe.MatchCode" */
+	wevybe_MatchCode: Array<ModelTypes["wevybe_MatchCode"]>,
+	/** fetch aggregated fields from the table: "wevybe.MatchCode" */
+	wevybe_MatchCode_aggregate: ModelTypes["wevybe_MatchCode_aggregate"],
+	/** fetch data from the table: "wevybe.MatchCode" using primary key columns */
+	wevybe_MatchCode_by_pk?: ModelTypes["wevybe_MatchCode"] | undefined,
+	/** fetch data from the table in a streaming manner: "wevybe.MatchCode" */
+	wevybe_MatchCode_stream: Array<ModelTypes["wevybe_MatchCode"]>,
 	/** fetch aggregated fields from the table: "wevybe.Match" */
 	wevybe_Match_aggregate: ModelTypes["wevybe_Match_aggregate"],
 	/** fetch data from the table: "wevybe.Match" using primary key columns */
 	wevybe_Match_by_pk?: ModelTypes["wevybe_Match"] | undefined,
 	/** fetch data from the table in a streaming manner: "wevybe.Match" */
 	wevybe_Match_stream: Array<ModelTypes["wevybe_Match"]>,
+	/** fetch data from the table: "wevybe.PushDevice" */
+	wevybe_PushDevice: Array<ModelTypes["wevybe_PushDevice"]>,
+	/** fetch aggregated fields from the table: "wevybe.PushDevice" */
+	wevybe_PushDevice_aggregate: ModelTypes["wevybe_PushDevice_aggregate"],
+	/** fetch data from the table: "wevybe.PushDevice" using primary key columns */
+	wevybe_PushDevice_by_pk?: ModelTypes["wevybe_PushDevice"] | undefined,
+	/** fetch data from the table in a streaming manner: "wevybe.PushDevice" */
+	wevybe_PushDevice_stream: Array<ModelTypes["wevybe_PushDevice"]>,
 	/** fetch data from the table: "wevybe.ServiceName" */
 	wevybe_ServiceName: Array<ModelTypes["wevybe_ServiceName"]>,
 	/** fetch aggregated fields from the table: "wevybe.ServiceName" */
@@ -22733,6 +24890,396 @@ export type ModelTypes = {
 	_neq?: ModelTypes["uuid"] | undefined,
 	_nin?: Array<ModelTypes["uuid"]> | undefined
 };
+	/** Here we store who has blocked who in the WeVybe network. When someone is blocked they don't recieve updates anymore. */
+["wevybe_BlockedHuman"]: {
+		blocked_id: ModelTypes["uuid"],
+	created_at: ModelTypes["bigint"],
+	creator_id: ModelTypes["uuid"]
+};
+	/** aggregated selection of "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_aggregate"]: {
+		aggregate?: ModelTypes["wevybe_BlockedHuman_aggregate_fields"] | undefined,
+	nodes: Array<ModelTypes["wevybe_BlockedHuman"]>
+};
+	["wevybe_BlockedHuman_aggregate_bool_exp"]: {
+	count?: ModelTypes["wevybe_BlockedHuman_aggregate_bool_exp_count"] | undefined
+};
+	["wevybe_BlockedHuman_aggregate_bool_exp_count"]: {
+	arguments?: Array<ModelTypes["wevybe_BlockedHuman_select_column"]> | undefined,
+	distinct?: boolean | undefined,
+	filter?: ModelTypes["wevybe_BlockedHuman_bool_exp"] | undefined,
+	predicate: ModelTypes["Int_comparison_exp"]
+};
+	/** aggregate fields of "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_aggregate_fields"]: {
+		avg?: ModelTypes["wevybe_BlockedHuman_avg_fields"] | undefined,
+	count: number,
+	max?: ModelTypes["wevybe_BlockedHuman_max_fields"] | undefined,
+	min?: ModelTypes["wevybe_BlockedHuman_min_fields"] | undefined,
+	stddev?: ModelTypes["wevybe_BlockedHuman_stddev_fields"] | undefined,
+	stddev_pop?: ModelTypes["wevybe_BlockedHuman_stddev_pop_fields"] | undefined,
+	stddev_samp?: ModelTypes["wevybe_BlockedHuman_stddev_samp_fields"] | undefined,
+	sum?: ModelTypes["wevybe_BlockedHuman_sum_fields"] | undefined,
+	var_pop?: ModelTypes["wevybe_BlockedHuman_var_pop_fields"] | undefined,
+	var_samp?: ModelTypes["wevybe_BlockedHuman_var_samp_fields"] | undefined,
+	variance?: ModelTypes["wevybe_BlockedHuman_variance_fields"] | undefined
+};
+	/** order by aggregate values of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_aggregate_order_by"]: {
+	avg?: ModelTypes["wevybe_BlockedHuman_avg_order_by"] | undefined,
+	count?: ModelTypes["order_by"] | undefined,
+	max?: ModelTypes["wevybe_BlockedHuman_max_order_by"] | undefined,
+	min?: ModelTypes["wevybe_BlockedHuman_min_order_by"] | undefined,
+	stddev?: ModelTypes["wevybe_BlockedHuman_stddev_order_by"] | undefined,
+	stddev_pop?: ModelTypes["wevybe_BlockedHuman_stddev_pop_order_by"] | undefined,
+	stddev_samp?: ModelTypes["wevybe_BlockedHuman_stddev_samp_order_by"] | undefined,
+	sum?: ModelTypes["wevybe_BlockedHuman_sum_order_by"] | undefined,
+	var_pop?: ModelTypes["wevybe_BlockedHuman_var_pop_order_by"] | undefined,
+	var_samp?: ModelTypes["wevybe_BlockedHuman_var_samp_order_by"] | undefined,
+	variance?: ModelTypes["wevybe_BlockedHuman_variance_order_by"] | undefined
+};
+	/** input type for inserting array relation for remote table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_arr_rel_insert_input"]: {
+	data: Array<ModelTypes["wevybe_BlockedHuman_insert_input"]>,
+	/** upsert condition */
+	on_conflict?: ModelTypes["wevybe_BlockedHuman_on_conflict"] | undefined
+};
+	/** aggregate avg on columns */
+["wevybe_BlockedHuman_avg_fields"]: {
+		created_at?: number | undefined
+};
+	/** order by avg() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_avg_order_by"]: {
+	created_at?: ModelTypes["order_by"] | undefined
+};
+	/** Boolean expression to filter rows from the table "wevybe.BlockedHuman". All fields are combined with a logical 'AND'. */
+["wevybe_BlockedHuman_bool_exp"]: {
+	_and?: Array<ModelTypes["wevybe_BlockedHuman_bool_exp"]> | undefined,
+	_not?: ModelTypes["wevybe_BlockedHuman_bool_exp"] | undefined,
+	_or?: Array<ModelTypes["wevybe_BlockedHuman_bool_exp"]> | undefined,
+	blocked_id?: ModelTypes["uuid_comparison_exp"] | undefined,
+	created_at?: ModelTypes["bigint_comparison_exp"] | undefined,
+	creator_id?: ModelTypes["uuid_comparison_exp"] | undefined
+};
+	["wevybe_BlockedHuman_constraint"]:wevybe_BlockedHuman_constraint;
+	/** input type for incrementing numeric columns in table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_inc_input"]: {
+	created_at?: ModelTypes["bigint"] | undefined
+};
+	/** input type for inserting data into table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_insert_input"]: {
+	blocked_id?: ModelTypes["uuid"] | undefined,
+	created_at?: ModelTypes["bigint"] | undefined,
+	creator_id?: ModelTypes["uuid"] | undefined
+};
+	/** aggregate max on columns */
+["wevybe_BlockedHuman_max_fields"]: {
+		blocked_id?: ModelTypes["uuid"] | undefined,
+	created_at?: ModelTypes["bigint"] | undefined,
+	creator_id?: ModelTypes["uuid"] | undefined
+};
+	/** order by max() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_max_order_by"]: {
+	blocked_id?: ModelTypes["order_by"] | undefined,
+	created_at?: ModelTypes["order_by"] | undefined,
+	creator_id?: ModelTypes["order_by"] | undefined
+};
+	/** aggregate min on columns */
+["wevybe_BlockedHuman_min_fields"]: {
+		blocked_id?: ModelTypes["uuid"] | undefined,
+	created_at?: ModelTypes["bigint"] | undefined,
+	creator_id?: ModelTypes["uuid"] | undefined
+};
+	/** order by min() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_min_order_by"]: {
+	blocked_id?: ModelTypes["order_by"] | undefined,
+	created_at?: ModelTypes["order_by"] | undefined,
+	creator_id?: ModelTypes["order_by"] | undefined
+};
+	/** response of any mutation on the table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_mutation_response"]: {
+		/** number of rows affected by the mutation */
+	affected_rows: number,
+	/** data from the rows affected by the mutation */
+	returning: Array<ModelTypes["wevybe_BlockedHuman"]>
+};
+	/** on_conflict condition type for table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_on_conflict"]: {
+	constraint: ModelTypes["wevybe_BlockedHuman_constraint"],
+	update_columns: Array<ModelTypes["wevybe_BlockedHuman_update_column"]>,
+	where?: ModelTypes["wevybe_BlockedHuman_bool_exp"] | undefined
+};
+	/** Ordering options when selecting data from "wevybe.BlockedHuman". */
+["wevybe_BlockedHuman_order_by"]: {
+	blocked_id?: ModelTypes["order_by"] | undefined,
+	created_at?: ModelTypes["order_by"] | undefined,
+	creator_id?: ModelTypes["order_by"] | undefined
+};
+	/** primary key columns input for table: wevybe.BlockedHuman */
+["wevybe_BlockedHuman_pk_columns_input"]: {
+	blocked_id: ModelTypes["uuid"],
+	creator_id: ModelTypes["uuid"]
+};
+	["wevybe_BlockedHuman_select_column"]:wevybe_BlockedHuman_select_column;
+	/** input type for updating data in table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_set_input"]: {
+	blocked_id?: ModelTypes["uuid"] | undefined,
+	created_at?: ModelTypes["bigint"] | undefined,
+	creator_id?: ModelTypes["uuid"] | undefined
+};
+	/** aggregate stddev on columns */
+["wevybe_BlockedHuman_stddev_fields"]: {
+		created_at?: number | undefined
+};
+	/** order by stddev() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_stddev_order_by"]: {
+	created_at?: ModelTypes["order_by"] | undefined
+};
+	/** aggregate stddev_pop on columns */
+["wevybe_BlockedHuman_stddev_pop_fields"]: {
+		created_at?: number | undefined
+};
+	/** order by stddev_pop() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_stddev_pop_order_by"]: {
+	created_at?: ModelTypes["order_by"] | undefined
+};
+	/** aggregate stddev_samp on columns */
+["wevybe_BlockedHuman_stddev_samp_fields"]: {
+		created_at?: number | undefined
+};
+	/** order by stddev_samp() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_stddev_samp_order_by"]: {
+	created_at?: ModelTypes["order_by"] | undefined
+};
+	/** Streaming cursor of the table "wevybe_BlockedHuman" */
+["wevybe_BlockedHuman_stream_cursor_input"]: {
+	/** Stream column input with initial value */
+	initial_value: ModelTypes["wevybe_BlockedHuman_stream_cursor_value_input"],
+	/** cursor ordering */
+	ordering?: ModelTypes["cursor_ordering"] | undefined
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_BlockedHuman_stream_cursor_value_input"]: {
+	blocked_id?: ModelTypes["uuid"] | undefined,
+	created_at?: ModelTypes["bigint"] | undefined,
+	creator_id?: ModelTypes["uuid"] | undefined
+};
+	/** aggregate sum on columns */
+["wevybe_BlockedHuman_sum_fields"]: {
+		created_at?: ModelTypes["bigint"] | undefined
+};
+	/** order by sum() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_sum_order_by"]: {
+	created_at?: ModelTypes["order_by"] | undefined
+};
+	["wevybe_BlockedHuman_update_column"]:wevybe_BlockedHuman_update_column;
+	["wevybe_BlockedHuman_updates"]: {
+	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ModelTypes["wevybe_BlockedHuman_inc_input"] | undefined,
+	/** sets the columns of the filtered rows to the given values */
+	_set?: ModelTypes["wevybe_BlockedHuman_set_input"] | undefined,
+	/** filter the rows which have to be updated */
+	where: ModelTypes["wevybe_BlockedHuman_bool_exp"]
+};
+	/** aggregate var_pop on columns */
+["wevybe_BlockedHuman_var_pop_fields"]: {
+		created_at?: number | undefined
+};
+	/** order by var_pop() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_var_pop_order_by"]: {
+	created_at?: ModelTypes["order_by"] | undefined
+};
+	/** aggregate var_samp on columns */
+["wevybe_BlockedHuman_var_samp_fields"]: {
+		created_at?: number | undefined
+};
+	/** order by var_samp() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_var_samp_order_by"]: {
+	created_at?: ModelTypes["order_by"] | undefined
+};
+	/** aggregate variance on columns */
+["wevybe_BlockedHuman_variance_fields"]: {
+		created_at?: number | undefined
+};
+	/** order by variance() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_variance_order_by"]: {
+	created_at?: ModelTypes["order_by"] | undefined
+};
+	/** A table of all the WeVybe humans that are deleted */
+["wevybe_FarewelledHuman"]: {
+		created_at: ModelTypes["numeric"],
+	deleted_at: ModelTypes["numeric"],
+	id: ModelTypes["uuid"],
+	invited_by?: ModelTypes["uuid"] | undefined,
+	together_since?: ModelTypes["numeric"] | undefined
+};
+	/** aggregated selection of "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_aggregate"]: {
+		aggregate?: ModelTypes["wevybe_FarewelledHuman_aggregate_fields"] | undefined,
+	nodes: Array<ModelTypes["wevybe_FarewelledHuman"]>
+};
+	/** aggregate fields of "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_aggregate_fields"]: {
+		avg?: ModelTypes["wevybe_FarewelledHuman_avg_fields"] | undefined,
+	count: number,
+	max?: ModelTypes["wevybe_FarewelledHuman_max_fields"] | undefined,
+	min?: ModelTypes["wevybe_FarewelledHuman_min_fields"] | undefined,
+	stddev?: ModelTypes["wevybe_FarewelledHuman_stddev_fields"] | undefined,
+	stddev_pop?: ModelTypes["wevybe_FarewelledHuman_stddev_pop_fields"] | undefined,
+	stddev_samp?: ModelTypes["wevybe_FarewelledHuman_stddev_samp_fields"] | undefined,
+	sum?: ModelTypes["wevybe_FarewelledHuman_sum_fields"] | undefined,
+	var_pop?: ModelTypes["wevybe_FarewelledHuman_var_pop_fields"] | undefined,
+	var_samp?: ModelTypes["wevybe_FarewelledHuman_var_samp_fields"] | undefined,
+	variance?: ModelTypes["wevybe_FarewelledHuman_variance_fields"] | undefined
+};
+	/** aggregate avg on columns */
+["wevybe_FarewelledHuman_avg_fields"]: {
+		created_at?: number | undefined,
+	deleted_at?: number | undefined,
+	together_since?: number | undefined
+};
+	/** Boolean expression to filter rows from the table "wevybe.FarewelledHuman". All fields are combined with a logical 'AND'. */
+["wevybe_FarewelledHuman_bool_exp"]: {
+	_and?: Array<ModelTypes["wevybe_FarewelledHuman_bool_exp"]> | undefined,
+	_not?: ModelTypes["wevybe_FarewelledHuman_bool_exp"] | undefined,
+	_or?: Array<ModelTypes["wevybe_FarewelledHuman_bool_exp"]> | undefined,
+	created_at?: ModelTypes["numeric_comparison_exp"] | undefined,
+	deleted_at?: ModelTypes["numeric_comparison_exp"] | undefined,
+	id?: ModelTypes["uuid_comparison_exp"] | undefined,
+	invited_by?: ModelTypes["uuid_comparison_exp"] | undefined,
+	together_since?: ModelTypes["numeric_comparison_exp"] | undefined
+};
+	["wevybe_FarewelledHuman_constraint"]:wevybe_FarewelledHuman_constraint;
+	/** input type for incrementing numeric columns in table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_inc_input"]: {
+	created_at?: ModelTypes["numeric"] | undefined,
+	deleted_at?: ModelTypes["numeric"] | undefined,
+	together_since?: ModelTypes["numeric"] | undefined
+};
+	/** input type for inserting data into table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_insert_input"]: {
+	created_at?: ModelTypes["numeric"] | undefined,
+	deleted_at?: ModelTypes["numeric"] | undefined,
+	id?: ModelTypes["uuid"] | undefined,
+	invited_by?: ModelTypes["uuid"] | undefined,
+	together_since?: ModelTypes["numeric"] | undefined
+};
+	/** aggregate max on columns */
+["wevybe_FarewelledHuman_max_fields"]: {
+		created_at?: ModelTypes["numeric"] | undefined,
+	deleted_at?: ModelTypes["numeric"] | undefined,
+	id?: ModelTypes["uuid"] | undefined,
+	invited_by?: ModelTypes["uuid"] | undefined,
+	together_since?: ModelTypes["numeric"] | undefined
+};
+	/** aggregate min on columns */
+["wevybe_FarewelledHuman_min_fields"]: {
+		created_at?: ModelTypes["numeric"] | undefined,
+	deleted_at?: ModelTypes["numeric"] | undefined,
+	id?: ModelTypes["uuid"] | undefined,
+	invited_by?: ModelTypes["uuid"] | undefined,
+	together_since?: ModelTypes["numeric"] | undefined
+};
+	/** response of any mutation on the table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_mutation_response"]: {
+		/** number of rows affected by the mutation */
+	affected_rows: number,
+	/** data from the rows affected by the mutation */
+	returning: Array<ModelTypes["wevybe_FarewelledHuman"]>
+};
+	/** on_conflict condition type for table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_on_conflict"]: {
+	constraint: ModelTypes["wevybe_FarewelledHuman_constraint"],
+	update_columns: Array<ModelTypes["wevybe_FarewelledHuman_update_column"]>,
+	where?: ModelTypes["wevybe_FarewelledHuman_bool_exp"] | undefined
+};
+	/** Ordering options when selecting data from "wevybe.FarewelledHuman". */
+["wevybe_FarewelledHuman_order_by"]: {
+	created_at?: ModelTypes["order_by"] | undefined,
+	deleted_at?: ModelTypes["order_by"] | undefined,
+	id?: ModelTypes["order_by"] | undefined,
+	invited_by?: ModelTypes["order_by"] | undefined,
+	together_since?: ModelTypes["order_by"] | undefined
+};
+	/** primary key columns input for table: wevybe.FarewelledHuman */
+["wevybe_FarewelledHuman_pk_columns_input"]: {
+	id: ModelTypes["uuid"]
+};
+	["wevybe_FarewelledHuman_select_column"]:wevybe_FarewelledHuman_select_column;
+	/** input type for updating data in table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_set_input"]: {
+	created_at?: ModelTypes["numeric"] | undefined,
+	deleted_at?: ModelTypes["numeric"] | undefined,
+	id?: ModelTypes["uuid"] | undefined,
+	invited_by?: ModelTypes["uuid"] | undefined,
+	together_since?: ModelTypes["numeric"] | undefined
+};
+	/** aggregate stddev on columns */
+["wevybe_FarewelledHuman_stddev_fields"]: {
+		created_at?: number | undefined,
+	deleted_at?: number | undefined,
+	together_since?: number | undefined
+};
+	/** aggregate stddev_pop on columns */
+["wevybe_FarewelledHuman_stddev_pop_fields"]: {
+		created_at?: number | undefined,
+	deleted_at?: number | undefined,
+	together_since?: number | undefined
+};
+	/** aggregate stddev_samp on columns */
+["wevybe_FarewelledHuman_stddev_samp_fields"]: {
+		created_at?: number | undefined,
+	deleted_at?: number | undefined,
+	together_since?: number | undefined
+};
+	/** Streaming cursor of the table "wevybe_FarewelledHuman" */
+["wevybe_FarewelledHuman_stream_cursor_input"]: {
+	/** Stream column input with initial value */
+	initial_value: ModelTypes["wevybe_FarewelledHuman_stream_cursor_value_input"],
+	/** cursor ordering */
+	ordering?: ModelTypes["cursor_ordering"] | undefined
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_FarewelledHuman_stream_cursor_value_input"]: {
+	created_at?: ModelTypes["numeric"] | undefined,
+	deleted_at?: ModelTypes["numeric"] | undefined,
+	id?: ModelTypes["uuid"] | undefined,
+	invited_by?: ModelTypes["uuid"] | undefined,
+	together_since?: ModelTypes["numeric"] | undefined
+};
+	/** aggregate sum on columns */
+["wevybe_FarewelledHuman_sum_fields"]: {
+		created_at?: ModelTypes["numeric"] | undefined,
+	deleted_at?: ModelTypes["numeric"] | undefined,
+	together_since?: ModelTypes["numeric"] | undefined
+};
+	["wevybe_FarewelledHuman_update_column"]:wevybe_FarewelledHuman_update_column;
+	["wevybe_FarewelledHuman_updates"]: {
+	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ModelTypes["wevybe_FarewelledHuman_inc_input"] | undefined,
+	/** sets the columns of the filtered rows to the given values */
+	_set?: ModelTypes["wevybe_FarewelledHuman_set_input"] | undefined,
+	/** filter the rows which have to be updated */
+	where: ModelTypes["wevybe_FarewelledHuman_bool_exp"]
+};
+	/** aggregate var_pop on columns */
+["wevybe_FarewelledHuman_var_pop_fields"]: {
+		created_at?: number | undefined,
+	deleted_at?: number | undefined,
+	together_since?: number | undefined
+};
+	/** aggregate var_samp on columns */
+["wevybe_FarewelledHuman_var_samp_fields"]: {
+		created_at?: number | undefined,
+	deleted_at?: number | undefined,
+	together_since?: number | undefined
+};
+	/** aggregate variance on columns */
+["wevybe_FarewelledHuman_variance_fields"]: {
+		created_at?: number | undefined,
+	deleted_at?: number | undefined,
+	together_since?: number | undefined
+};
 	/** Groups in the WeVybe network */
 ["wevybe_Group"]: {
 		created_at: ModelTypes["bigint"],
@@ -22740,28 +25287,31 @@ export type ModelTypes = {
 	creator: ModelTypes["wevybe_Human"],
 	creator_id: ModelTypes["uuid"],
 	id: ModelTypes["uuid"],
-	image: string,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
 	/** An array relationship */
 	members: Array<ModelTypes["wevybe_GroupMember"]>,
 	/** An aggregate relationship */
 	members_aggregate: ModelTypes["wevybe_GroupMember_aggregate"],
+	members_updated_at: ModelTypes["bigint"],
 	/** An array relationship */
 	moderators: Array<ModelTypes["wevybe_GroupModerator"]>,
 	/** An aggregate relationship */
 	moderators_aggregate: ModelTypes["wevybe_GroupModerator_aggregate"],
-	name: ModelTypes["bpchar"],
+	name: string,
 	updated_at: ModelTypes["bigint"]
 };
 	/** A member of a group */
 ["wevybe_GroupMember"]: {
 		created_at: ModelTypes["bigint"],
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted: boolean,
 	/** An object relationship */
 	group: ModelTypes["wevybe_Group"],
 	group_id: ModelTypes["uuid"],
 	/** An object relationship */
 	human: ModelTypes["wevybe_Human"],
-	human_id: ModelTypes["uuid"],
-	id: ModelTypes["uuid"]
+	human_id: ModelTypes["uuid"]
 };
 	/** aggregated selection of "wevybe.GroupMember" */
 ["wevybe_GroupMember_aggregate"]: {
@@ -22769,7 +25319,21 @@ export type ModelTypes = {
 	nodes: Array<ModelTypes["wevybe_GroupMember"]>
 };
 	["wevybe_GroupMember_aggregate_bool_exp"]: {
+	bool_and?: ModelTypes["wevybe_GroupMember_aggregate_bool_exp_bool_and"] | undefined,
+	bool_or?: ModelTypes["wevybe_GroupMember_aggregate_bool_exp_bool_or"] | undefined,
 	count?: ModelTypes["wevybe_GroupMember_aggregate_bool_exp_count"] | undefined
+};
+	["wevybe_GroupMember_aggregate_bool_exp_bool_and"]: {
+	arguments: ModelTypes["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns"],
+	distinct?: boolean | undefined,
+	filter?: ModelTypes["wevybe_GroupMember_bool_exp"] | undefined,
+	predicate: ModelTypes["Boolean_comparison_exp"]
+};
+	["wevybe_GroupMember_aggregate_bool_exp_bool_or"]: {
+	arguments: ModelTypes["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns"],
+	distinct?: boolean | undefined,
+	filter?: ModelTypes["wevybe_GroupMember_bool_exp"] | undefined,
+	predicate: ModelTypes["Boolean_comparison_exp"]
 };
 	["wevybe_GroupMember_aggregate_bool_exp_count"]: {
 	arguments?: Array<ModelTypes["wevybe_GroupMember_select_column"]> | undefined,
@@ -22825,11 +25389,11 @@ export type ModelTypes = {
 	_not?: ModelTypes["wevybe_GroupMember_bool_exp"] | undefined,
 	_or?: Array<ModelTypes["wevybe_GroupMember_bool_exp"]> | undefined,
 	created_at?: ModelTypes["bigint_comparison_exp"] | undefined,
+	deleted?: ModelTypes["Boolean_comparison_exp"] | undefined,
 	group?: ModelTypes["wevybe_Group_bool_exp"] | undefined,
 	group_id?: ModelTypes["uuid_comparison_exp"] | undefined,
 	human?: ModelTypes["wevybe_Human_bool_exp"] | undefined,
-	human_id?: ModelTypes["uuid_comparison_exp"] | undefined,
-	id?: ModelTypes["uuid_comparison_exp"] | undefined
+	human_id?: ModelTypes["uuid_comparison_exp"] | undefined
 };
 	["wevybe_GroupMember_constraint"]:wevybe_GroupMember_constraint;
 	/** input type for incrementing numeric columns in table "wevybe.GroupMember" */
@@ -22839,39 +25403,36 @@ export type ModelTypes = {
 	/** input type for inserting data into table "wevybe.GroupMember" */
 ["wevybe_GroupMember_insert_input"]: {
 	created_at?: ModelTypes["bigint"] | undefined,
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted?: boolean | undefined,
 	group?: ModelTypes["wevybe_Group_obj_rel_insert_input"] | undefined,
 	group_id?: ModelTypes["uuid"] | undefined,
 	human?: ModelTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
-	human_id?: ModelTypes["uuid"] | undefined,
-	id?: ModelTypes["uuid"] | undefined
+	human_id?: ModelTypes["uuid"] | undefined
 };
 	/** aggregate max on columns */
 ["wevybe_GroupMember_max_fields"]: {
 		created_at?: ModelTypes["bigint"] | undefined,
 	group_id?: ModelTypes["uuid"] | undefined,
-	human_id?: ModelTypes["uuid"] | undefined,
-	id?: ModelTypes["uuid"] | undefined
+	human_id?: ModelTypes["uuid"] | undefined
 };
 	/** order by max() on columns of table "wevybe.GroupMember" */
 ["wevybe_GroupMember_max_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
 	group_id?: ModelTypes["order_by"] | undefined,
-	human_id?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined
+	human_id?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate min on columns */
 ["wevybe_GroupMember_min_fields"]: {
 		created_at?: ModelTypes["bigint"] | undefined,
 	group_id?: ModelTypes["uuid"] | undefined,
-	human_id?: ModelTypes["uuid"] | undefined,
-	id?: ModelTypes["uuid"] | undefined
+	human_id?: ModelTypes["uuid"] | undefined
 };
 	/** order by min() on columns of table "wevybe.GroupMember" */
 ["wevybe_GroupMember_min_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
 	group_id?: ModelTypes["order_by"] | undefined,
-	human_id?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined
+	human_id?: ModelTypes["order_by"] | undefined
 };
 	/** response of any mutation on the table "wevybe.GroupMember" */
 ["wevybe_GroupMember_mutation_response"]: {
@@ -22895,11 +25456,11 @@ export type ModelTypes = {
 	/** Ordering options when selecting data from "wevybe.GroupMember". */
 ["wevybe_GroupMember_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	deleted?: ModelTypes["order_by"] | undefined,
 	group?: ModelTypes["wevybe_Group_order_by"] | undefined,
 	group_id?: ModelTypes["order_by"] | undefined,
 	human?: ModelTypes["wevybe_Human_order_by"] | undefined,
-	human_id?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined
+	human_id?: ModelTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: wevybe.GroupMember */
 ["wevybe_GroupMember_pk_columns_input"]: {
@@ -22907,12 +25468,15 @@ export type ModelTypes = {
 	human_id: ModelTypes["uuid"]
 };
 	["wevybe_GroupMember_select_column"]:wevybe_GroupMember_select_column;
+	["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns"]:wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns;
+	["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns"]:wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns;
 	/** input type for updating data in table "wevybe.GroupMember" */
 ["wevybe_GroupMember_set_input"]: {
 	created_at?: ModelTypes["bigint"] | undefined,
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted?: boolean | undefined,
 	group_id?: ModelTypes["uuid"] | undefined,
-	human_id?: ModelTypes["uuid"] | undefined,
-	id?: ModelTypes["uuid"] | undefined
+	human_id?: ModelTypes["uuid"] | undefined
 };
 	/** aggregate stddev on columns */
 ["wevybe_GroupMember_stddev_fields"]: {
@@ -22948,9 +25512,10 @@ export type ModelTypes = {
 	/** Initial value of the column from where the streaming should start */
 ["wevybe_GroupMember_stream_cursor_value_input"]: {
 	created_at?: ModelTypes["bigint"] | undefined,
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted?: boolean | undefined,
 	group_id?: ModelTypes["uuid"] | undefined,
-	human_id?: ModelTypes["uuid"] | undefined,
-	id?: ModelTypes["uuid"] | undefined
+	human_id?: ModelTypes["uuid"] | undefined
 };
 	/** aggregate sum on columns */
 ["wevybe_GroupMember_sum_fields"]: {
@@ -22966,6 +25531,7 @@ export type ModelTypes = {
 	_inc?: ModelTypes["wevybe_GroupMember_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["wevybe_GroupMember_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["wevybe_GroupMember_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -22999,6 +25565,7 @@ export type ModelTypes = {
 	/** An object relationship */
 	group_member?: ModelTypes["wevybe_GroupMember"] | undefined,
 	human_id: ModelTypes["uuid"],
+	/** I checked and we can actually remove this column just like members */
 	id: ModelTypes["uuid"]
 };
 	/** aggregated selection of "wevybe.GroupModerator" */
@@ -23079,6 +25646,7 @@ export type ModelTypes = {
 	group_id?: ModelTypes["uuid"] | undefined,
 	group_member?: ModelTypes["wevybe_GroupMember_obj_rel_insert_input"] | undefined,
 	human_id?: ModelTypes["uuid"] | undefined,
+	/** I checked and we can actually remove this column just like members */
 	id?: ModelTypes["uuid"] | undefined
 };
 	/** aggregate max on columns */
@@ -23086,6 +25654,7 @@ export type ModelTypes = {
 		created_at?: ModelTypes["bigint"] | undefined,
 	group_id?: ModelTypes["uuid"] | undefined,
 	human_id?: ModelTypes["uuid"] | undefined,
+	/** I checked and we can actually remove this column just like members */
 	id?: ModelTypes["uuid"] | undefined
 };
 	/** order by max() on columns of table "wevybe.GroupModerator" */
@@ -23093,6 +25662,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["order_by"] | undefined,
 	group_id?: ModelTypes["order_by"] | undefined,
 	human_id?: ModelTypes["order_by"] | undefined,
+	/** I checked and we can actually remove this column just like members */
 	id?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate min on columns */
@@ -23100,6 +25670,7 @@ export type ModelTypes = {
 		created_at?: ModelTypes["bigint"] | undefined,
 	group_id?: ModelTypes["uuid"] | undefined,
 	human_id?: ModelTypes["uuid"] | undefined,
+	/** I checked and we can actually remove this column just like members */
 	id?: ModelTypes["uuid"] | undefined
 };
 	/** order by min() on columns of table "wevybe.GroupModerator" */
@@ -23107,6 +25678,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["order_by"] | undefined,
 	group_id?: ModelTypes["order_by"] | undefined,
 	human_id?: ModelTypes["order_by"] | undefined,
+	/** I checked and we can actually remove this column just like members */
 	id?: ModelTypes["order_by"] | undefined
 };
 	/** response of any mutation on the table "wevybe.GroupModerator" */
@@ -23141,6 +25713,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint"] | undefined,
 	group_id?: ModelTypes["uuid"] | undefined,
 	human_id?: ModelTypes["uuid"] | undefined,
+	/** I checked and we can actually remove this column just like members */
 	id?: ModelTypes["uuid"] | undefined
 };
 	/** aggregate stddev on columns */
@@ -23179,6 +25752,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint"] | undefined,
 	group_id?: ModelTypes["uuid"] | undefined,
 	human_id?: ModelTypes["uuid"] | undefined,
+	/** I checked and we can actually remove this column just like members */
 	id?: ModelTypes["uuid"] | undefined
 };
 	/** aggregate sum on columns */
@@ -23195,6 +25769,7 @@ export type ModelTypes = {
 	_inc?: ModelTypes["wevybe_GroupModerator_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["wevybe_GroupModerator_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["wevybe_GroupModerator_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -23272,11 +25847,15 @@ export type ModelTypes = {
 	/** aggregate avg on columns */
 ["wevybe_Group_avg_fields"]: {
 		created_at?: number | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by avg() on columns of table "wevybe.Group" */
 ["wevybe_Group_avg_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	members_updated_at?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** Boolean expression to filter rows from the table "wevybe.Group". All fields are combined with a logical 'AND'. */
@@ -23288,18 +25867,20 @@ export type ModelTypes = {
 	creator?: ModelTypes["wevybe_Human_bool_exp"] | undefined,
 	creator_id?: ModelTypes["uuid_comparison_exp"] | undefined,
 	id?: ModelTypes["uuid_comparison_exp"] | undefined,
-	image?: ModelTypes["String_comparison_exp"] | undefined,
+	member_count?: ModelTypes["Int_comparison_exp"] | undefined,
 	members?: ModelTypes["wevybe_GroupMember_bool_exp"] | undefined,
 	members_aggregate?: ModelTypes["wevybe_GroupMember_aggregate_bool_exp"] | undefined,
+	members_updated_at?: ModelTypes["bigint_comparison_exp"] | undefined,
 	moderators?: ModelTypes["wevybe_GroupModerator_bool_exp"] | undefined,
 	moderators_aggregate?: ModelTypes["wevybe_GroupModerator_aggregate_bool_exp"] | undefined,
-	name?: ModelTypes["bpchar_comparison_exp"] | undefined,
+	name?: ModelTypes["String_comparison_exp"] | undefined,
 	updated_at?: ModelTypes["bigint_comparison_exp"] | undefined
 };
 	["wevybe_Group_constraint"]:wevybe_Group_constraint;
 	/** input type for incrementing numeric columns in table "wevybe.Group" */
 ["wevybe_Group_inc_input"]: {
 	created_at?: ModelTypes["bigint"] | undefined,
+	members_updated_at?: ModelTypes["bigint"] | undefined,
 	updated_at?: ModelTypes["bigint"] | undefined
 };
 	/** input type for inserting data into table "wevybe.Group" */
@@ -23308,10 +25889,10 @@ export type ModelTypes = {
 	creator?: ModelTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	creator_id?: ModelTypes["uuid"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
-	image?: string | undefined,
 	members?: ModelTypes["wevybe_GroupMember_arr_rel_insert_input"] | undefined,
+	members_updated_at?: ModelTypes["bigint"] | undefined,
 	moderators?: ModelTypes["wevybe_GroupModerator_arr_rel_insert_input"] | undefined,
-	name?: ModelTypes["bpchar"] | undefined,
+	name?: string | undefined,
 	updated_at?: ModelTypes["bigint"] | undefined
 };
 	/** aggregate max on columns */
@@ -23319,8 +25900,10 @@ export type ModelTypes = {
 		created_at?: ModelTypes["bigint"] | undefined,
 	creator_id?: ModelTypes["uuid"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
-	image?: string | undefined,
-	name?: ModelTypes["bpchar"] | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: ModelTypes["bigint"] | undefined,
+	name?: string | undefined,
 	updated_at?: ModelTypes["bigint"] | undefined
 };
 	/** order by max() on columns of table "wevybe.Group" */
@@ -23328,7 +25911,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["order_by"] | undefined,
 	creator_id?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
-	image?: ModelTypes["order_by"] | undefined,
+	members_updated_at?: ModelTypes["order_by"] | undefined,
 	name?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
@@ -23337,8 +25920,10 @@ export type ModelTypes = {
 		created_at?: ModelTypes["bigint"] | undefined,
 	creator_id?: ModelTypes["uuid"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
-	image?: string | undefined,
-	name?: ModelTypes["bpchar"] | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: ModelTypes["bigint"] | undefined,
+	name?: string | undefined,
 	updated_at?: ModelTypes["bigint"] | undefined
 };
 	/** order by min() on columns of table "wevybe.Group" */
@@ -23346,7 +25931,7 @@ export type ModelTypes = {
 	created_at?: ModelTypes["order_by"] | undefined,
 	creator_id?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
-	image?: ModelTypes["order_by"] | undefined,
+	members_updated_at?: ModelTypes["order_by"] | undefined,
 	name?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
@@ -23375,8 +25960,9 @@ export type ModelTypes = {
 	creator?: ModelTypes["wevybe_Human_order_by"] | undefined,
 	creator_id?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
-	image?: ModelTypes["order_by"] | undefined,
+	member_count?: ModelTypes["order_by"] | undefined,
 	members_aggregate?: ModelTypes["wevybe_GroupMember_aggregate_order_by"] | undefined,
+	members_updated_at?: ModelTypes["order_by"] | undefined,
 	moderators_aggregate?: ModelTypes["wevybe_GroupModerator_aggregate_order_by"] | undefined,
 	name?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
@@ -23391,38 +25977,50 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint"] | undefined,
 	creator_id?: ModelTypes["uuid"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
-	image?: string | undefined,
-	name?: ModelTypes["bpchar"] | undefined,
+	members_updated_at?: ModelTypes["bigint"] | undefined,
+	name?: string | undefined,
 	updated_at?: ModelTypes["bigint"] | undefined
 };
 	/** aggregate stddev on columns */
 ["wevybe_Group_stddev_fields"]: {
 		created_at?: number | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by stddev() on columns of table "wevybe.Group" */
 ["wevybe_Group_stddev_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	members_updated_at?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate stddev_pop on columns */
 ["wevybe_Group_stddev_pop_fields"]: {
 		created_at?: number | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by stddev_pop() on columns of table "wevybe.Group" */
 ["wevybe_Group_stddev_pop_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	members_updated_at?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate stddev_samp on columns */
 ["wevybe_Group_stddev_samp_fields"]: {
 		created_at?: number | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by stddev_samp() on columns of table "wevybe.Group" */
 ["wevybe_Group_stddev_samp_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	members_updated_at?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** Streaming cursor of the table "wevybe_Group" */
@@ -23437,18 +26035,22 @@ export type ModelTypes = {
 	created_at?: ModelTypes["bigint"] | undefined,
 	creator_id?: ModelTypes["uuid"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
-	image?: string | undefined,
-	name?: ModelTypes["bpchar"] | undefined,
+	members_updated_at?: ModelTypes["bigint"] | undefined,
+	name?: string | undefined,
 	updated_at?: ModelTypes["bigint"] | undefined
 };
 	/** aggregate sum on columns */
 ["wevybe_Group_sum_fields"]: {
 		created_at?: ModelTypes["bigint"] | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: ModelTypes["bigint"] | undefined,
 	updated_at?: ModelTypes["bigint"] | undefined
 };
 	/** order by sum() on columns of table "wevybe.Group" */
 ["wevybe_Group_sum_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	members_updated_at?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	["wevybe_Group_update_column"]:wevybe_Group_update_column;
@@ -23457,36 +26059,49 @@ export type ModelTypes = {
 	_inc?: ModelTypes["wevybe_Group_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["wevybe_Group_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["wevybe_Group_bool_exp"]
 };
 	/** aggregate var_pop on columns */
 ["wevybe_Group_var_pop_fields"]: {
 		created_at?: number | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by var_pop() on columns of table "wevybe.Group" */
 ["wevybe_Group_var_pop_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	members_updated_at?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate var_samp on columns */
 ["wevybe_Group_var_samp_fields"]: {
 		created_at?: number | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by var_samp() on columns of table "wevybe.Group" */
 ["wevybe_Group_var_samp_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	members_updated_at?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate variance on columns */
 ["wevybe_Group_variance_fields"]: {
 		created_at?: number | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by variance() on columns of table "wevybe.Group" */
 ["wevybe_Group_variance_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	members_updated_at?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** The humans in the wevybe network.  */
@@ -23505,7 +26120,12 @@ export type ModelTypes = {
 	groups: Array<ModelTypes["wevybe_GroupMember"]>,
 	/** An aggregate relationship */
 	groups_aggregate: ModelTypes["wevybe_GroupMember_aggregate"],
+	/** An array relationship */
+	has_blocked: Array<ModelTypes["wevybe_BlockedHuman"]>,
+	/** An aggregate relationship */
+	has_blocked_aggregate: ModelTypes["wevybe_BlockedHuman_aggregate"],
 	id: ModelTypes["uuid"],
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code: number,
 	invited_by?: ModelTypes["uuid"] | undefined,
 	/** An object relationship */
@@ -23516,12 +26136,12 @@ export type ModelTypes = {
 	invited_humans_aggregate: ModelTypes["wevybe_Human_aggregate"],
 	/** An array relationship */
 	keys: Array<ModelTypes["wevybe_Key"]>,
-	/** An array relationship */
-	keysBySpendOn: Array<ModelTypes["wevybe_Key"]>,
-	/** An aggregate relationship */
-	keysBySpendOn_aggregate: ModelTypes["wevybe_Key_aggregate"],
 	/** An aggregate relationship */
 	keys_aggregate: ModelTypes["wevybe_Key_aggregate"],
+	/** An array relationship */
+	keys_by_spend_on: Array<ModelTypes["wevybe_Key"]>,
+	/** An aggregate relationship */
+	keys_by_spend_on_aggregate: ModelTypes["wevybe_Key_aggregate"],
 	/** An array relationship */
 	matched_with: Array<ModelTypes["wevybe_Match"]>,
 	/** An aggregate relationship */
@@ -23531,13 +26151,14 @@ export type ModelTypes = {
 	/** An aggregate relationship */
 	matched_with_me_aggregate: ModelTypes["wevybe_Match_aggregate"],
 	name: string,
-	phone: ModelTypes["bpchar"],
+	phone?: ModelTypes["bpchar"] | undefined,
 	push_auth?: string | undefined,
 	push_endpoint?: string | undefined,
-	push_notifications?: boolean | undefined,
+	push_notifications: boolean,
 	push_p256dh?: string | undefined,
 	/** An object relationship */
 	spotify?: ModelTypes["spotify_Human"] | undefined,
+	status: string,
 	stripe_id?: string | undefined,
 	timezone_offset: number,
 	together_member: boolean,
@@ -23613,6 +26234,7 @@ export type ModelTypes = {
 	/** aggregate avg on columns */
 ["wevybe_Human_avg_fields"]: {
 		created_at?: number | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: number | undefined,
@@ -23621,6 +26243,7 @@ export type ModelTypes = {
 	/** order by avg() on columns of table "wevybe.Human" */
 ["wevybe_Human_avg_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ModelTypes["order_by"] | undefined,
 	timezone_offset?: ModelTypes["order_by"] | undefined,
 	together_since?: ModelTypes["order_by"] | undefined,
@@ -23640,6 +26263,8 @@ export type ModelTypes = {
 	email_notifications?: ModelTypes["Boolean_comparison_exp"] | undefined,
 	groups?: ModelTypes["wevybe_GroupMember_bool_exp"] | undefined,
 	groups_aggregate?: ModelTypes["wevybe_GroupMember_aggregate_bool_exp"] | undefined,
+	has_blocked?: ModelTypes["wevybe_BlockedHuman_bool_exp"] | undefined,
+	has_blocked_aggregate?: ModelTypes["wevybe_BlockedHuman_aggregate_bool_exp"] | undefined,
 	id?: ModelTypes["uuid_comparison_exp"] | undefined,
 	invite_code?: ModelTypes["Int_comparison_exp"] | undefined,
 	invited_by?: ModelTypes["uuid_comparison_exp"] | undefined,
@@ -23647,9 +26272,9 @@ export type ModelTypes = {
 	invited_humans?: ModelTypes["wevybe_Human_bool_exp"] | undefined,
 	invited_humans_aggregate?: ModelTypes["wevybe_Human_aggregate_bool_exp"] | undefined,
 	keys?: ModelTypes["wevybe_Key_bool_exp"] | undefined,
-	keysBySpendOn?: ModelTypes["wevybe_Key_bool_exp"] | undefined,
-	keysBySpendOn_aggregate?: ModelTypes["wevybe_Key_aggregate_bool_exp"] | undefined,
 	keys_aggregate?: ModelTypes["wevybe_Key_aggregate_bool_exp"] | undefined,
+	keys_by_spend_on?: ModelTypes["wevybe_Key_bool_exp"] | undefined,
+	keys_by_spend_on_aggregate?: ModelTypes["wevybe_Key_aggregate_bool_exp"] | undefined,
 	matched_with?: ModelTypes["wevybe_Match_bool_exp"] | undefined,
 	matched_with_aggregate?: ModelTypes["wevybe_Match_aggregate_bool_exp"] | undefined,
 	matched_with_me?: ModelTypes["wevybe_Match_bool_exp"] | undefined,
@@ -23661,6 +26286,7 @@ export type ModelTypes = {
 	push_notifications?: ModelTypes["Boolean_comparison_exp"] | undefined,
 	push_p256dh?: ModelTypes["String_comparison_exp"] | undefined,
 	spotify?: ModelTypes["spotify_Human_bool_exp"] | undefined,
+	status?: ModelTypes["String_comparison_exp"] | undefined,
 	stripe_id?: ModelTypes["String_comparison_exp"] | undefined,
 	timezone_offset?: ModelTypes["Int_comparison_exp"] | undefined,
 	together_member?: ModelTypes["Boolean_comparison_exp"] | undefined,
@@ -23673,6 +26299,7 @@ export type ModelTypes = {
 	/** input type for incrementing numeric columns in table "wevybe.Human" */
 ["wevybe_Human_inc_input"]: {
 	created_at?: ModelTypes["bigint"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: ModelTypes["bigint"] | undefined,
@@ -23687,13 +26314,15 @@ export type ModelTypes = {
 	email?: string | undefined,
 	email_notifications?: boolean | undefined,
 	groups?: ModelTypes["wevybe_GroupMember_arr_rel_insert_input"] | undefined,
+	has_blocked?: ModelTypes["wevybe_BlockedHuman_arr_rel_insert_input"] | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	invited_by?: ModelTypes["uuid"] | undefined,
 	invited_by_human?: ModelTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	invited_humans?: ModelTypes["wevybe_Human_arr_rel_insert_input"] | undefined,
 	keys?: ModelTypes["wevybe_Key_arr_rel_insert_input"] | undefined,
-	keysBySpendOn?: ModelTypes["wevybe_Key_arr_rel_insert_input"] | undefined,
+	keys_by_spend_on?: ModelTypes["wevybe_Key_arr_rel_insert_input"] | undefined,
 	matched_with?: ModelTypes["wevybe_Match_arr_rel_insert_input"] | undefined,
 	matched_with_me?: ModelTypes["wevybe_Match_arr_rel_insert_input"] | undefined,
 	name?: string | undefined,
@@ -23703,6 +26332,7 @@ export type ModelTypes = {
 	push_notifications?: boolean | undefined,
 	push_p256dh?: string | undefined,
 	spotify?: ModelTypes["spotify_Human_obj_rel_insert_input"] | undefined,
+	status?: string | undefined,
 	stripe_id?: string | undefined,
 	timezone_offset?: number | undefined,
 	together_member?: boolean | undefined,
@@ -23718,6 +26348,7 @@ export type ModelTypes = {
 	currency?: string | undefined,
 	email?: string | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	invited_by?: ModelTypes["uuid"] | undefined,
 	name?: string | undefined,
@@ -23725,6 +26356,7 @@ export type ModelTypes = {
 	push_auth?: string | undefined,
 	push_endpoint?: string | undefined,
 	push_p256dh?: string | undefined,
+	status?: string | undefined,
 	stripe_id?: string | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: ModelTypes["bigint"] | undefined,
@@ -23738,6 +26370,7 @@ export type ModelTypes = {
 	currency?: ModelTypes["order_by"] | undefined,
 	email?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ModelTypes["order_by"] | undefined,
 	invited_by?: ModelTypes["order_by"] | undefined,
 	name?: ModelTypes["order_by"] | undefined,
@@ -23745,6 +26378,7 @@ export type ModelTypes = {
 	push_auth?: ModelTypes["order_by"] | undefined,
 	push_endpoint?: ModelTypes["order_by"] | undefined,
 	push_p256dh?: ModelTypes["order_by"] | undefined,
+	status?: ModelTypes["order_by"] | undefined,
 	stripe_id?: ModelTypes["order_by"] | undefined,
 	timezone_offset?: ModelTypes["order_by"] | undefined,
 	together_since?: ModelTypes["order_by"] | undefined,
@@ -23758,6 +26392,7 @@ export type ModelTypes = {
 	currency?: string | undefined,
 	email?: string | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	invited_by?: ModelTypes["uuid"] | undefined,
 	name?: string | undefined,
@@ -23765,6 +26400,7 @@ export type ModelTypes = {
 	push_auth?: string | undefined,
 	push_endpoint?: string | undefined,
 	push_p256dh?: string | undefined,
+	status?: string | undefined,
 	stripe_id?: string | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: ModelTypes["bigint"] | undefined,
@@ -23778,6 +26414,7 @@ export type ModelTypes = {
 	currency?: ModelTypes["order_by"] | undefined,
 	email?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ModelTypes["order_by"] | undefined,
 	invited_by?: ModelTypes["order_by"] | undefined,
 	name?: ModelTypes["order_by"] | undefined,
@@ -23785,6 +26422,7 @@ export type ModelTypes = {
 	push_auth?: ModelTypes["order_by"] | undefined,
 	push_endpoint?: ModelTypes["order_by"] | undefined,
 	push_p256dh?: ModelTypes["order_by"] | undefined,
+	status?: ModelTypes["order_by"] | undefined,
 	stripe_id?: ModelTypes["order_by"] | undefined,
 	timezone_offset?: ModelTypes["order_by"] | undefined,
 	together_since?: ModelTypes["order_by"] | undefined,
@@ -23820,13 +26458,14 @@ export type ModelTypes = {
 	email?: ModelTypes["order_by"] | undefined,
 	email_notifications?: ModelTypes["order_by"] | undefined,
 	groups_aggregate?: ModelTypes["wevybe_GroupMember_aggregate_order_by"] | undefined,
+	has_blocked_aggregate?: ModelTypes["wevybe_BlockedHuman_aggregate_order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
 	invite_code?: ModelTypes["order_by"] | undefined,
 	invited_by?: ModelTypes["order_by"] | undefined,
 	invited_by_human?: ModelTypes["wevybe_Human_order_by"] | undefined,
 	invited_humans_aggregate?: ModelTypes["wevybe_Human_aggregate_order_by"] | undefined,
-	keysBySpendOn_aggregate?: ModelTypes["wevybe_Key_aggregate_order_by"] | undefined,
 	keys_aggregate?: ModelTypes["wevybe_Key_aggregate_order_by"] | undefined,
+	keys_by_spend_on_aggregate?: ModelTypes["wevybe_Key_aggregate_order_by"] | undefined,
 	matched_with_aggregate?: ModelTypes["wevybe_Match_aggregate_order_by"] | undefined,
 	matched_with_me_aggregate?: ModelTypes["wevybe_Match_aggregate_order_by"] | undefined,
 	name?: ModelTypes["order_by"] | undefined,
@@ -23836,6 +26475,7 @@ export type ModelTypes = {
 	push_notifications?: ModelTypes["order_by"] | undefined,
 	push_p256dh?: ModelTypes["order_by"] | undefined,
 	spotify?: ModelTypes["spotify_Human_order_by"] | undefined,
+	status?: ModelTypes["order_by"] | undefined,
 	stripe_id?: ModelTypes["order_by"] | undefined,
 	timezone_offset?: ModelTypes["order_by"] | undefined,
 	together_member?: ModelTypes["order_by"] | undefined,
@@ -23858,6 +26498,7 @@ export type ModelTypes = {
 	email?: string | undefined,
 	email_notifications?: boolean | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	invited_by?: ModelTypes["uuid"] | undefined,
 	name?: string | undefined,
@@ -23866,6 +26507,7 @@ export type ModelTypes = {
 	push_endpoint?: string | undefined,
 	push_notifications?: boolean | undefined,
 	push_p256dh?: string | undefined,
+	status?: string | undefined,
 	stripe_id?: string | undefined,
 	timezone_offset?: number | undefined,
 	together_member?: boolean | undefined,
@@ -23877,6 +26519,7 @@ export type ModelTypes = {
 	/** aggregate stddev on columns */
 ["wevybe_Human_stddev_fields"]: {
 		created_at?: number | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: number | undefined,
@@ -23885,6 +26528,7 @@ export type ModelTypes = {
 	/** order by stddev() on columns of table "wevybe.Human" */
 ["wevybe_Human_stddev_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ModelTypes["order_by"] | undefined,
 	timezone_offset?: ModelTypes["order_by"] | undefined,
 	together_since?: ModelTypes["order_by"] | undefined,
@@ -23893,6 +26537,7 @@ export type ModelTypes = {
 	/** aggregate stddev_pop on columns */
 ["wevybe_Human_stddev_pop_fields"]: {
 		created_at?: number | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: number | undefined,
@@ -23901,6 +26546,7 @@ export type ModelTypes = {
 	/** order by stddev_pop() on columns of table "wevybe.Human" */
 ["wevybe_Human_stddev_pop_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ModelTypes["order_by"] | undefined,
 	timezone_offset?: ModelTypes["order_by"] | undefined,
 	together_since?: ModelTypes["order_by"] | undefined,
@@ -23909,6 +26555,7 @@ export type ModelTypes = {
 	/** aggregate stddev_samp on columns */
 ["wevybe_Human_stddev_samp_fields"]: {
 		created_at?: number | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: number | undefined,
@@ -23917,6 +26564,7 @@ export type ModelTypes = {
 	/** order by stddev_samp() on columns of table "wevybe.Human" */
 ["wevybe_Human_stddev_samp_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ModelTypes["order_by"] | undefined,
 	timezone_offset?: ModelTypes["order_by"] | undefined,
 	together_since?: ModelTypes["order_by"] | undefined,
@@ -23936,6 +26584,7 @@ export type ModelTypes = {
 	email?: string | undefined,
 	email_notifications?: boolean | undefined,
 	id?: ModelTypes["uuid"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	invited_by?: ModelTypes["uuid"] | undefined,
 	name?: string | undefined,
@@ -23944,6 +26593,7 @@ export type ModelTypes = {
 	push_endpoint?: string | undefined,
 	push_notifications?: boolean | undefined,
 	push_p256dh?: string | undefined,
+	status?: string | undefined,
 	stripe_id?: string | undefined,
 	timezone_offset?: number | undefined,
 	together_member?: boolean | undefined,
@@ -23955,6 +26605,7 @@ export type ModelTypes = {
 	/** aggregate sum on columns */
 ["wevybe_Human_sum_fields"]: {
 		created_at?: ModelTypes["bigint"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: ModelTypes["bigint"] | undefined,
@@ -23963,6 +26614,7 @@ export type ModelTypes = {
 	/** order by sum() on columns of table "wevybe.Human" */
 ["wevybe_Human_sum_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ModelTypes["order_by"] | undefined,
 	timezone_offset?: ModelTypes["order_by"] | undefined,
 	together_since?: ModelTypes["order_by"] | undefined,
@@ -23974,11 +26626,13 @@ export type ModelTypes = {
 	_inc?: ModelTypes["wevybe_Human_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["wevybe_Human_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["wevybe_Human_bool_exp"]
 };
 	/** aggregate var_pop on columns */
 ["wevybe_Human_var_pop_fields"]: {
 		created_at?: number | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: number | undefined,
@@ -23987,6 +26641,7 @@ export type ModelTypes = {
 	/** order by var_pop() on columns of table "wevybe.Human" */
 ["wevybe_Human_var_pop_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ModelTypes["order_by"] | undefined,
 	timezone_offset?: ModelTypes["order_by"] | undefined,
 	together_since?: ModelTypes["order_by"] | undefined,
@@ -23995,6 +26650,7 @@ export type ModelTypes = {
 	/** aggregate var_samp on columns */
 ["wevybe_Human_var_samp_fields"]: {
 		created_at?: number | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: number | undefined,
@@ -24003,6 +26659,7 @@ export type ModelTypes = {
 	/** order by var_samp() on columns of table "wevybe.Human" */
 ["wevybe_Human_var_samp_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ModelTypes["order_by"] | undefined,
 	timezone_offset?: ModelTypes["order_by"] | undefined,
 	together_since?: ModelTypes["order_by"] | undefined,
@@ -24011,6 +26668,7 @@ export type ModelTypes = {
 	/** aggregate variance on columns */
 ["wevybe_Human_variance_fields"]: {
 		created_at?: number | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: number | undefined,
@@ -24019,6 +26677,7 @@ export type ModelTypes = {
 	/** order by variance() on columns of table "wevybe.Human" */
 ["wevybe_Human_variance_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: ModelTypes["order_by"] | undefined,
 	timezone_offset?: ModelTypes["order_by"] | undefined,
 	together_since?: ModelTypes["order_by"] | undefined,
@@ -24027,8 +26686,11 @@ export type ModelTypes = {
 	/** The keys that you can use to sync up with people */
 ["wevybe_Key"]: {
 		created_at: ModelTypes["bigint"],
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled: boolean,
 	id: ModelTypes["uuid"],
 	invited?: ModelTypes["uuid"] | undefined,
+	muted: boolean,
 	/** An object relationship */
 	owner?: ModelTypes["wevybe_Human"] | undefined,
 	owner_id?: ModelTypes["uuid"] | undefined,
@@ -24116,8 +26778,10 @@ export type ModelTypes = {
 	_not?: ModelTypes["wevybe_Key_bool_exp"] | undefined,
 	_or?: Array<ModelTypes["wevybe_Key_bool_exp"]> | undefined,
 	created_at?: ModelTypes["bigint_comparison_exp"] | undefined,
+	disabled?: ModelTypes["Boolean_comparison_exp"] | undefined,
 	id?: ModelTypes["uuid_comparison_exp"] | undefined,
 	invited?: ModelTypes["uuid_comparison_exp"] | undefined,
+	muted?: ModelTypes["Boolean_comparison_exp"] | undefined,
 	owner?: ModelTypes["wevybe_Human_bool_exp"] | undefined,
 	owner_id?: ModelTypes["uuid_comparison_exp"] | undefined,
 	spent_on?: ModelTypes["wevybe_Human_bool_exp"] | undefined,
@@ -24134,8 +26798,11 @@ export type ModelTypes = {
 	/** input type for inserting data into table "wevybe.Key" */
 ["wevybe_Key_insert_input"]: {
 	created_at?: ModelTypes["bigint"] | undefined,
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled?: boolean | undefined,
 	id?: ModelTypes["uuid"] | undefined,
 	invited?: ModelTypes["uuid"] | undefined,
+	muted?: boolean | undefined,
 	owner?: ModelTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	owner_id?: ModelTypes["uuid"] | undefined,
 	spent_on?: ModelTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
@@ -24195,8 +26862,10 @@ export type ModelTypes = {
 	/** Ordering options when selecting data from "wevybe.Key". */
 ["wevybe_Key_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
+	disabled?: ModelTypes["order_by"] | undefined,
 	id?: ModelTypes["order_by"] | undefined,
 	invited?: ModelTypes["order_by"] | undefined,
+	muted?: ModelTypes["order_by"] | undefined,
 	owner?: ModelTypes["wevybe_Human_order_by"] | undefined,
 	owner_id?: ModelTypes["order_by"] | undefined,
 	spent_on?: ModelTypes["wevybe_Human_order_by"] | undefined,
@@ -24214,8 +26883,11 @@ export type ModelTypes = {
 	/** input type for updating data in table "wevybe.Key" */
 ["wevybe_Key_set_input"]: {
 	created_at?: ModelTypes["bigint"] | undefined,
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled?: boolean | undefined,
 	id?: ModelTypes["uuid"] | undefined,
 	invited?: ModelTypes["uuid"] | undefined,
+	muted?: boolean | undefined,
 	owner_id?: ModelTypes["uuid"] | undefined,
 	spent_on_id?: ModelTypes["uuid"] | undefined,
 	subscription?: boolean | undefined,
@@ -24261,8 +26933,11 @@ export type ModelTypes = {
 	/** Initial value of the column from where the streaming should start */
 ["wevybe_Key_stream_cursor_value_input"]: {
 	created_at?: ModelTypes["bigint"] | undefined,
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled?: boolean | undefined,
 	id?: ModelTypes["uuid"] | undefined,
 	invited?: ModelTypes["uuid"] | undefined,
+	muted?: boolean | undefined,
 	owner_id?: ModelTypes["uuid"] | undefined,
 	spent_on_id?: ModelTypes["uuid"] | undefined,
 	subscription?: boolean | undefined,
@@ -24284,6 +26959,7 @@ export type ModelTypes = {
 	_inc?: ModelTypes["wevybe_Key_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["wevybe_Key_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["wevybe_Key_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -24316,17 +26992,239 @@ export type ModelTypes = {
 	created_at?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
-	/** A Match on the WeVybe network */
+	/** A Match on the WeVybe Network  */
 ["wevybe_Match"]: {
-		created_at: ModelTypes["bigint"],
+		/** Code that was used to create match */
+	code?: string | undefined,
+	created_at: ModelTypes["bigint"],
 	/** An object relationship */
 	creator: ModelTypes["wevybe_Human"],
 	creator_id: ModelTypes["uuid"],
-	id: ModelTypes["bigint"],
-	receiver_id: ModelTypes["uuid"],
+	hidden: boolean,
 	/** An object relationship */
-	reciever: ModelTypes["wevybe_Human"],
+	receiver?: ModelTypes["wevybe_Human"] | undefined,
+	receiver_id: ModelTypes["uuid"],
 	updated_at?: ModelTypes["bigint"] | undefined
+};
+	/** Stores the match codes used to create matches between people, DONT DELETE THESE because then the match goes as well */
+["wevybe_MatchCode"]: {
+		/** Number of times this invite match code has been used */
+	clicks: number,
+	code: string,
+	created_at: ModelTypes["bigint"],
+	/** An object relationship */
+	creator: ModelTypes["wevybe_Human"],
+	creator_id: ModelTypes["uuid"],
+	/** Wether or not this invite should become invalid after being used */
+	forever: boolean,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at: ModelTypes["bigint"]
+};
+	/** aggregated selection of "wevybe.MatchCode" */
+["wevybe_MatchCode_aggregate"]: {
+		aggregate?: ModelTypes["wevybe_MatchCode_aggregate_fields"] | undefined,
+	nodes: Array<ModelTypes["wevybe_MatchCode"]>
+};
+	/** aggregate fields of "wevybe.MatchCode" */
+["wevybe_MatchCode_aggregate_fields"]: {
+		avg?: ModelTypes["wevybe_MatchCode_avg_fields"] | undefined,
+	count: number,
+	max?: ModelTypes["wevybe_MatchCode_max_fields"] | undefined,
+	min?: ModelTypes["wevybe_MatchCode_min_fields"] | undefined,
+	stddev?: ModelTypes["wevybe_MatchCode_stddev_fields"] | undefined,
+	stddev_pop?: ModelTypes["wevybe_MatchCode_stddev_pop_fields"] | undefined,
+	stddev_samp?: ModelTypes["wevybe_MatchCode_stddev_samp_fields"] | undefined,
+	sum?: ModelTypes["wevybe_MatchCode_sum_fields"] | undefined,
+	var_pop?: ModelTypes["wevybe_MatchCode_var_pop_fields"] | undefined,
+	var_samp?: ModelTypes["wevybe_MatchCode_var_samp_fields"] | undefined,
+	variance?: ModelTypes["wevybe_MatchCode_variance_fields"] | undefined
+};
+	/** aggregate avg on columns */
+["wevybe_MatchCode_avg_fields"]: {
+		/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: number | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: number | undefined
+};
+	/** Boolean expression to filter rows from the table "wevybe.MatchCode". All fields are combined with a logical 'AND'. */
+["wevybe_MatchCode_bool_exp"]: {
+	_and?: Array<ModelTypes["wevybe_MatchCode_bool_exp"]> | undefined,
+	_not?: ModelTypes["wevybe_MatchCode_bool_exp"] | undefined,
+	_or?: Array<ModelTypes["wevybe_MatchCode_bool_exp"]> | undefined,
+	clicks?: ModelTypes["Int_comparison_exp"] | undefined,
+	code?: ModelTypes["String_comparison_exp"] | undefined,
+	created_at?: ModelTypes["bigint_comparison_exp"] | undefined,
+	creator?: ModelTypes["wevybe_Human_bool_exp"] | undefined,
+	creator_id?: ModelTypes["uuid_comparison_exp"] | undefined,
+	forever?: ModelTypes["Boolean_comparison_exp"] | undefined,
+	used_at?: ModelTypes["bigint_comparison_exp"] | undefined
+};
+	["wevybe_MatchCode_constraint"]:wevybe_MatchCode_constraint;
+	/** input type for incrementing numeric columns in table "wevybe.MatchCode" */
+["wevybe_MatchCode_inc_input"]: {
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: ModelTypes["bigint"] | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ModelTypes["bigint"] | undefined
+};
+	/** input type for inserting data into table "wevybe.MatchCode" */
+["wevybe_MatchCode_insert_input"]: {
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	code?: string | undefined,
+	created_at?: ModelTypes["bigint"] | undefined,
+	creator?: ModelTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
+	creator_id?: ModelTypes["uuid"] | undefined,
+	/** Wether or not this invite should become invalid after being used */
+	forever?: boolean | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ModelTypes["bigint"] | undefined
+};
+	/** aggregate max on columns */
+["wevybe_MatchCode_max_fields"]: {
+		/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	code?: string | undefined,
+	created_at?: ModelTypes["bigint"] | undefined,
+	creator_id?: ModelTypes["uuid"] | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ModelTypes["bigint"] | undefined
+};
+	/** aggregate min on columns */
+["wevybe_MatchCode_min_fields"]: {
+		/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	code?: string | undefined,
+	created_at?: ModelTypes["bigint"] | undefined,
+	creator_id?: ModelTypes["uuid"] | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ModelTypes["bigint"] | undefined
+};
+	/** response of any mutation on the table "wevybe.MatchCode" */
+["wevybe_MatchCode_mutation_response"]: {
+		/** number of rows affected by the mutation */
+	affected_rows: number,
+	/** data from the rows affected by the mutation */
+	returning: Array<ModelTypes["wevybe_MatchCode"]>
+};
+	/** on_conflict condition type for table "wevybe.MatchCode" */
+["wevybe_MatchCode_on_conflict"]: {
+	constraint: ModelTypes["wevybe_MatchCode_constraint"],
+	update_columns: Array<ModelTypes["wevybe_MatchCode_update_column"]>,
+	where?: ModelTypes["wevybe_MatchCode_bool_exp"] | undefined
+};
+	/** Ordering options when selecting data from "wevybe.MatchCode". */
+["wevybe_MatchCode_order_by"]: {
+	clicks?: ModelTypes["order_by"] | undefined,
+	code?: ModelTypes["order_by"] | undefined,
+	created_at?: ModelTypes["order_by"] | undefined,
+	creator?: ModelTypes["wevybe_Human_order_by"] | undefined,
+	creator_id?: ModelTypes["order_by"] | undefined,
+	forever?: ModelTypes["order_by"] | undefined,
+	used_at?: ModelTypes["order_by"] | undefined
+};
+	/** primary key columns input for table: wevybe.MatchCode */
+["wevybe_MatchCode_pk_columns_input"]: {
+	code: string
+};
+	["wevybe_MatchCode_select_column"]:wevybe_MatchCode_select_column;
+	/** input type for updating data in table "wevybe.MatchCode" */
+["wevybe_MatchCode_set_input"]: {
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	code?: string | undefined,
+	created_at?: ModelTypes["bigint"] | undefined,
+	creator_id?: ModelTypes["uuid"] | undefined,
+	/** Wether or not this invite should become invalid after being used */
+	forever?: boolean | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ModelTypes["bigint"] | undefined
+};
+	/** aggregate stddev on columns */
+["wevybe_MatchCode_stddev_fields"]: {
+		/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: number | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: number | undefined
+};
+	/** aggregate stddev_pop on columns */
+["wevybe_MatchCode_stddev_pop_fields"]: {
+		/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: number | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: number | undefined
+};
+	/** aggregate stddev_samp on columns */
+["wevybe_MatchCode_stddev_samp_fields"]: {
+		/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: number | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: number | undefined
+};
+	/** Streaming cursor of the table "wevybe_MatchCode" */
+["wevybe_MatchCode_stream_cursor_input"]: {
+	/** Stream column input with initial value */
+	initial_value: ModelTypes["wevybe_MatchCode_stream_cursor_value_input"],
+	/** cursor ordering */
+	ordering?: ModelTypes["cursor_ordering"] | undefined
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_MatchCode_stream_cursor_value_input"]: {
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	code?: string | undefined,
+	created_at?: ModelTypes["bigint"] | undefined,
+	creator_id?: ModelTypes["uuid"] | undefined,
+	/** Wether or not this invite should become invalid after being used */
+	forever?: boolean | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ModelTypes["bigint"] | undefined
+};
+	/** aggregate sum on columns */
+["wevybe_MatchCode_sum_fields"]: {
+		/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: ModelTypes["bigint"] | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: ModelTypes["bigint"] | undefined
+};
+	["wevybe_MatchCode_update_column"]:wevybe_MatchCode_update_column;
+	["wevybe_MatchCode_updates"]: {
+	/** increments the numeric columns with given value of the filtered values */
+	_inc?: ModelTypes["wevybe_MatchCode_inc_input"] | undefined,
+	/** sets the columns of the filtered rows to the given values */
+	_set?: ModelTypes["wevybe_MatchCode_set_input"] | undefined,
+	/** filter the rows which have to be updated */
+	where: ModelTypes["wevybe_MatchCode_bool_exp"]
+};
+	/** aggregate var_pop on columns */
+["wevybe_MatchCode_var_pop_fields"]: {
+		/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: number | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: number | undefined
+};
+	/** aggregate var_samp on columns */
+["wevybe_MatchCode_var_samp_fields"]: {
+		/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: number | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: number | undefined
+};
+	/** aggregate variance on columns */
+["wevybe_MatchCode_variance_fields"]: {
+		/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: number | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: number | undefined
 };
 	/** aggregated selection of "wevybe.Match" */
 ["wevybe_Match_aggregate"]: {
@@ -24334,7 +27232,21 @@ export type ModelTypes = {
 	nodes: Array<ModelTypes["wevybe_Match"]>
 };
 	["wevybe_Match_aggregate_bool_exp"]: {
+	bool_and?: ModelTypes["wevybe_Match_aggregate_bool_exp_bool_and"] | undefined,
+	bool_or?: ModelTypes["wevybe_Match_aggregate_bool_exp_bool_or"] | undefined,
 	count?: ModelTypes["wevybe_Match_aggregate_bool_exp_count"] | undefined
+};
+	["wevybe_Match_aggregate_bool_exp_bool_and"]: {
+	arguments: ModelTypes["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns"],
+	distinct?: boolean | undefined,
+	filter?: ModelTypes["wevybe_Match_bool_exp"] | undefined,
+	predicate: ModelTypes["Boolean_comparison_exp"]
+};
+	["wevybe_Match_aggregate_bool_exp_bool_or"]: {
+	arguments: ModelTypes["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns"],
+	distinct?: boolean | undefined,
+	filter?: ModelTypes["wevybe_Match_bool_exp"] | undefined,
+	predicate: ModelTypes["Boolean_comparison_exp"]
 };
 	["wevybe_Match_aggregate_bool_exp_count"]: {
 	arguments?: Array<ModelTypes["wevybe_Match_select_column"]> | undefined,
@@ -24379,13 +27291,11 @@ export type ModelTypes = {
 	/** aggregate avg on columns */
 ["wevybe_Match_avg_fields"]: {
 		created_at?: number | undefined,
-	id?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by avg() on columns of table "wevybe.Match" */
 ["wevybe_Match_avg_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** Boolean expression to filter rows from the table "wevybe.Match". All fields are combined with a logical 'AND'. */
@@ -24393,60 +27303,66 @@ export type ModelTypes = {
 	_and?: Array<ModelTypes["wevybe_Match_bool_exp"]> | undefined,
 	_not?: ModelTypes["wevybe_Match_bool_exp"] | undefined,
 	_or?: Array<ModelTypes["wevybe_Match_bool_exp"]> | undefined,
+	code?: ModelTypes["String_comparison_exp"] | undefined,
 	created_at?: ModelTypes["bigint_comparison_exp"] | undefined,
 	creator?: ModelTypes["wevybe_Human_bool_exp"] | undefined,
 	creator_id?: ModelTypes["uuid_comparison_exp"] | undefined,
-	id?: ModelTypes["bigint_comparison_exp"] | undefined,
+	hidden?: ModelTypes["Boolean_comparison_exp"] | undefined,
+	receiver?: ModelTypes["wevybe_Human_bool_exp"] | undefined,
 	receiver_id?: ModelTypes["uuid_comparison_exp"] | undefined,
-	reciever?: ModelTypes["wevybe_Human_bool_exp"] | undefined,
 	updated_at?: ModelTypes["bigint_comparison_exp"] | undefined
 };
 	["wevybe_Match_constraint"]:wevybe_Match_constraint;
 	/** input type for incrementing numeric columns in table "wevybe.Match" */
 ["wevybe_Match_inc_input"]: {
 	created_at?: ModelTypes["bigint"] | undefined,
-	id?: ModelTypes["bigint"] | undefined,
 	updated_at?: ModelTypes["bigint"] | undefined
 };
 	/** input type for inserting data into table "wevybe.Match" */
 ["wevybe_Match_insert_input"]: {
+	/** Code that was used to create match */
+	code?: string | undefined,
 	created_at?: ModelTypes["bigint"] | undefined,
 	creator?: ModelTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	creator_id?: ModelTypes["uuid"] | undefined,
-	id?: ModelTypes["bigint"] | undefined,
+	hidden?: boolean | undefined,
+	receiver?: ModelTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	receiver_id?: ModelTypes["uuid"] | undefined,
-	reciever?: ModelTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	updated_at?: ModelTypes["bigint"] | undefined
 };
 	/** aggregate max on columns */
 ["wevybe_Match_max_fields"]: {
-		created_at?: ModelTypes["bigint"] | undefined,
+		/** Code that was used to create match */
+	code?: string | undefined,
+	created_at?: ModelTypes["bigint"] | undefined,
 	creator_id?: ModelTypes["uuid"] | undefined,
-	id?: ModelTypes["bigint"] | undefined,
 	receiver_id?: ModelTypes["uuid"] | undefined,
 	updated_at?: ModelTypes["bigint"] | undefined
 };
 	/** order by max() on columns of table "wevybe.Match" */
 ["wevybe_Match_max_order_by"]: {
+	/** Code that was used to create match */
+	code?: ModelTypes["order_by"] | undefined,
 	created_at?: ModelTypes["order_by"] | undefined,
 	creator_id?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined,
 	receiver_id?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate min on columns */
 ["wevybe_Match_min_fields"]: {
-		created_at?: ModelTypes["bigint"] | undefined,
+		/** Code that was used to create match */
+	code?: string | undefined,
+	created_at?: ModelTypes["bigint"] | undefined,
 	creator_id?: ModelTypes["uuid"] | undefined,
-	id?: ModelTypes["bigint"] | undefined,
 	receiver_id?: ModelTypes["uuid"] | undefined,
 	updated_at?: ModelTypes["bigint"] | undefined
 };
 	/** order by min() on columns of table "wevybe.Match" */
 ["wevybe_Match_min_order_by"]: {
+	/** Code that was used to create match */
+	code?: ModelTypes["order_by"] | undefined,
 	created_at?: ModelTypes["order_by"] | undefined,
 	creator_id?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined,
 	receiver_id?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
@@ -24465,61 +27381,61 @@ export type ModelTypes = {
 };
 	/** Ordering options when selecting data from "wevybe.Match". */
 ["wevybe_Match_order_by"]: {
+	code?: ModelTypes["order_by"] | undefined,
 	created_at?: ModelTypes["order_by"] | undefined,
 	creator?: ModelTypes["wevybe_Human_order_by"] | undefined,
 	creator_id?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined,
+	hidden?: ModelTypes["order_by"] | undefined,
+	receiver?: ModelTypes["wevybe_Human_order_by"] | undefined,
 	receiver_id?: ModelTypes["order_by"] | undefined,
-	reciever?: ModelTypes["wevybe_Human_order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: wevybe.Match */
 ["wevybe_Match_pk_columns_input"]: {
-	id: ModelTypes["bigint"]
+	creator_id: ModelTypes["uuid"],
+	receiver_id: ModelTypes["uuid"]
 };
 	["wevybe_Match_select_column"]:wevybe_Match_select_column;
+	["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns"]:wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns;
+	["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns"]:wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns;
 	/** input type for updating data in table "wevybe.Match" */
 ["wevybe_Match_set_input"]: {
+	/** Code that was used to create match */
+	code?: string | undefined,
 	created_at?: ModelTypes["bigint"] | undefined,
 	creator_id?: ModelTypes["uuid"] | undefined,
-	id?: ModelTypes["bigint"] | undefined,
+	hidden?: boolean | undefined,
 	receiver_id?: ModelTypes["uuid"] | undefined,
 	updated_at?: ModelTypes["bigint"] | undefined
 };
 	/** aggregate stddev on columns */
 ["wevybe_Match_stddev_fields"]: {
 		created_at?: number | undefined,
-	id?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by stddev() on columns of table "wevybe.Match" */
 ["wevybe_Match_stddev_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate stddev_pop on columns */
 ["wevybe_Match_stddev_pop_fields"]: {
 		created_at?: number | undefined,
-	id?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by stddev_pop() on columns of table "wevybe.Match" */
 ["wevybe_Match_stddev_pop_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate stddev_samp on columns */
 ["wevybe_Match_stddev_samp_fields"]: {
 		created_at?: number | undefined,
-	id?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by stddev_samp() on columns of table "wevybe.Match" */
 ["wevybe_Match_stddev_samp_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** Streaming cursor of the table "wevybe_Match" */
@@ -24531,22 +27447,22 @@ export type ModelTypes = {
 };
 	/** Initial value of the column from where the streaming should start */
 ["wevybe_Match_stream_cursor_value_input"]: {
+	/** Code that was used to create match */
+	code?: string | undefined,
 	created_at?: ModelTypes["bigint"] | undefined,
 	creator_id?: ModelTypes["uuid"] | undefined,
-	id?: ModelTypes["bigint"] | undefined,
+	hidden?: boolean | undefined,
 	receiver_id?: ModelTypes["uuid"] | undefined,
 	updated_at?: ModelTypes["bigint"] | undefined
 };
 	/** aggregate sum on columns */
 ["wevybe_Match_sum_fields"]: {
 		created_at?: ModelTypes["bigint"] | undefined,
-	id?: ModelTypes["bigint"] | undefined,
 	updated_at?: ModelTypes["bigint"] | undefined
 };
 	/** order by sum() on columns of table "wevybe.Match" */
 ["wevybe_Match_sum_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	["wevybe_Match_update_column"]:wevybe_Match_update_column;
@@ -24555,43 +27471,147 @@ export type ModelTypes = {
 	_inc?: ModelTypes["wevybe_Match_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["wevybe_Match_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["wevybe_Match_bool_exp"]
 };
 	/** aggregate var_pop on columns */
 ["wevybe_Match_var_pop_fields"]: {
 		created_at?: number | undefined,
-	id?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by var_pop() on columns of table "wevybe.Match" */
 ["wevybe_Match_var_pop_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate var_samp on columns */
 ["wevybe_Match_var_samp_fields"]: {
 		created_at?: number | undefined,
-	id?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by var_samp() on columns of table "wevybe.Match" */
 ["wevybe_Match_var_samp_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
 };
 	/** aggregate variance on columns */
 ["wevybe_Match_variance_fields"]: {
 		created_at?: number | undefined,
-	id?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by variance() on columns of table "wevybe.Match" */
 ["wevybe_Match_variance_order_by"]: {
 	created_at?: ModelTypes["order_by"] | undefined,
-	id?: ModelTypes["order_by"] | undefined,
 	updated_at?: ModelTypes["order_by"] | undefined
+};
+	/** Devices we can send push notifications to */
+["wevybe_PushDevice"]: {
+		auth: string,
+	endpoint: string,
+	owner_id: ModelTypes["uuid"],
+	p256ph: string,
+	subbed: boolean
+};
+	/** aggregated selection of "wevybe.PushDevice" */
+["wevybe_PushDevice_aggregate"]: {
+		aggregate?: ModelTypes["wevybe_PushDevice_aggregate_fields"] | undefined,
+	nodes: Array<ModelTypes["wevybe_PushDevice"]>
+};
+	/** aggregate fields of "wevybe.PushDevice" */
+["wevybe_PushDevice_aggregate_fields"]: {
+		count: number,
+	max?: ModelTypes["wevybe_PushDevice_max_fields"] | undefined,
+	min?: ModelTypes["wevybe_PushDevice_min_fields"] | undefined
+};
+	/** Boolean expression to filter rows from the table "wevybe.PushDevice". All fields are combined with a logical 'AND'. */
+["wevybe_PushDevice_bool_exp"]: {
+	_and?: Array<ModelTypes["wevybe_PushDevice_bool_exp"]> | undefined,
+	_not?: ModelTypes["wevybe_PushDevice_bool_exp"] | undefined,
+	_or?: Array<ModelTypes["wevybe_PushDevice_bool_exp"]> | undefined,
+	auth?: ModelTypes["String_comparison_exp"] | undefined,
+	endpoint?: ModelTypes["String_comparison_exp"] | undefined,
+	owner_id?: ModelTypes["uuid_comparison_exp"] | undefined,
+	p256ph?: ModelTypes["String_comparison_exp"] | undefined,
+	subbed?: ModelTypes["Boolean_comparison_exp"] | undefined
+};
+	["wevybe_PushDevice_constraint"]:wevybe_PushDevice_constraint;
+	/** input type for inserting data into table "wevybe.PushDevice" */
+["wevybe_PushDevice_insert_input"]: {
+	auth?: string | undefined,
+	endpoint?: string | undefined,
+	owner_id?: ModelTypes["uuid"] | undefined,
+	p256ph?: string | undefined,
+	subbed?: boolean | undefined
+};
+	/** aggregate max on columns */
+["wevybe_PushDevice_max_fields"]: {
+		auth?: string | undefined,
+	endpoint?: string | undefined,
+	owner_id?: ModelTypes["uuid"] | undefined,
+	p256ph?: string | undefined
+};
+	/** aggregate min on columns */
+["wevybe_PushDevice_min_fields"]: {
+		auth?: string | undefined,
+	endpoint?: string | undefined,
+	owner_id?: ModelTypes["uuid"] | undefined,
+	p256ph?: string | undefined
+};
+	/** response of any mutation on the table "wevybe.PushDevice" */
+["wevybe_PushDevice_mutation_response"]: {
+		/** number of rows affected by the mutation */
+	affected_rows: number,
+	/** data from the rows affected by the mutation */
+	returning: Array<ModelTypes["wevybe_PushDevice"]>
+};
+	/** on_conflict condition type for table "wevybe.PushDevice" */
+["wevybe_PushDevice_on_conflict"]: {
+	constraint: ModelTypes["wevybe_PushDevice_constraint"],
+	update_columns: Array<ModelTypes["wevybe_PushDevice_update_column"]>,
+	where?: ModelTypes["wevybe_PushDevice_bool_exp"] | undefined
+};
+	/** Ordering options when selecting data from "wevybe.PushDevice". */
+["wevybe_PushDevice_order_by"]: {
+	auth?: ModelTypes["order_by"] | undefined,
+	endpoint?: ModelTypes["order_by"] | undefined,
+	owner_id?: ModelTypes["order_by"] | undefined,
+	p256ph?: ModelTypes["order_by"] | undefined,
+	subbed?: ModelTypes["order_by"] | undefined
+};
+	/** primary key columns input for table: wevybe.PushDevice */
+["wevybe_PushDevice_pk_columns_input"]: {
+	auth: string
+};
+	["wevybe_PushDevice_select_column"]:wevybe_PushDevice_select_column;
+	/** input type for updating data in table "wevybe.PushDevice" */
+["wevybe_PushDevice_set_input"]: {
+	auth?: string | undefined,
+	endpoint?: string | undefined,
+	owner_id?: ModelTypes["uuid"] | undefined,
+	p256ph?: string | undefined,
+	subbed?: boolean | undefined
+};
+	/** Streaming cursor of the table "wevybe_PushDevice" */
+["wevybe_PushDevice_stream_cursor_input"]: {
+	/** Stream column input with initial value */
+	initial_value: ModelTypes["wevybe_PushDevice_stream_cursor_value_input"],
+	/** cursor ordering */
+	ordering?: ModelTypes["cursor_ordering"] | undefined
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_PushDevice_stream_cursor_value_input"]: {
+	auth?: string | undefined,
+	endpoint?: string | undefined,
+	owner_id?: ModelTypes["uuid"] | undefined,
+	p256ph?: string | undefined,
+	subbed?: boolean | undefined
+};
+	["wevybe_PushDevice_update_column"]:wevybe_PushDevice_update_column;
+	["wevybe_PushDevice_updates"]: {
+	/** sets the columns of the filtered rows to the given values */
+	_set?: ModelTypes["wevybe_PushDevice_set_input"] | undefined,
+	/** filter the rows which have to be updated */
+	where: ModelTypes["wevybe_PushDevice_bool_exp"]
 };
 	/** All possible streaming services that are supported */
 ["wevybe_ServiceName"]: {
@@ -24669,6 +27689,7 @@ export type ModelTypes = {
 	["wevybe_ServiceName_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["wevybe_ServiceName_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["wevybe_ServiceName_bool_exp"]
 };
 	/** Single value store */
@@ -24755,14 +27776,15 @@ export type ModelTypes = {
 	["wevybe_Vars_updates"]: {
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["wevybe_Vars_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["wevybe_Vars_bool_exp"]
 };
 	/** Youtube Human */
 ["youtube_Human"]: {
-		/** An object relationship */
-	Owner: ModelTypes["wevybe_Human"],
-	access_token: string,
+		access_token: string,
 	created_at: ModelTypes["bigint"],
+	/** An object relationship */
+	dontusethis: ModelTypes["wevybe_Human"],
 	expires_at?: ModelTypes["bigint"] | undefined,
 	/** An object relationship */
 	owner: ModelTypes["wevybe_Human"],
@@ -24801,12 +27823,12 @@ export type ModelTypes = {
 };
 	/** Boolean expression to filter rows from the table "youtube.Human". All fields are combined with a logical 'AND'. */
 ["youtube_Human_bool_exp"]: {
-	Owner?: ModelTypes["wevybe_Human_bool_exp"] | undefined,
 	_and?: Array<ModelTypes["youtube_Human_bool_exp"]> | undefined,
 	_not?: ModelTypes["youtube_Human_bool_exp"] | undefined,
 	_or?: Array<ModelTypes["youtube_Human_bool_exp"]> | undefined,
 	access_token?: ModelTypes["String_comparison_exp"] | undefined,
 	created_at?: ModelTypes["bigint_comparison_exp"] | undefined,
+	dontusethis?: ModelTypes["wevybe_Human_bool_exp"] | undefined,
 	expires_at?: ModelTypes["bigint_comparison_exp"] | undefined,
 	owner?: ModelTypes["wevybe_Human_bool_exp"] | undefined,
 	owner_id?: ModelTypes["uuid_comparison_exp"] | undefined,
@@ -24826,9 +27848,9 @@ export type ModelTypes = {
 };
 	/** input type for inserting data into table "youtube.Human" */
 ["youtube_Human_insert_input"]: {
-	Owner?: ModelTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	access_token?: string | undefined,
 	created_at?: ModelTypes["bigint"] | undefined,
+	dontusethis?: ModelTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	expires_at?: ModelTypes["bigint"] | undefined,
 	owner?: ModelTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	owner_id?: ModelTypes["uuid"] | undefined,
@@ -24886,9 +27908,9 @@ export type ModelTypes = {
 };
 	/** Ordering options when selecting data from "youtube.Human". */
 ["youtube_Human_order_by"]: {
-	Owner?: ModelTypes["wevybe_Human_order_by"] | undefined,
 	access_token?: ModelTypes["order_by"] | undefined,
 	created_at?: ModelTypes["order_by"] | undefined,
+	dontusethis?: ModelTypes["wevybe_Human_order_by"] | undefined,
 	expires_at?: ModelTypes["order_by"] | undefined,
 	owner?: ModelTypes["wevybe_Human_order_by"] | undefined,
 	owner_id?: ModelTypes["order_by"] | undefined,
@@ -24967,6 +27989,7 @@ export type ModelTypes = {
 	_inc?: ModelTypes["youtube_Human_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: ModelTypes["youtube_Human_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: ModelTypes["youtube_Human_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -25002,6 +28025,28 @@ export type GraphQLTypes = {
 	_neq?: boolean | undefined,
 	_nin?: Array<boolean> | undefined
 };
+	["EstablishDuomatchMessage"]: EstablishDuomatchMessage;
+	["EstablishDuomatchOutput"]: {
+	__typename: "EstablishDuomatchOutput",
+	human?: GraphQLTypes["wevybe_Human"] | undefined,
+	message: GraphQLTypes["EstablishDuomatchMessage"],
+	success: boolean,
+	their_human_id?: GraphQLTypes["uuid"] | undefined
+};
+	["FarewellOutput"]: {
+	__typename: "FarewellOutput",
+	message: string,
+	success: boolean
+};
+	["IncreaseSpotifyScopesOutput"]: {
+	__typename: "IncreaseSpotifyScopesOutput",
+	access_token?: string | undefined,
+	expires_at?: number | undefined,
+	message?: string | undefined,
+	scope?: string | undefined,
+	success: boolean,
+	token_type?: string | undefined
+};
 	/** Boolean expression to compare columns of type "Int". All fields are combined with logical 'AND'. */
 ["Int_comparison_exp"]: {
 		_eq?: number | undefined,
@@ -25013,6 +28058,19 @@ export type GraphQLTypes = {
 	_lte?: number | undefined,
 	_neq?: number | undefined,
 	_nin?: Array<number> | undefined
+};
+	["LinkSpotifyOutput"]: {
+	__typename: "LinkSpotifyOutput",
+	access_token?: string | undefined,
+	country?: string | undefined,
+	display_name?: string | undefined,
+	expires_at?: number | undefined,
+	message?: string | undefined,
+	product?: string | undefined,
+	scope?: string | undefined,
+	streaming_id?: string | undefined,
+	success: boolean,
+	token_type?: string | undefined
 };
 	["OAuthOutput"]: {
 	__typename: "OAuthOutput",
@@ -25035,15 +28093,14 @@ export type GraphQLTypes = {
 	["OnboardOutput"]: {
 	__typename: "OnboardOutput",
 	WeVybeId?: GraphQLTypes["uuid"] | undefined,
+	expires_at?: number | undefined,
 	human?: GraphQLTypes["wevybe_Human"] | undefined,
 	message?: string | undefined,
 	success: boolean,
-	/** jwe_token is an encrypted jwt token with a phone it sends back a valid jwt token with the wevybe human id */
 	token?: string | undefined
 };
 	["SendVerifyCodeOutput"]: {
 	__typename: "SendVerifyCodeOutput",
-	code?: string | undefined,
 	message?: string | undefined,
 	success: boolean
 };
@@ -25085,6 +28142,13 @@ export type GraphQLTypes = {
 	_regex?: string | undefined,
 	/** does the column match the given SQL regular expression */
 	_similar?: string | undefined
+};
+	["WeVybeTokenRefreshOutput"]: {
+	__typename: "WeVybeTokenRefreshOutput",
+	expires_at?: number | undefined,
+	message?: string | undefined,
+	success: boolean,
+	token?: string | undefined
 };
 	/** Accessory table for bigheads */
 ["bighead_Accessory"]: {
@@ -25180,6 +28244,7 @@ export type GraphQLTypes = {
 	["bighead_Accessory_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_Accessory_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_Accessory_bool_exp"]
 };
 	/** The table of BigHeads */
@@ -25402,6 +28467,7 @@ export type GraphQLTypes = {
 	["bighead_BigHead_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_BigHead_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_BigHead_bool_exp"]
 };
 	/** columns and relationships of "bighead.Body" */
@@ -25498,6 +28564,7 @@ export type GraphQLTypes = {
 	["bighead_Body_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_Body_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_Body_bool_exp"]
 };
 	/** columns and relationships of "bighead.Clothing" */
@@ -25599,6 +28666,7 @@ export type GraphQLTypes = {
 	["bighead_ClothingColor_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_ClothingColor_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_ClothingColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Clothing" */
@@ -25690,6 +28758,7 @@ export type GraphQLTypes = {
 	["bighead_Clothing_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_Clothing_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_Clothing_bool_exp"]
 };
 	/** columns and relationships of "bighead.Eyebrows" */
@@ -25786,6 +28855,7 @@ export type GraphQLTypes = {
 	["bighead_Eyebrows_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_Eyebrows_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_Eyebrows_bool_exp"]
 };
 	/** columns and relationships of "bighead.Eyes" */
@@ -25882,6 +28952,7 @@ export type GraphQLTypes = {
 	["bighead_Eyes_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_Eyes_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_Eyes_bool_exp"]
 };
 	/** columns and relationships of "bighead.Facialhair" */
@@ -25983,6 +29054,7 @@ export type GraphQLTypes = {
 	["bighead_FacialhairColor_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_FacialhairColor_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_FacialhairColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Facialhair" */
@@ -26074,6 +29146,7 @@ export type GraphQLTypes = {
 	["bighead_Facialhair_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_Facialhair_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_Facialhair_bool_exp"]
 };
 	/** columns and relationships of "bighead.Graphic" */
@@ -26170,6 +29243,7 @@ export type GraphQLTypes = {
 	["bighead_Graphic_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_Graphic_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_Graphic_bool_exp"]
 };
 	/** columns and relationships of "bighead.Hair" */
@@ -26262,6 +29336,7 @@ export type GraphQLTypes = {
 	["bighead_HairColor_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_HairColor_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_HairColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Hair" */
@@ -26353,6 +29428,7 @@ export type GraphQLTypes = {
 	["bighead_Hair_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_Hair_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_Hair_bool_exp"]
 };
 	/** columns and relationships of "bighead.Hat" */
@@ -26454,6 +29530,7 @@ export type GraphQLTypes = {
 	["bighead_HatColor_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_HatColor_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_HatColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Hat" */
@@ -26545,6 +29622,7 @@ export type GraphQLTypes = {
 	["bighead_Hat_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_Hat_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_Hat_bool_exp"]
 };
 	/** columns and relationships of "bighead.Lashes" */
@@ -26641,6 +29719,7 @@ export type GraphQLTypes = {
 	["bighead_Lashes_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_Lashes_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_Lashes_bool_exp"]
 };
 	/** columns and relationships of "bighead.LipColor" */
@@ -26737,6 +29816,7 @@ export type GraphQLTypes = {
 	["bighead_LipColor_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_LipColor_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_LipColor_bool_exp"]
 };
 	/** columns and relationships of "bighead.Mouth" */
@@ -26833,6 +29913,7 @@ export type GraphQLTypes = {
 	["bighead_Mouth_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_Mouth_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_Mouth_bool_exp"]
 };
 	/** columns and relationships of "bighead.Shape" */
@@ -26934,6 +30015,7 @@ export type GraphQLTypes = {
 	["bighead_ShapeColor_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_ShapeColor_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_ShapeColor_bool_exp"]
 };
 	/** aggregated selection of "bighead.Shape" */
@@ -27025,6 +30107,7 @@ export type GraphQLTypes = {
 	["bighead_Shape_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_Shape_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_Shape_bool_exp"]
 };
 	/** You can't exstend this one */
@@ -27121,6 +30204,7 @@ export type GraphQLTypes = {
 	["bighead_Skintone_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["bighead_Skintone_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["bighead_Skintone_bool_exp"]
 };
 	["bigint"]: "scalar" & { name: "bigint" };
@@ -27435,6 +30519,7 @@ export type GraphQLTypes = {
 	_inc?: GraphQLTypes["leaveamessage_AuthLinks_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["leaveamessage_AuthLinks_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["leaveamessage_AuthLinks_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -27656,6 +30741,7 @@ export type GraphQLTypes = {
 	_inc?: GraphQLTypes["leaveamessage_Human_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["leaveamessage_Human_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["leaveamessage_Human_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -27678,6 +30764,8 @@ export type GraphQLTypes = {
 	__typename: "leaveamessage_Message",
 	/** An object relationship */
 	Human: GraphQLTypes["leaveamessage_Human"],
+	/** An object relationship */
+	Receiver?: GraphQLTypes["leaveamessage_Human"] | undefined,
 	author_id: GraphQLTypes["uuid"],
 	created_at: GraphQLTypes["bigint"],
 	expires_at?: GraphQLTypes["bigint"] | undefined,
@@ -27752,6 +30840,7 @@ export type GraphQLTypes = {
 	/** Boolean expression to filter rows from the table "leaveamessage.Message". All fields are combined with a logical 'AND'. */
 ["leaveamessage_Message_bool_exp"]: {
 		Human?: GraphQLTypes["leaveamessage_Human_bool_exp"] | undefined,
+	Receiver?: GraphQLTypes["leaveamessage_Human_bool_exp"] | undefined,
 	_and?: Array<GraphQLTypes["leaveamessage_Message_bool_exp"]> | undefined,
 	_not?: GraphQLTypes["leaveamessage_Message_bool_exp"] | undefined,
 	_or?: Array<GraphQLTypes["leaveamessage_Message_bool_exp"]> | undefined,
@@ -27774,6 +30863,7 @@ export type GraphQLTypes = {
 	/** input type for inserting data into table "leaveamessage.Message" */
 ["leaveamessage_Message_insert_input"]: {
 		Human?: GraphQLTypes["leaveamessage_Human_obj_rel_insert_input"] | undefined,
+	Receiver?: GraphQLTypes["leaveamessage_Human_obj_rel_insert_input"] | undefined,
 	author_id?: GraphQLTypes["uuid"] | undefined,
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	expires_at?: GraphQLTypes["bigint"] | undefined,
@@ -27847,6 +30937,7 @@ export type GraphQLTypes = {
 	/** Ordering options when selecting data from "leaveamessage.Message". */
 ["leaveamessage_Message_order_by"]: {
 		Human?: GraphQLTypes["leaveamessage_Human_order_by"] | undefined,
+	Receiver?: GraphQLTypes["leaveamessage_Human_order_by"] | undefined,
 	author_id?: GraphQLTypes["order_by"] | undefined,
 	created_at?: GraphQLTypes["order_by"] | undefined,
 	expires_at?: GraphQLTypes["order_by"] | undefined,
@@ -27944,6 +31035,7 @@ export type GraphQLTypes = {
 	_inc?: GraphQLTypes["leaveamessage_Message_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["leaveamessage_Message_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["leaveamessage_Message_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -27982,6 +31074,8 @@ export type GraphQLTypes = {
 	/** mutation root */
 ["mutation_root"]: {
 	__typename: "mutation_root",
+	/** Claim to be invited by another human (who joined before you) */
+	claim_tobe_invited?: GraphQLTypes["inviteOutput"] | undefined,
 	/** delete data from the table: "bighead.Accessory" */
 	delete_bighead_Accessory?: GraphQLTypes["bighead_Accessory_mutation_response"] | undefined,
 	/** delete single row from the table: "bighead.Accessory" */
@@ -28088,14 +31182,20 @@ export type GraphQLTypes = {
 	delete_spotify_Human_by_pk?: GraphQLTypes["spotify_Human"] | undefined,
 	/** delete data from the table: "spotify.Like" */
 	delete_spotify_Like?: GraphQLTypes["spotify_Like_mutation_response"] | undefined,
+	/** delete single row from the table: "spotify.Like" */
+	delete_spotify_Like_by_pk?: GraphQLTypes["spotify_Like"] | undefined,
 	/** delete data from the table: "spotify.MatchPlaylist" */
 	delete_spotify_MatchPlaylist?: GraphQLTypes["spotify_MatchPlaylist_mutation_response"] | undefined,
 	/** delete single row from the table: "spotify.MatchPlaylist" */
 	delete_spotify_MatchPlaylist_by_pk?: GraphQLTypes["spotify_MatchPlaylist"] | undefined,
-	/** delete data from the table: "spotify.likes" */
-	delete_spotify_likes?: GraphQLTypes["spotify_likes_mutation_response"] | undefined,
-	/** delete single row from the table: "spotify.likes" */
-	delete_spotify_likes_by_pk?: GraphQLTypes["spotify_likes"] | undefined,
+	/** delete data from the table: "wevybe.BlockedHuman" */
+	delete_wevybe_BlockedHuman?: GraphQLTypes["wevybe_BlockedHuman_mutation_response"] | undefined,
+	/** delete single row from the table: "wevybe.BlockedHuman" */
+	delete_wevybe_BlockedHuman_by_pk?: GraphQLTypes["wevybe_BlockedHuman"] | undefined,
+	/** delete data from the table: "wevybe.FarewelledHuman" */
+	delete_wevybe_FarewelledHuman?: GraphQLTypes["wevybe_FarewelledHuman_mutation_response"] | undefined,
+	/** delete single row from the table: "wevybe.FarewelledHuman" */
+	delete_wevybe_FarewelledHuman_by_pk?: GraphQLTypes["wevybe_FarewelledHuman"] | undefined,
 	/** delete data from the table: "wevybe.Group" */
 	delete_wevybe_Group?: GraphQLTypes["wevybe_Group_mutation_response"] | undefined,
 	/** delete data from the table: "wevybe.GroupMember" */
@@ -28118,8 +31218,16 @@ export type GraphQLTypes = {
 	delete_wevybe_Key_by_pk?: GraphQLTypes["wevybe_Key"] | undefined,
 	/** delete data from the table: "wevybe.Match" */
 	delete_wevybe_Match?: GraphQLTypes["wevybe_Match_mutation_response"] | undefined,
+	/** delete data from the table: "wevybe.MatchCode" */
+	delete_wevybe_MatchCode?: GraphQLTypes["wevybe_MatchCode_mutation_response"] | undefined,
+	/** delete single row from the table: "wevybe.MatchCode" */
+	delete_wevybe_MatchCode_by_pk?: GraphQLTypes["wevybe_MatchCode"] | undefined,
 	/** delete single row from the table: "wevybe.Match" */
 	delete_wevybe_Match_by_pk?: GraphQLTypes["wevybe_Match"] | undefined,
+	/** delete data from the table: "wevybe.PushDevice" */
+	delete_wevybe_PushDevice?: GraphQLTypes["wevybe_PushDevice_mutation_response"] | undefined,
+	/** delete single row from the table: "wevybe.PushDevice" */
+	delete_wevybe_PushDevice_by_pk?: GraphQLTypes["wevybe_PushDevice"] | undefined,
 	/** delete data from the table: "wevybe.ServiceName" */
 	delete_wevybe_ServiceName?: GraphQLTypes["wevybe_ServiceName_mutation_response"] | undefined,
 	/** delete single row from the table: "wevybe.ServiceName" */
@@ -28132,8 +31240,13 @@ export type GraphQLTypes = {
 	delete_youtube_Human?: GraphQLTypes["youtube_Human_mutation_response"] | undefined,
 	/** delete single row from the table: "youtube.Human" */
 	delete_youtube_Human_by_pk?: GraphQLTypes["youtube_Human"] | undefined,
+	establish_duomatch: GraphQLTypes["EstablishDuomatchOutput"],
+	/** Action to fully delete a human */
+	farewell: GraphQLTypes["FarewellOutput"],
 	/** google_grant */
 	google_grant?: GraphQLTypes["OAuthOutput"] | undefined,
+	/** Increase spotify scopes */
+	increase_spotify_scopes?: GraphQLTypes["IncreaseSpotifyScopesOutput"] | undefined,
 	/** insert data into the table: "bighead.Accessory" */
 	insert_bighead_Accessory?: GraphQLTypes["bighead_Accessory_mutation_response"] | undefined,
 	/** insert a single row into the table: "bighead.Accessory" */
@@ -28246,10 +31359,14 @@ export type GraphQLTypes = {
 	insert_spotify_MatchPlaylist?: GraphQLTypes["spotify_MatchPlaylist_mutation_response"] | undefined,
 	/** insert a single row into the table: "spotify.MatchPlaylist" */
 	insert_spotify_MatchPlaylist_one?: GraphQLTypes["spotify_MatchPlaylist"] | undefined,
-	/** insert data into the table: "spotify.likes" */
-	insert_spotify_likes?: GraphQLTypes["spotify_likes_mutation_response"] | undefined,
-	/** insert a single row into the table: "spotify.likes" */
-	insert_spotify_likes_one?: GraphQLTypes["spotify_likes"] | undefined,
+	/** insert data into the table: "wevybe.BlockedHuman" */
+	insert_wevybe_BlockedHuman?: GraphQLTypes["wevybe_BlockedHuman_mutation_response"] | undefined,
+	/** insert a single row into the table: "wevybe.BlockedHuman" */
+	insert_wevybe_BlockedHuman_one?: GraphQLTypes["wevybe_BlockedHuman"] | undefined,
+	/** insert data into the table: "wevybe.FarewelledHuman" */
+	insert_wevybe_FarewelledHuman?: GraphQLTypes["wevybe_FarewelledHuman_mutation_response"] | undefined,
+	/** insert a single row into the table: "wevybe.FarewelledHuman" */
+	insert_wevybe_FarewelledHuman_one?: GraphQLTypes["wevybe_FarewelledHuman"] | undefined,
 	/** insert data into the table: "wevybe.Group" */
 	insert_wevybe_Group?: GraphQLTypes["wevybe_Group_mutation_response"] | undefined,
 	/** insert data into the table: "wevybe.GroupMember" */
@@ -28272,8 +31389,16 @@ export type GraphQLTypes = {
 	insert_wevybe_Key_one?: GraphQLTypes["wevybe_Key"] | undefined,
 	/** insert data into the table: "wevybe.Match" */
 	insert_wevybe_Match?: GraphQLTypes["wevybe_Match_mutation_response"] | undefined,
+	/** insert data into the table: "wevybe.MatchCode" */
+	insert_wevybe_MatchCode?: GraphQLTypes["wevybe_MatchCode_mutation_response"] | undefined,
+	/** insert a single row into the table: "wevybe.MatchCode" */
+	insert_wevybe_MatchCode_one?: GraphQLTypes["wevybe_MatchCode"] | undefined,
 	/** insert a single row into the table: "wevybe.Match" */
 	insert_wevybe_Match_one?: GraphQLTypes["wevybe_Match"] | undefined,
+	/** insert data into the table: "wevybe.PushDevice" */
+	insert_wevybe_PushDevice?: GraphQLTypes["wevybe_PushDevice_mutation_response"] | undefined,
+	/** insert a single row into the table: "wevybe.PushDevice" */
+	insert_wevybe_PushDevice_one?: GraphQLTypes["wevybe_PushDevice"] | undefined,
 	/** insert data into the table: "wevybe.ServiceName" */
 	insert_wevybe_ServiceName?: GraphQLTypes["wevybe_ServiceName_mutation_response"] | undefined,
 	/** insert a single row into the table: "wevybe.ServiceName" */
@@ -28286,13 +31411,13 @@ export type GraphQLTypes = {
 	insert_youtube_Human?: GraphQLTypes["youtube_Human_mutation_response"] | undefined,
 	/** insert a single row into the table: "youtube.Human" */
 	insert_youtube_Human_one?: GraphQLTypes["youtube_Human"] | undefined,
-	/** MutationinvitingWeVybeHumans */
-	invite?: GraphQLTypes["inviteOutput"] | undefined,
-	/** onboard the user! */
+	/** Linking spotify in the cloud function */
+	link_spotify?: GraphQLTypes["LinkSpotifyOutput"] | undefined,
+	/** Onboard yourself into the WeVybe network with a phone and otp code */
 	onboard?: GraphQLTypes["OnboardOutput"] | undefined,
 	/** Refresh google/youtube tokens */
 	refresh_google_token?: GraphQLTypes["OAuthRefreshOutputGoogle"] | undefined,
-	/** A mutation to be used for getting a fresh spotify token from a streaming id */
+	/** A mutation to be used for getting a fresh spotify. Only works for your own streaming_id */
 	refresh_spotify_token?: GraphQLTypes["refreshOutput"] | undefined,
 	spend_key?: GraphQLTypes["SpendKeyOutput"] | undefined,
 	start_verify?: GraphQLTypes["SendVerifyCodeOutput"] | undefined,
@@ -28454,6 +31579,8 @@ export type GraphQLTypes = {
 	update_spotify_Human_many?: Array<GraphQLTypes["spotify_Human_mutation_response"] | undefined> | undefined,
 	/** update data of the table: "spotify.Like" */
 	update_spotify_Like?: GraphQLTypes["spotify_Like_mutation_response"] | undefined,
+	/** update single row of the table: "spotify.Like" */
+	update_spotify_Like_by_pk?: GraphQLTypes["spotify_Like"] | undefined,
 	/** update multiples rows of table: "spotify.Like" */
 	update_spotify_Like_many?: Array<GraphQLTypes["spotify_Like_mutation_response"] | undefined> | undefined,
 	/** update data of the table: "spotify.MatchPlaylist" */
@@ -28462,12 +31589,18 @@ export type GraphQLTypes = {
 	update_spotify_MatchPlaylist_by_pk?: GraphQLTypes["spotify_MatchPlaylist"] | undefined,
 	/** update multiples rows of table: "spotify.MatchPlaylist" */
 	update_spotify_MatchPlaylist_many?: Array<GraphQLTypes["spotify_MatchPlaylist_mutation_response"] | undefined> | undefined,
-	/** update data of the table: "spotify.likes" */
-	update_spotify_likes?: GraphQLTypes["spotify_likes_mutation_response"] | undefined,
-	/** update single row of the table: "spotify.likes" */
-	update_spotify_likes_by_pk?: GraphQLTypes["spotify_likes"] | undefined,
-	/** update multiples rows of table: "spotify.likes" */
-	update_spotify_likes_many?: Array<GraphQLTypes["spotify_likes_mutation_response"] | undefined> | undefined,
+	/** update data of the table: "wevybe.BlockedHuman" */
+	update_wevybe_BlockedHuman?: GraphQLTypes["wevybe_BlockedHuman_mutation_response"] | undefined,
+	/** update single row of the table: "wevybe.BlockedHuman" */
+	update_wevybe_BlockedHuman_by_pk?: GraphQLTypes["wevybe_BlockedHuman"] | undefined,
+	/** update multiples rows of table: "wevybe.BlockedHuman" */
+	update_wevybe_BlockedHuman_many?: Array<GraphQLTypes["wevybe_BlockedHuman_mutation_response"] | undefined> | undefined,
+	/** update data of the table: "wevybe.FarewelledHuman" */
+	update_wevybe_FarewelledHuman?: GraphQLTypes["wevybe_FarewelledHuman_mutation_response"] | undefined,
+	/** update single row of the table: "wevybe.FarewelledHuman" */
+	update_wevybe_FarewelledHuman_by_pk?: GraphQLTypes["wevybe_FarewelledHuman"] | undefined,
+	/** update multiples rows of table: "wevybe.FarewelledHuman" */
+	update_wevybe_FarewelledHuman_many?: Array<GraphQLTypes["wevybe_FarewelledHuman_mutation_response"] | undefined> | undefined,
 	/** update data of the table: "wevybe.Group" */
 	update_wevybe_Group?: GraphQLTypes["wevybe_Group_mutation_response"] | undefined,
 	/** update data of the table: "wevybe.GroupMember" */
@@ -28500,10 +31633,22 @@ export type GraphQLTypes = {
 	update_wevybe_Key_many?: Array<GraphQLTypes["wevybe_Key_mutation_response"] | undefined> | undefined,
 	/** update data of the table: "wevybe.Match" */
 	update_wevybe_Match?: GraphQLTypes["wevybe_Match_mutation_response"] | undefined,
+	/** update data of the table: "wevybe.MatchCode" */
+	update_wevybe_MatchCode?: GraphQLTypes["wevybe_MatchCode_mutation_response"] | undefined,
+	/** update single row of the table: "wevybe.MatchCode" */
+	update_wevybe_MatchCode_by_pk?: GraphQLTypes["wevybe_MatchCode"] | undefined,
+	/** update multiples rows of table: "wevybe.MatchCode" */
+	update_wevybe_MatchCode_many?: Array<GraphQLTypes["wevybe_MatchCode_mutation_response"] | undefined> | undefined,
 	/** update single row of the table: "wevybe.Match" */
 	update_wevybe_Match_by_pk?: GraphQLTypes["wevybe_Match"] | undefined,
 	/** update multiples rows of table: "wevybe.Match" */
 	update_wevybe_Match_many?: Array<GraphQLTypes["wevybe_Match_mutation_response"] | undefined> | undefined,
+	/** update data of the table: "wevybe.PushDevice" */
+	update_wevybe_PushDevice?: GraphQLTypes["wevybe_PushDevice_mutation_response"] | undefined,
+	/** update single row of the table: "wevybe.PushDevice" */
+	update_wevybe_PushDevice_by_pk?: GraphQLTypes["wevybe_PushDevice"] | undefined,
+	/** update multiples rows of table: "wevybe.PushDevice" */
+	update_wevybe_PushDevice_many?: Array<GraphQLTypes["wevybe_PushDevice_mutation_response"] | undefined> | undefined,
 	/** update data of the table: "wevybe.ServiceName" */
 	update_wevybe_ServiceName?: GraphQLTypes["wevybe_ServiceName_mutation_response"] | undefined,
 	/** update single row of the table: "wevybe.ServiceName" */
@@ -28678,6 +31823,8 @@ export type GraphQLTypes = {
 	leaveamessage_Message_aggregate: GraphQLTypes["leaveamessage_Message_aggregate"],
 	/** fetch data from the table: "leaveamessage.Message" using primary key columns */
 	leaveamessage_Message_by_pk?: GraphQLTypes["leaveamessage_Message"] | undefined,
+	/** Action to refresh your WeVybe jwt */
+	refresh_wevybe_token?: GraphQLTypes["WeVybeTokenRefreshOutput"] | undefined,
 	/** fetch data from the table: "spotify.DeltaPlaylist" */
 	spotify_DeltaPlaylist: Array<GraphQLTypes["spotify_DeltaPlaylist"]>,
 	/** fetch aggregated fields from the table: "spotify.DeltaPlaylist" */
@@ -28700,18 +31847,26 @@ export type GraphQLTypes = {
 	spotify_Like: Array<GraphQLTypes["spotify_Like"]>,
 	/** fetch aggregated fields from the table: "spotify.Like" */
 	spotify_Like_aggregate: GraphQLTypes["spotify_Like_aggregate"],
+	/** fetch data from the table: "spotify.Like" using primary key columns */
+	spotify_Like_by_pk?: GraphQLTypes["spotify_Like"] | undefined,
 	/** fetch data from the table: "spotify.MatchPlaylist" */
 	spotify_MatchPlaylist: Array<GraphQLTypes["spotify_MatchPlaylist"]>,
 	/** fetch aggregated fields from the table: "spotify.MatchPlaylist" */
 	spotify_MatchPlaylist_aggregate: GraphQLTypes["spotify_MatchPlaylist_aggregate"],
 	/** fetch data from the table: "spotify.MatchPlaylist" using primary key columns */
 	spotify_MatchPlaylist_by_pk?: GraphQLTypes["spotify_MatchPlaylist"] | undefined,
-	/** fetch data from the table: "spotify.likes" */
-	spotify_likes: Array<GraphQLTypes["spotify_likes"]>,
-	/** fetch aggregated fields from the table: "spotify.likes" */
-	spotify_likes_aggregate: GraphQLTypes["spotify_likes_aggregate"],
-	/** fetch data from the table: "spotify.likes" using primary key columns */
-	spotify_likes_by_pk?: GraphQLTypes["spotify_likes"] | undefined,
+	/** fetch data from the table: "wevybe.BlockedHuman" */
+	wevybe_BlockedHuman: Array<GraphQLTypes["wevybe_BlockedHuman"]>,
+	/** fetch aggregated fields from the table: "wevybe.BlockedHuman" */
+	wevybe_BlockedHuman_aggregate: GraphQLTypes["wevybe_BlockedHuman_aggregate"],
+	/** fetch data from the table: "wevybe.BlockedHuman" using primary key columns */
+	wevybe_BlockedHuman_by_pk?: GraphQLTypes["wevybe_BlockedHuman"] | undefined,
+	/** fetch data from the table: "wevybe.FarewelledHuman" */
+	wevybe_FarewelledHuman: Array<GraphQLTypes["wevybe_FarewelledHuman"]>,
+	/** fetch aggregated fields from the table: "wevybe.FarewelledHuman" */
+	wevybe_FarewelledHuman_aggregate: GraphQLTypes["wevybe_FarewelledHuman_aggregate"],
+	/** fetch data from the table: "wevybe.FarewelledHuman" using primary key columns */
+	wevybe_FarewelledHuman_by_pk?: GraphQLTypes["wevybe_FarewelledHuman"] | undefined,
 	/** fetch data from the table: "wevybe.Group" */
 	wevybe_Group: Array<GraphQLTypes["wevybe_Group"]>,
 	/** fetch data from the table: "wevybe.GroupMember" */
@@ -28744,10 +31899,22 @@ export type GraphQLTypes = {
 	wevybe_Key_by_pk?: GraphQLTypes["wevybe_Key"] | undefined,
 	/** fetch data from the table: "wevybe.Match" */
 	wevybe_Match: Array<GraphQLTypes["wevybe_Match"]>,
+	/** fetch data from the table: "wevybe.MatchCode" */
+	wevybe_MatchCode: Array<GraphQLTypes["wevybe_MatchCode"]>,
+	/** fetch aggregated fields from the table: "wevybe.MatchCode" */
+	wevybe_MatchCode_aggregate: GraphQLTypes["wevybe_MatchCode_aggregate"],
+	/** fetch data from the table: "wevybe.MatchCode" using primary key columns */
+	wevybe_MatchCode_by_pk?: GraphQLTypes["wevybe_MatchCode"] | undefined,
 	/** fetch aggregated fields from the table: "wevybe.Match" */
 	wevybe_Match_aggregate: GraphQLTypes["wevybe_Match_aggregate"],
 	/** fetch data from the table: "wevybe.Match" using primary key columns */
 	wevybe_Match_by_pk?: GraphQLTypes["wevybe_Match"] | undefined,
+	/** fetch data from the table: "wevybe.PushDevice" */
+	wevybe_PushDevice: Array<GraphQLTypes["wevybe_PushDevice"]>,
+	/** fetch aggregated fields from the table: "wevybe.PushDevice" */
+	wevybe_PushDevice_aggregate: GraphQLTypes["wevybe_PushDevice_aggregate"],
+	/** fetch data from the table: "wevybe.PushDevice" using primary key columns */
+	wevybe_PushDevice_by_pk?: GraphQLTypes["wevybe_PushDevice"] | undefined,
 	/** fetch data from the table: "wevybe.ServiceName" */
 	wevybe_ServiceName: Array<GraphQLTypes["wevybe_ServiceName"]>,
 	/** fetch aggregated fields from the table: "wevybe.ServiceName" */
@@ -28775,16 +31942,18 @@ export type GraphQLTypes = {
 	streaming_id: string,
 	token_type: string
 };
-	/** columns and relationships of "spotify.DeltaPlaylist" */
+	/** Its important that we do not take action on the playlists in hasura if the spotify account is unlinked  */
 ["spotify_DeltaPlaylist"]: {
 	__typename: "spotify_DeltaPlaylist",
 	created_at: GraphQLTypes["numeric"],
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id: GraphQLTypes["uuid"],
 	id: string,
-	owner_streaming_id: string,
+	/** Human id of the owner of the playlist */
+	owner_human_id: GraphQLTypes["uuid"],
 	snapshot_id: string,
-	streaming_id: string
+	/** uri of the playlist */
+	uri: string
 };
 	/** aggregated selection of "spotify.DeltaPlaylist" */
 ["spotify_DeltaPlaylist_aggregate"]: {
@@ -28820,9 +31989,9 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["numeric_comparison_exp"] | undefined,
 	human_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
 	id?: GraphQLTypes["String_comparison_exp"] | undefined,
-	owner_streaming_id?: GraphQLTypes["String_comparison_exp"] | undefined,
+	owner_human_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
 	snapshot_id?: GraphQLTypes["String_comparison_exp"] | undefined,
-	streaming_id?: GraphQLTypes["String_comparison_exp"] | undefined
+	uri?: GraphQLTypes["String_comparison_exp"] | undefined
 };
 	/** unique or primary key constraints on table "spotify.DeltaPlaylist" */
 ["spotify_DeltaPlaylist_constraint"]: spotify_DeltaPlaylist_constraint;
@@ -28836,9 +32005,11 @@ export type GraphQLTypes = {
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: GraphQLTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	/** uri of the playlist */
+	uri?: string | undefined
 };
 	/** aggregate max on columns */
 ["spotify_DeltaPlaylist_max_fields"]: {
@@ -28847,9 +32018,11 @@ export type GraphQLTypes = {
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: GraphQLTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	/** uri of the playlist */
+	uri?: string | undefined
 };
 	/** aggregate min on columns */
 ["spotify_DeltaPlaylist_min_fields"]: {
@@ -28858,9 +32031,11 @@ export type GraphQLTypes = {
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: GraphQLTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	/** uri of the playlist */
+	uri?: string | undefined
 };
 	/** response of any mutation on the table "spotify.DeltaPlaylist" */
 ["spotify_DeltaPlaylist_mutation_response"]: {
@@ -28881,14 +32056,16 @@ export type GraphQLTypes = {
 		created_at?: GraphQLTypes["order_by"] | undefined,
 	human_id?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
-	owner_streaming_id?: GraphQLTypes["order_by"] | undefined,
+	owner_human_id?: GraphQLTypes["order_by"] | undefined,
 	snapshot_id?: GraphQLTypes["order_by"] | undefined,
-	streaming_id?: GraphQLTypes["order_by"] | undefined
+	uri?: GraphQLTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: spotify.DeltaPlaylist */
 ["spotify_DeltaPlaylist_pk_columns_input"]: {
-		owner_streaming_id: string,
-	streaming_id: string
+		/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
+	human_id: GraphQLTypes["uuid"],
+	/** Human id of the owner of the playlist */
+	owner_human_id: GraphQLTypes["uuid"]
 };
 	/** select columns of table "spotify.DeltaPlaylist" */
 ["spotify_DeltaPlaylist_select_column"]: spotify_DeltaPlaylist_select_column;
@@ -28898,9 +32075,11 @@ export type GraphQLTypes = {
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: GraphQLTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	/** uri of the playlist */
+	uri?: string | undefined
 };
 	/** aggregate stddev on columns */
 ["spotify_DeltaPlaylist_stddev_fields"]: {
@@ -28930,9 +32109,11 @@ export type GraphQLTypes = {
 	/** id of wevybe human connected to streaming_id (not owner of playlist) used for checking key spend */
 	human_id?: GraphQLTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** Human id of the owner of the playlist */
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	/** uri of the playlist */
+	uri?: string | undefined
 };
 	/** aggregate sum on columns */
 ["spotify_DeltaPlaylist_sum_fields"]: {
@@ -28946,6 +32127,7 @@ export type GraphQLTypes = {
 	_inc?: GraphQLTypes["spotify_DeltaPlaylist_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["spotify_DeltaPlaylist_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["spotify_DeltaPlaylist_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -28963,13 +32145,14 @@ export type GraphQLTypes = {
 	__typename: "spotify_DeltaPlaylist_variance_fields",
 	created_at?: number | undefined
 };
-	/** A created playlist we want to remember that does not fit in the other categories */
+	/** A created playlist we want to remember that does not fit in the other categories. Its important that we do not take action on the playlists in hasura if the spotify account is unlinked  */
 ["spotify_GeneralPlaylist"]: {
 	__typename: "spotify_GeneralPlaylist",
 	created_at: GraphQLTypes["numeric"],
 	id: string,
-	owner_streaming_id: string,
-	snapshot_id: string
+	owner_human_id: GraphQLTypes["uuid"],
+	snapshot_id: string,
+	uri: string
 };
 	/** aggregated selection of "spotify.GeneralPlaylist" */
 ["spotify_GeneralPlaylist_aggregate"]: {
@@ -29004,8 +32187,9 @@ export type GraphQLTypes = {
 	_or?: Array<GraphQLTypes["spotify_GeneralPlaylist_bool_exp"]> | undefined,
 	created_at?: GraphQLTypes["numeric_comparison_exp"] | undefined,
 	id?: GraphQLTypes["String_comparison_exp"] | undefined,
-	owner_streaming_id?: GraphQLTypes["String_comparison_exp"] | undefined,
-	snapshot_id?: GraphQLTypes["String_comparison_exp"] | undefined
+	owner_human_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
+	snapshot_id?: GraphQLTypes["String_comparison_exp"] | undefined,
+	uri?: GraphQLTypes["String_comparison_exp"] | undefined
 };
 	/** unique or primary key constraints on table "spotify.GeneralPlaylist" */
 ["spotify_GeneralPlaylist_constraint"]: spotify_GeneralPlaylist_constraint;
@@ -29017,24 +32201,27 @@ export type GraphQLTypes = {
 ["spotify_GeneralPlaylist_insert_input"]: {
 		created_at?: GraphQLTypes["numeric"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
-	snapshot_id?: string | undefined
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
+	snapshot_id?: string | undefined,
+	uri?: string | undefined
 };
 	/** aggregate max on columns */
 ["spotify_GeneralPlaylist_max_fields"]: {
 	__typename: "spotify_GeneralPlaylist_max_fields",
 	created_at?: GraphQLTypes["numeric"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
-	snapshot_id?: string | undefined
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
+	snapshot_id?: string | undefined,
+	uri?: string | undefined
 };
 	/** aggregate min on columns */
 ["spotify_GeneralPlaylist_min_fields"]: {
 	__typename: "spotify_GeneralPlaylist_min_fields",
 	created_at?: GraphQLTypes["numeric"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
-	snapshot_id?: string | undefined
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
+	snapshot_id?: string | undefined,
+	uri?: string | undefined
 };
 	/** response of any mutation on the table "spotify.GeneralPlaylist" */
 ["spotify_GeneralPlaylist_mutation_response"]: {
@@ -29054,8 +32241,9 @@ export type GraphQLTypes = {
 ["spotify_GeneralPlaylist_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
-	owner_streaming_id?: GraphQLTypes["order_by"] | undefined,
-	snapshot_id?: GraphQLTypes["order_by"] | undefined
+	owner_human_id?: GraphQLTypes["order_by"] | undefined,
+	snapshot_id?: GraphQLTypes["order_by"] | undefined,
+	uri?: GraphQLTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: spotify.GeneralPlaylist */
 ["spotify_GeneralPlaylist_pk_columns_input"]: {
@@ -29067,8 +32255,9 @@ export type GraphQLTypes = {
 ["spotify_GeneralPlaylist_set_input"]: {
 		created_at?: GraphQLTypes["numeric"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
-	snapshot_id?: string | undefined
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
+	snapshot_id?: string | undefined,
+	uri?: string | undefined
 };
 	/** aggregate stddev on columns */
 ["spotify_GeneralPlaylist_stddev_fields"]: {
@@ -29096,8 +32285,9 @@ export type GraphQLTypes = {
 ["spotify_GeneralPlaylist_stream_cursor_value_input"]: {
 		created_at?: GraphQLTypes["numeric"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
-	snapshot_id?: string | undefined
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
+	snapshot_id?: string | undefined,
+	uri?: string | undefined
 };
 	/** aggregate sum on columns */
 ["spotify_GeneralPlaylist_sum_fields"]: {
@@ -29111,6 +32301,7 @@ export type GraphQLTypes = {
 	_inc?: GraphQLTypes["spotify_GeneralPlaylist_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["spotify_GeneralPlaylist_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["spotify_GeneralPlaylist_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -29133,6 +32324,7 @@ export type GraphQLTypes = {
 	__typename: "spotify_Human",
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token: string,
+	country: GraphQLTypes["bpchar"],
 	expires_at: GraphQLTypes["bigint"],
 	/** An object relationship */
 	owner: GraphQLTypes["wevybe_Human"],
@@ -29180,6 +32372,7 @@ export type GraphQLTypes = {
 	_not?: GraphQLTypes["spotify_Human_bool_exp"] | undefined,
 	_or?: Array<GraphQLTypes["spotify_Human_bool_exp"]> | undefined,
 	access_token?: GraphQLTypes["String_comparison_exp"] | undefined,
+	country?: GraphQLTypes["bpchar_comparison_exp"] | undefined,
 	expires_at?: GraphQLTypes["bigint_comparison_exp"] | undefined,
 	owner?: GraphQLTypes["wevybe_Human_bool_exp"] | undefined,
 	owner_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
@@ -29200,6 +32393,7 @@ export type GraphQLTypes = {
 ["spotify_Human_insert_input"]: {
 		/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined,
+	country?: GraphQLTypes["bpchar"] | undefined,
 	expires_at?: GraphQLTypes["bigint"] | undefined,
 	owner?: GraphQLTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	/** "The human id of the owner of this service." */
@@ -29218,6 +32412,7 @@ export type GraphQLTypes = {
 	__typename: "spotify_Human_max_fields",
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined,
+	country?: GraphQLTypes["bpchar"] | undefined,
 	expires_at?: GraphQLTypes["bigint"] | undefined,
 	/** "The human id of the owner of this service." */
 	owner_id?: GraphQLTypes["uuid"] | undefined,
@@ -29235,6 +32430,7 @@ export type GraphQLTypes = {
 	__typename: "spotify_Human_min_fields",
 	/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined,
+	country?: GraphQLTypes["bpchar"] | undefined,
 	expires_at?: GraphQLTypes["bigint"] | undefined,
 	/** "The human id of the owner of this service." */
 	owner_id?: GraphQLTypes["uuid"] | undefined,
@@ -29270,6 +32466,7 @@ export type GraphQLTypes = {
 	/** Ordering options when selecting data from "spotify.Human". */
 ["spotify_Human_order_by"]: {
 		access_token?: GraphQLTypes["order_by"] | undefined,
+	country?: GraphQLTypes["order_by"] | undefined,
 	expires_at?: GraphQLTypes["order_by"] | undefined,
 	owner?: GraphQLTypes["wevybe_Human_order_by"] | undefined,
 	owner_id?: GraphQLTypes["order_by"] | undefined,
@@ -29290,6 +32487,7 @@ export type GraphQLTypes = {
 ["spotify_Human_set_input"]: {
 		/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined,
+	country?: GraphQLTypes["bpchar"] | undefined,
 	expires_at?: GraphQLTypes["bigint"] | undefined,
 	/** "The human id of the owner of this service." */
 	owner_id?: GraphQLTypes["uuid"] | undefined,
@@ -29331,6 +32529,7 @@ export type GraphQLTypes = {
 ["spotify_Human_stream_cursor_value_input"]: {
 		/** "The access_token for a service. These expire every ~1 hour. When they expire can be seen in the expires_at field." */
 	access_token?: string | undefined,
+	country?: GraphQLTypes["bpchar"] | undefined,
 	expires_at?: GraphQLTypes["bigint"] | undefined,
 	/** "The human id of the owner of this service." */
 	owner_id?: GraphQLTypes["uuid"] | undefined,
@@ -29356,6 +32555,7 @@ export type GraphQLTypes = {
 	_inc?: GraphQLTypes["spotify_Human_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["spotify_Human_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["spotify_Human_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -29431,6 +32631,8 @@ export type GraphQLTypes = {
 	streaming_id?: GraphQLTypes["String_comparison_exp"] | undefined,
 	wevybe_id?: GraphQLTypes["uuid_comparison_exp"] | undefined
 };
+	/** unique or primary key constraints on table "spotify.Like" */
+["spotify_Like_constraint"]: spotify_Like_constraint;
 	/** input type for incrementing numeric columns in table "spotify.Like" */
 ["spotify_Like_inc_input"]: {
 		created_at?: GraphQLTypes["bigint"] | undefined,
@@ -29475,6 +32677,12 @@ export type GraphQLTypes = {
 	/** data from the rows affected by the mutation */
 	returning: Array<GraphQLTypes["spotify_Like"]>
 };
+	/** on_conflict condition type for table "spotify.Like" */
+["spotify_Like_on_conflict"]: {
+		constraint: GraphQLTypes["spotify_Like_constraint"],
+	update_columns: Array<GraphQLTypes["spotify_Like_update_column"]>,
+	where?: GraphQLTypes["spotify_Like_bool_exp"] | undefined
+};
 	/** Ordering options when selecting data from "spotify.Like". */
 ["spotify_Like_order_by"]: {
 		SpotifyHuman?: GraphQLTypes["spotify_Human_order_by"] | undefined,
@@ -29485,6 +32693,12 @@ export type GraphQLTypes = {
 	item_type?: GraphQLTypes["order_by"] | undefined,
 	streaming_id?: GraphQLTypes["order_by"] | undefined,
 	wevybe_id?: GraphQLTypes["order_by"] | undefined
+};
+	/** primary key columns input for table: spotify.Like */
+["spotify_Like_pk_columns_input"]: {
+		item_id: string,
+	item_type: string,
+	wevybe_id: GraphQLTypes["uuid"]
 };
 	/** select columns of table "spotify.Like" */
 ["spotify_Like_select_column"]: spotify_Like_select_column;
@@ -29537,11 +32751,14 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	id?: number | undefined
 };
+	/** update columns of table "spotify.Like" */
+["spotify_Like_update_column"]: spotify_Like_update_column;
 	["spotify_Like_updates"]: {
 		/** increments the numeric columns with given value of the filtered values */
 	_inc?: GraphQLTypes["spotify_Like_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["spotify_Like_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["spotify_Like_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -29562,16 +32779,17 @@ export type GraphQLTypes = {
 	created_at?: number | undefined,
 	id?: number | undefined
 };
-	/** A table of match playlists  */
+	/** A table of match playlists- Its important that we do not take action on the playlists in hasura if the spotify account is unlinked  */
 ["spotify_MatchPlaylist"]: {
 	__typename: "spotify_MatchPlaylist",
 	created_at: GraphQLTypes["numeric"],
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id: GraphQLTypes["uuid"],
 	id: string,
-	owner_streaming_id: string,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id: GraphQLTypes["uuid"],
 	snapshot_id: string,
-	streaming_id: string
+	uri: string
 };
 	/** aggregated selection of "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_aggregate"]: {
@@ -29607,9 +32825,9 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["numeric_comparison_exp"] | undefined,
 	human_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
 	id?: GraphQLTypes["String_comparison_exp"] | undefined,
-	owner_streaming_id?: GraphQLTypes["String_comparison_exp"] | undefined,
+	owner_human_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
 	snapshot_id?: GraphQLTypes["String_comparison_exp"] | undefined,
-	streaming_id?: GraphQLTypes["String_comparison_exp"] | undefined
+	uri?: GraphQLTypes["String_comparison_exp"] | undefined
 };
 	/** unique or primary key constraints on table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_constraint"]: spotify_MatchPlaylist_constraint;
@@ -29620,34 +32838,37 @@ export type GraphQLTypes = {
 	/** input type for inserting data into table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_insert_input"]: {
 		created_at?: GraphQLTypes["numeric"] | undefined,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: GraphQLTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	uri?: string | undefined
 };
 	/** aggregate max on columns */
 ["spotify_MatchPlaylist_max_fields"]: {
 	__typename: "spotify_MatchPlaylist_max_fields",
 	created_at?: GraphQLTypes["numeric"] | undefined,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: GraphQLTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	uri?: string | undefined
 };
 	/** aggregate min on columns */
 ["spotify_MatchPlaylist_min_fields"]: {
 	__typename: "spotify_MatchPlaylist_min_fields",
 	created_at?: GraphQLTypes["numeric"] | undefined,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: GraphQLTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	uri?: string | undefined
 };
 	/** response of any mutation on the table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_mutation_response"]: {
@@ -29668,26 +32889,29 @@ export type GraphQLTypes = {
 		created_at?: GraphQLTypes["order_by"] | undefined,
 	human_id?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
-	owner_streaming_id?: GraphQLTypes["order_by"] | undefined,
+	owner_human_id?: GraphQLTypes["order_by"] | undefined,
 	snapshot_id?: GraphQLTypes["order_by"] | undefined,
-	streaming_id?: GraphQLTypes["order_by"] | undefined
+	uri?: GraphQLTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: spotify.MatchPlaylist */
 ["spotify_MatchPlaylist_pk_columns_input"]: {
-		owner_streaming_id: string,
-	streaming_id: string
+		/** The WeVybe id of the human the playlist is with */
+	human_id: GraphQLTypes["uuid"],
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id: GraphQLTypes["uuid"]
 };
 	/** select columns of table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_select_column"]: spotify_MatchPlaylist_select_column;
 	/** input type for updating data in table "spotify.MatchPlaylist" */
 ["spotify_MatchPlaylist_set_input"]: {
 		created_at?: GraphQLTypes["numeric"] | undefined,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: GraphQLTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	uri?: string | undefined
 };
 	/** aggregate stddev on columns */
 ["spotify_MatchPlaylist_stddev_fields"]: {
@@ -29714,12 +32938,13 @@ export type GraphQLTypes = {
 	/** Initial value of the column from where the streaming should start */
 ["spotify_MatchPlaylist_stream_cursor_value_input"]: {
 		created_at?: GraphQLTypes["numeric"] | undefined,
-	/** human id of human that the playlist was created for (not owner) */
+	/** The WeVybe id of the human the playlist is with */
 	human_id?: GraphQLTypes["uuid"] | undefined,
 	id?: string | undefined,
-	owner_streaming_id?: string | undefined,
+	/** The WeVybe id of the owner of the playlist */
+	owner_human_id?: GraphQLTypes["uuid"] | undefined,
 	snapshot_id?: string | undefined,
-	streaming_id?: string | undefined
+	uri?: string | undefined
 };
 	/** aggregate sum on columns */
 ["spotify_MatchPlaylist_sum_fields"]: {
@@ -29733,6 +32958,7 @@ export type GraphQLTypes = {
 	_inc?: GraphQLTypes["spotify_MatchPlaylist_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["spotify_MatchPlaylist_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["spotify_MatchPlaylist_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -29749,190 +32975,6 @@ export type GraphQLTypes = {
 ["spotify_MatchPlaylist_variance_fields"]: {
 	__typename: "spotify_MatchPlaylist_variance_fields",
 	created_at?: number | undefined
-};
-	/** columns and relationships of "spotify.likes" */
-["spotify_likes"]: {
-	__typename: "spotify_likes",
-	/** An object relationship */
-	SpotifyHuman: GraphQLTypes["spotify_Human"],
-	/** An object relationship */
-	WeVybeHuman: GraphQLTypes["wevybe_Human"],
-	human_id: GraphQLTypes["uuid"],
-	id: number,
-	streaming_id: string,
-	track_id: number
-};
-	/** aggregated selection of "spotify.likes" */
-["spotify_likes_aggregate"]: {
-	__typename: "spotify_likes_aggregate",
-	aggregate?: GraphQLTypes["spotify_likes_aggregate_fields"] | undefined,
-	nodes: Array<GraphQLTypes["spotify_likes"]>
-};
-	/** aggregate fields of "spotify.likes" */
-["spotify_likes_aggregate_fields"]: {
-	__typename: "spotify_likes_aggregate_fields",
-	avg?: GraphQLTypes["spotify_likes_avg_fields"] | undefined,
-	count: number,
-	max?: GraphQLTypes["spotify_likes_max_fields"] | undefined,
-	min?: GraphQLTypes["spotify_likes_min_fields"] | undefined,
-	stddev?: GraphQLTypes["spotify_likes_stddev_fields"] | undefined,
-	stddev_pop?: GraphQLTypes["spotify_likes_stddev_pop_fields"] | undefined,
-	stddev_samp?: GraphQLTypes["spotify_likes_stddev_samp_fields"] | undefined,
-	sum?: GraphQLTypes["spotify_likes_sum_fields"] | undefined,
-	var_pop?: GraphQLTypes["spotify_likes_var_pop_fields"] | undefined,
-	var_samp?: GraphQLTypes["spotify_likes_var_samp_fields"] | undefined,
-	variance?: GraphQLTypes["spotify_likes_variance_fields"] | undefined
-};
-	/** aggregate avg on columns */
-["spotify_likes_avg_fields"]: {
-	__typename: "spotify_likes_avg_fields",
-	id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** Boolean expression to filter rows from the table "spotify.likes". All fields are combined with a logical 'AND'. */
-["spotify_likes_bool_exp"]: {
-		SpotifyHuman?: GraphQLTypes["spotify_Human_bool_exp"] | undefined,
-	WeVybeHuman?: GraphQLTypes["wevybe_Human_bool_exp"] | undefined,
-	_and?: Array<GraphQLTypes["spotify_likes_bool_exp"]> | undefined,
-	_not?: GraphQLTypes["spotify_likes_bool_exp"] | undefined,
-	_or?: Array<GraphQLTypes["spotify_likes_bool_exp"]> | undefined,
-	human_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
-	id?: GraphQLTypes["Int_comparison_exp"] | undefined,
-	streaming_id?: GraphQLTypes["String_comparison_exp"] | undefined,
-	track_id?: GraphQLTypes["Int_comparison_exp"] | undefined
-};
-	/** unique or primary key constraints on table "spotify.likes" */
-["spotify_likes_constraint"]: spotify_likes_constraint;
-	/** input type for incrementing numeric columns in table "spotify.likes" */
-["spotify_likes_inc_input"]: {
-		id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** input type for inserting data into table "spotify.likes" */
-["spotify_likes_insert_input"]: {
-		SpotifyHuman?: GraphQLTypes["spotify_Human_obj_rel_insert_input"] | undefined,
-	WeVybeHuman?: GraphQLTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
-	human_id?: GraphQLTypes["uuid"] | undefined,
-	id?: number | undefined,
-	streaming_id?: string | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate max on columns */
-["spotify_likes_max_fields"]: {
-	__typename: "spotify_likes_max_fields",
-	human_id?: GraphQLTypes["uuid"] | undefined,
-	id?: number | undefined,
-	streaming_id?: string | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate min on columns */
-["spotify_likes_min_fields"]: {
-	__typename: "spotify_likes_min_fields",
-	human_id?: GraphQLTypes["uuid"] | undefined,
-	id?: number | undefined,
-	streaming_id?: string | undefined,
-	track_id?: number | undefined
-};
-	/** response of any mutation on the table "spotify.likes" */
-["spotify_likes_mutation_response"]: {
-	__typename: "spotify_likes_mutation_response",
-	/** number of rows affected by the mutation */
-	affected_rows: number,
-	/** data from the rows affected by the mutation */
-	returning: Array<GraphQLTypes["spotify_likes"]>
-};
-	/** on_conflict condition type for table "spotify.likes" */
-["spotify_likes_on_conflict"]: {
-		constraint: GraphQLTypes["spotify_likes_constraint"],
-	update_columns: Array<GraphQLTypes["spotify_likes_update_column"]>,
-	where?: GraphQLTypes["spotify_likes_bool_exp"] | undefined
-};
-	/** Ordering options when selecting data from "spotify.likes". */
-["spotify_likes_order_by"]: {
-		SpotifyHuman?: GraphQLTypes["spotify_Human_order_by"] | undefined,
-	WeVybeHuman?: GraphQLTypes["wevybe_Human_order_by"] | undefined,
-	human_id?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined,
-	streaming_id?: GraphQLTypes["order_by"] | undefined,
-	track_id?: GraphQLTypes["order_by"] | undefined
-};
-	/** primary key columns input for table: spotify.likes */
-["spotify_likes_pk_columns_input"]: {
-		id: number
-};
-	/** select columns of table "spotify.likes" */
-["spotify_likes_select_column"]: spotify_likes_select_column;
-	/** input type for updating data in table "spotify.likes" */
-["spotify_likes_set_input"]: {
-		human_id?: GraphQLTypes["uuid"] | undefined,
-	id?: number | undefined,
-	streaming_id?: string | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate stddev on columns */
-["spotify_likes_stddev_fields"]: {
-	__typename: "spotify_likes_stddev_fields",
-	id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate stddev_pop on columns */
-["spotify_likes_stddev_pop_fields"]: {
-	__typename: "spotify_likes_stddev_pop_fields",
-	id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate stddev_samp on columns */
-["spotify_likes_stddev_samp_fields"]: {
-	__typename: "spotify_likes_stddev_samp_fields",
-	id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** Streaming cursor of the table "spotify_likes" */
-["spotify_likes_stream_cursor_input"]: {
-		/** Stream column input with initial value */
-	initial_value: GraphQLTypes["spotify_likes_stream_cursor_value_input"],
-	/** cursor ordering */
-	ordering?: GraphQLTypes["cursor_ordering"] | undefined
-};
-	/** Initial value of the column from where the streaming should start */
-["spotify_likes_stream_cursor_value_input"]: {
-		human_id?: GraphQLTypes["uuid"] | undefined,
-	id?: number | undefined,
-	streaming_id?: string | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate sum on columns */
-["spotify_likes_sum_fields"]: {
-	__typename: "spotify_likes_sum_fields",
-	id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** update columns of table "spotify.likes" */
-["spotify_likes_update_column"]: spotify_likes_update_column;
-	["spotify_likes_updates"]: {
-		/** increments the numeric columns with given value of the filtered values */
-	_inc?: GraphQLTypes["spotify_likes_inc_input"] | undefined,
-	/** sets the columns of the filtered rows to the given values */
-	_set?: GraphQLTypes["spotify_likes_set_input"] | undefined,
-	where: GraphQLTypes["spotify_likes_bool_exp"]
-};
-	/** aggregate var_pop on columns */
-["spotify_likes_var_pop_fields"]: {
-	__typename: "spotify_likes_var_pop_fields",
-	id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate var_samp on columns */
-["spotify_likes_var_samp_fields"]: {
-	__typename: "spotify_likes_var_samp_fields",
-	id?: number | undefined,
-	track_id?: number | undefined
-};
-	/** aggregate variance on columns */
-["spotify_likes_variance_fields"]: {
-	__typename: "spotify_likes_variance_fields",
-	id?: number | undefined,
-	track_id?: number | undefined
 };
 	["st_d_within_geography_input"]: {
 		distance: number,
@@ -30157,6 +33199,8 @@ export type GraphQLTypes = {
 	spotify_Like: Array<GraphQLTypes["spotify_Like"]>,
 	/** fetch aggregated fields from the table: "spotify.Like" */
 	spotify_Like_aggregate: GraphQLTypes["spotify_Like_aggregate"],
+	/** fetch data from the table: "spotify.Like" using primary key columns */
+	spotify_Like_by_pk?: GraphQLTypes["spotify_Like"] | undefined,
 	/** fetch data from the table in a streaming manner: "spotify.Like" */
 	spotify_Like_stream: Array<GraphQLTypes["spotify_Like"]>,
 	/** fetch data from the table: "spotify.MatchPlaylist" */
@@ -30167,14 +33211,22 @@ export type GraphQLTypes = {
 	spotify_MatchPlaylist_by_pk?: GraphQLTypes["spotify_MatchPlaylist"] | undefined,
 	/** fetch data from the table in a streaming manner: "spotify.MatchPlaylist" */
 	spotify_MatchPlaylist_stream: Array<GraphQLTypes["spotify_MatchPlaylist"]>,
-	/** fetch data from the table: "spotify.likes" */
-	spotify_likes: Array<GraphQLTypes["spotify_likes"]>,
-	/** fetch aggregated fields from the table: "spotify.likes" */
-	spotify_likes_aggregate: GraphQLTypes["spotify_likes_aggregate"],
-	/** fetch data from the table: "spotify.likes" using primary key columns */
-	spotify_likes_by_pk?: GraphQLTypes["spotify_likes"] | undefined,
-	/** fetch data from the table in a streaming manner: "spotify.likes" */
-	spotify_likes_stream: Array<GraphQLTypes["spotify_likes"]>,
+	/** fetch data from the table: "wevybe.BlockedHuman" */
+	wevybe_BlockedHuman: Array<GraphQLTypes["wevybe_BlockedHuman"]>,
+	/** fetch aggregated fields from the table: "wevybe.BlockedHuman" */
+	wevybe_BlockedHuman_aggregate: GraphQLTypes["wevybe_BlockedHuman_aggregate"],
+	/** fetch data from the table: "wevybe.BlockedHuman" using primary key columns */
+	wevybe_BlockedHuman_by_pk?: GraphQLTypes["wevybe_BlockedHuman"] | undefined,
+	/** fetch data from the table in a streaming manner: "wevybe.BlockedHuman" */
+	wevybe_BlockedHuman_stream: Array<GraphQLTypes["wevybe_BlockedHuman"]>,
+	/** fetch data from the table: "wevybe.FarewelledHuman" */
+	wevybe_FarewelledHuman: Array<GraphQLTypes["wevybe_FarewelledHuman"]>,
+	/** fetch aggregated fields from the table: "wevybe.FarewelledHuman" */
+	wevybe_FarewelledHuman_aggregate: GraphQLTypes["wevybe_FarewelledHuman_aggregate"],
+	/** fetch data from the table: "wevybe.FarewelledHuman" using primary key columns */
+	wevybe_FarewelledHuman_by_pk?: GraphQLTypes["wevybe_FarewelledHuman"] | undefined,
+	/** fetch data from the table in a streaming manner: "wevybe.FarewelledHuman" */
+	wevybe_FarewelledHuman_stream: Array<GraphQLTypes["wevybe_FarewelledHuman"]>,
 	/** fetch data from the table: "wevybe.Group" */
 	wevybe_Group: Array<GraphQLTypes["wevybe_Group"]>,
 	/** fetch data from the table: "wevybe.GroupMember" */
@@ -30217,12 +33269,28 @@ export type GraphQLTypes = {
 	wevybe_Key_stream: Array<GraphQLTypes["wevybe_Key"]>,
 	/** fetch data from the table: "wevybe.Match" */
 	wevybe_Match: Array<GraphQLTypes["wevybe_Match"]>,
+	/** fetch data from the table: "wevybe.MatchCode" */
+	wevybe_MatchCode: Array<GraphQLTypes["wevybe_MatchCode"]>,
+	/** fetch aggregated fields from the table: "wevybe.MatchCode" */
+	wevybe_MatchCode_aggregate: GraphQLTypes["wevybe_MatchCode_aggregate"],
+	/** fetch data from the table: "wevybe.MatchCode" using primary key columns */
+	wevybe_MatchCode_by_pk?: GraphQLTypes["wevybe_MatchCode"] | undefined,
+	/** fetch data from the table in a streaming manner: "wevybe.MatchCode" */
+	wevybe_MatchCode_stream: Array<GraphQLTypes["wevybe_MatchCode"]>,
 	/** fetch aggregated fields from the table: "wevybe.Match" */
 	wevybe_Match_aggregate: GraphQLTypes["wevybe_Match_aggregate"],
 	/** fetch data from the table: "wevybe.Match" using primary key columns */
 	wevybe_Match_by_pk?: GraphQLTypes["wevybe_Match"] | undefined,
 	/** fetch data from the table in a streaming manner: "wevybe.Match" */
 	wevybe_Match_stream: Array<GraphQLTypes["wevybe_Match"]>,
+	/** fetch data from the table: "wevybe.PushDevice" */
+	wevybe_PushDevice: Array<GraphQLTypes["wevybe_PushDevice"]>,
+	/** fetch aggregated fields from the table: "wevybe.PushDevice" */
+	wevybe_PushDevice_aggregate: GraphQLTypes["wevybe_PushDevice_aggregate"],
+	/** fetch data from the table: "wevybe.PushDevice" using primary key columns */
+	wevybe_PushDevice_by_pk?: GraphQLTypes["wevybe_PushDevice"] | undefined,
+	/** fetch data from the table in a streaming manner: "wevybe.PushDevice" */
+	wevybe_PushDevice_stream: Array<GraphQLTypes["wevybe_PushDevice"]>,
 	/** fetch data from the table: "wevybe.ServiceName" */
 	wevybe_ServiceName: Array<GraphQLTypes["wevybe_ServiceName"]>,
 	/** fetch aggregated fields from the table: "wevybe.ServiceName" */
@@ -30261,6 +33329,430 @@ export type GraphQLTypes = {
 	_neq?: GraphQLTypes["uuid"] | undefined,
 	_nin?: Array<GraphQLTypes["uuid"]> | undefined
 };
+	/** Here we store who has blocked who in the WeVybe network. When someone is blocked they don't recieve updates anymore. */
+["wevybe_BlockedHuman"]: {
+	__typename: "wevybe_BlockedHuman",
+	blocked_id: GraphQLTypes["uuid"],
+	created_at: GraphQLTypes["bigint"],
+	creator_id: GraphQLTypes["uuid"]
+};
+	/** aggregated selection of "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_aggregate"]: {
+	__typename: "wevybe_BlockedHuman_aggregate",
+	aggregate?: GraphQLTypes["wevybe_BlockedHuman_aggregate_fields"] | undefined,
+	nodes: Array<GraphQLTypes["wevybe_BlockedHuman"]>
+};
+	["wevybe_BlockedHuman_aggregate_bool_exp"]: {
+		count?: GraphQLTypes["wevybe_BlockedHuman_aggregate_bool_exp_count"] | undefined
+};
+	["wevybe_BlockedHuman_aggregate_bool_exp_count"]: {
+		arguments?: Array<GraphQLTypes["wevybe_BlockedHuman_select_column"]> | undefined,
+	distinct?: boolean | undefined,
+	filter?: GraphQLTypes["wevybe_BlockedHuman_bool_exp"] | undefined,
+	predicate: GraphQLTypes["Int_comparison_exp"]
+};
+	/** aggregate fields of "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_aggregate_fields"]: {
+	__typename: "wevybe_BlockedHuman_aggregate_fields",
+	avg?: GraphQLTypes["wevybe_BlockedHuman_avg_fields"] | undefined,
+	count: number,
+	max?: GraphQLTypes["wevybe_BlockedHuman_max_fields"] | undefined,
+	min?: GraphQLTypes["wevybe_BlockedHuman_min_fields"] | undefined,
+	stddev?: GraphQLTypes["wevybe_BlockedHuman_stddev_fields"] | undefined,
+	stddev_pop?: GraphQLTypes["wevybe_BlockedHuman_stddev_pop_fields"] | undefined,
+	stddev_samp?: GraphQLTypes["wevybe_BlockedHuman_stddev_samp_fields"] | undefined,
+	sum?: GraphQLTypes["wevybe_BlockedHuman_sum_fields"] | undefined,
+	var_pop?: GraphQLTypes["wevybe_BlockedHuman_var_pop_fields"] | undefined,
+	var_samp?: GraphQLTypes["wevybe_BlockedHuman_var_samp_fields"] | undefined,
+	variance?: GraphQLTypes["wevybe_BlockedHuman_variance_fields"] | undefined
+};
+	/** order by aggregate values of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_aggregate_order_by"]: {
+		avg?: GraphQLTypes["wevybe_BlockedHuman_avg_order_by"] | undefined,
+	count?: GraphQLTypes["order_by"] | undefined,
+	max?: GraphQLTypes["wevybe_BlockedHuman_max_order_by"] | undefined,
+	min?: GraphQLTypes["wevybe_BlockedHuman_min_order_by"] | undefined,
+	stddev?: GraphQLTypes["wevybe_BlockedHuman_stddev_order_by"] | undefined,
+	stddev_pop?: GraphQLTypes["wevybe_BlockedHuman_stddev_pop_order_by"] | undefined,
+	stddev_samp?: GraphQLTypes["wevybe_BlockedHuman_stddev_samp_order_by"] | undefined,
+	sum?: GraphQLTypes["wevybe_BlockedHuman_sum_order_by"] | undefined,
+	var_pop?: GraphQLTypes["wevybe_BlockedHuman_var_pop_order_by"] | undefined,
+	var_samp?: GraphQLTypes["wevybe_BlockedHuman_var_samp_order_by"] | undefined,
+	variance?: GraphQLTypes["wevybe_BlockedHuman_variance_order_by"] | undefined
+};
+	/** input type for inserting array relation for remote table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_arr_rel_insert_input"]: {
+		data: Array<GraphQLTypes["wevybe_BlockedHuman_insert_input"]>,
+	/** upsert condition */
+	on_conflict?: GraphQLTypes["wevybe_BlockedHuman_on_conflict"] | undefined
+};
+	/** aggregate avg on columns */
+["wevybe_BlockedHuman_avg_fields"]: {
+	__typename: "wevybe_BlockedHuman_avg_fields",
+	created_at?: number | undefined
+};
+	/** order by avg() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_avg_order_by"]: {
+		created_at?: GraphQLTypes["order_by"] | undefined
+};
+	/** Boolean expression to filter rows from the table "wevybe.BlockedHuman". All fields are combined with a logical 'AND'. */
+["wevybe_BlockedHuman_bool_exp"]: {
+		_and?: Array<GraphQLTypes["wevybe_BlockedHuman_bool_exp"]> | undefined,
+	_not?: GraphQLTypes["wevybe_BlockedHuman_bool_exp"] | undefined,
+	_or?: Array<GraphQLTypes["wevybe_BlockedHuman_bool_exp"]> | undefined,
+	blocked_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
+	created_at?: GraphQLTypes["bigint_comparison_exp"] | undefined,
+	creator_id?: GraphQLTypes["uuid_comparison_exp"] | undefined
+};
+	/** unique or primary key constraints on table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_constraint"]: wevybe_BlockedHuman_constraint;
+	/** input type for incrementing numeric columns in table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_inc_input"]: {
+		created_at?: GraphQLTypes["bigint"] | undefined
+};
+	/** input type for inserting data into table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_insert_input"]: {
+		blocked_id?: GraphQLTypes["uuid"] | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
+	creator_id?: GraphQLTypes["uuid"] | undefined
+};
+	/** aggregate max on columns */
+["wevybe_BlockedHuman_max_fields"]: {
+	__typename: "wevybe_BlockedHuman_max_fields",
+	blocked_id?: GraphQLTypes["uuid"] | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
+	creator_id?: GraphQLTypes["uuid"] | undefined
+};
+	/** order by max() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_max_order_by"]: {
+		blocked_id?: GraphQLTypes["order_by"] | undefined,
+	created_at?: GraphQLTypes["order_by"] | undefined,
+	creator_id?: GraphQLTypes["order_by"] | undefined
+};
+	/** aggregate min on columns */
+["wevybe_BlockedHuman_min_fields"]: {
+	__typename: "wevybe_BlockedHuman_min_fields",
+	blocked_id?: GraphQLTypes["uuid"] | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
+	creator_id?: GraphQLTypes["uuid"] | undefined
+};
+	/** order by min() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_min_order_by"]: {
+		blocked_id?: GraphQLTypes["order_by"] | undefined,
+	created_at?: GraphQLTypes["order_by"] | undefined,
+	creator_id?: GraphQLTypes["order_by"] | undefined
+};
+	/** response of any mutation on the table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_mutation_response"]: {
+	__typename: "wevybe_BlockedHuman_mutation_response",
+	/** number of rows affected by the mutation */
+	affected_rows: number,
+	/** data from the rows affected by the mutation */
+	returning: Array<GraphQLTypes["wevybe_BlockedHuman"]>
+};
+	/** on_conflict condition type for table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_on_conflict"]: {
+		constraint: GraphQLTypes["wevybe_BlockedHuman_constraint"],
+	update_columns: Array<GraphQLTypes["wevybe_BlockedHuman_update_column"]>,
+	where?: GraphQLTypes["wevybe_BlockedHuman_bool_exp"] | undefined
+};
+	/** Ordering options when selecting data from "wevybe.BlockedHuman". */
+["wevybe_BlockedHuman_order_by"]: {
+		blocked_id?: GraphQLTypes["order_by"] | undefined,
+	created_at?: GraphQLTypes["order_by"] | undefined,
+	creator_id?: GraphQLTypes["order_by"] | undefined
+};
+	/** primary key columns input for table: wevybe.BlockedHuman */
+["wevybe_BlockedHuman_pk_columns_input"]: {
+		blocked_id: GraphQLTypes["uuid"],
+	creator_id: GraphQLTypes["uuid"]
+};
+	/** select columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_select_column"]: wevybe_BlockedHuman_select_column;
+	/** input type for updating data in table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_set_input"]: {
+		blocked_id?: GraphQLTypes["uuid"] | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
+	creator_id?: GraphQLTypes["uuid"] | undefined
+};
+	/** aggregate stddev on columns */
+["wevybe_BlockedHuman_stddev_fields"]: {
+	__typename: "wevybe_BlockedHuman_stddev_fields",
+	created_at?: number | undefined
+};
+	/** order by stddev() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_stddev_order_by"]: {
+		created_at?: GraphQLTypes["order_by"] | undefined
+};
+	/** aggregate stddev_pop on columns */
+["wevybe_BlockedHuman_stddev_pop_fields"]: {
+	__typename: "wevybe_BlockedHuman_stddev_pop_fields",
+	created_at?: number | undefined
+};
+	/** order by stddev_pop() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_stddev_pop_order_by"]: {
+		created_at?: GraphQLTypes["order_by"] | undefined
+};
+	/** aggregate stddev_samp on columns */
+["wevybe_BlockedHuman_stddev_samp_fields"]: {
+	__typename: "wevybe_BlockedHuman_stddev_samp_fields",
+	created_at?: number | undefined
+};
+	/** order by stddev_samp() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_stddev_samp_order_by"]: {
+		created_at?: GraphQLTypes["order_by"] | undefined
+};
+	/** Streaming cursor of the table "wevybe_BlockedHuman" */
+["wevybe_BlockedHuman_stream_cursor_input"]: {
+		/** Stream column input with initial value */
+	initial_value: GraphQLTypes["wevybe_BlockedHuman_stream_cursor_value_input"],
+	/** cursor ordering */
+	ordering?: GraphQLTypes["cursor_ordering"] | undefined
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_BlockedHuman_stream_cursor_value_input"]: {
+		blocked_id?: GraphQLTypes["uuid"] | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
+	creator_id?: GraphQLTypes["uuid"] | undefined
+};
+	/** aggregate sum on columns */
+["wevybe_BlockedHuman_sum_fields"]: {
+	__typename: "wevybe_BlockedHuman_sum_fields",
+	created_at?: GraphQLTypes["bigint"] | undefined
+};
+	/** order by sum() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_sum_order_by"]: {
+		created_at?: GraphQLTypes["order_by"] | undefined
+};
+	/** update columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_update_column"]: wevybe_BlockedHuman_update_column;
+	["wevybe_BlockedHuman_updates"]: {
+		/** increments the numeric columns with given value of the filtered values */
+	_inc?: GraphQLTypes["wevybe_BlockedHuman_inc_input"] | undefined,
+	/** sets the columns of the filtered rows to the given values */
+	_set?: GraphQLTypes["wevybe_BlockedHuman_set_input"] | undefined,
+	/** filter the rows which have to be updated */
+	where: GraphQLTypes["wevybe_BlockedHuman_bool_exp"]
+};
+	/** aggregate var_pop on columns */
+["wevybe_BlockedHuman_var_pop_fields"]: {
+	__typename: "wevybe_BlockedHuman_var_pop_fields",
+	created_at?: number | undefined
+};
+	/** order by var_pop() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_var_pop_order_by"]: {
+		created_at?: GraphQLTypes["order_by"] | undefined
+};
+	/** aggregate var_samp on columns */
+["wevybe_BlockedHuman_var_samp_fields"]: {
+	__typename: "wevybe_BlockedHuman_var_samp_fields",
+	created_at?: number | undefined
+};
+	/** order by var_samp() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_var_samp_order_by"]: {
+		created_at?: GraphQLTypes["order_by"] | undefined
+};
+	/** aggregate variance on columns */
+["wevybe_BlockedHuman_variance_fields"]: {
+	__typename: "wevybe_BlockedHuman_variance_fields",
+	created_at?: number | undefined
+};
+	/** order by variance() on columns of table "wevybe.BlockedHuman" */
+["wevybe_BlockedHuman_variance_order_by"]: {
+		created_at?: GraphQLTypes["order_by"] | undefined
+};
+	/** A table of all the WeVybe humans that are deleted */
+["wevybe_FarewelledHuman"]: {
+	__typename: "wevybe_FarewelledHuman",
+	created_at: GraphQLTypes["numeric"],
+	deleted_at: GraphQLTypes["numeric"],
+	id: GraphQLTypes["uuid"],
+	invited_by?: GraphQLTypes["uuid"] | undefined,
+	together_since?: GraphQLTypes["numeric"] | undefined
+};
+	/** aggregated selection of "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_aggregate"]: {
+	__typename: "wevybe_FarewelledHuman_aggregate",
+	aggregate?: GraphQLTypes["wevybe_FarewelledHuman_aggregate_fields"] | undefined,
+	nodes: Array<GraphQLTypes["wevybe_FarewelledHuman"]>
+};
+	/** aggregate fields of "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_aggregate_fields"]: {
+	__typename: "wevybe_FarewelledHuman_aggregate_fields",
+	avg?: GraphQLTypes["wevybe_FarewelledHuman_avg_fields"] | undefined,
+	count: number,
+	max?: GraphQLTypes["wevybe_FarewelledHuman_max_fields"] | undefined,
+	min?: GraphQLTypes["wevybe_FarewelledHuman_min_fields"] | undefined,
+	stddev?: GraphQLTypes["wevybe_FarewelledHuman_stddev_fields"] | undefined,
+	stddev_pop?: GraphQLTypes["wevybe_FarewelledHuman_stddev_pop_fields"] | undefined,
+	stddev_samp?: GraphQLTypes["wevybe_FarewelledHuman_stddev_samp_fields"] | undefined,
+	sum?: GraphQLTypes["wevybe_FarewelledHuman_sum_fields"] | undefined,
+	var_pop?: GraphQLTypes["wevybe_FarewelledHuman_var_pop_fields"] | undefined,
+	var_samp?: GraphQLTypes["wevybe_FarewelledHuman_var_samp_fields"] | undefined,
+	variance?: GraphQLTypes["wevybe_FarewelledHuman_variance_fields"] | undefined
+};
+	/** aggregate avg on columns */
+["wevybe_FarewelledHuman_avg_fields"]: {
+	__typename: "wevybe_FarewelledHuman_avg_fields",
+	created_at?: number | undefined,
+	deleted_at?: number | undefined,
+	together_since?: number | undefined
+};
+	/** Boolean expression to filter rows from the table "wevybe.FarewelledHuman". All fields are combined with a logical 'AND'. */
+["wevybe_FarewelledHuman_bool_exp"]: {
+		_and?: Array<GraphQLTypes["wevybe_FarewelledHuman_bool_exp"]> | undefined,
+	_not?: GraphQLTypes["wevybe_FarewelledHuman_bool_exp"] | undefined,
+	_or?: Array<GraphQLTypes["wevybe_FarewelledHuman_bool_exp"]> | undefined,
+	created_at?: GraphQLTypes["numeric_comparison_exp"] | undefined,
+	deleted_at?: GraphQLTypes["numeric_comparison_exp"] | undefined,
+	id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
+	invited_by?: GraphQLTypes["uuid_comparison_exp"] | undefined,
+	together_since?: GraphQLTypes["numeric_comparison_exp"] | undefined
+};
+	/** unique or primary key constraints on table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_constraint"]: wevybe_FarewelledHuman_constraint;
+	/** input type for incrementing numeric columns in table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_inc_input"]: {
+		created_at?: GraphQLTypes["numeric"] | undefined,
+	deleted_at?: GraphQLTypes["numeric"] | undefined,
+	together_since?: GraphQLTypes["numeric"] | undefined
+};
+	/** input type for inserting data into table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_insert_input"]: {
+		created_at?: GraphQLTypes["numeric"] | undefined,
+	deleted_at?: GraphQLTypes["numeric"] | undefined,
+	id?: GraphQLTypes["uuid"] | undefined,
+	invited_by?: GraphQLTypes["uuid"] | undefined,
+	together_since?: GraphQLTypes["numeric"] | undefined
+};
+	/** aggregate max on columns */
+["wevybe_FarewelledHuman_max_fields"]: {
+	__typename: "wevybe_FarewelledHuman_max_fields",
+	created_at?: GraphQLTypes["numeric"] | undefined,
+	deleted_at?: GraphQLTypes["numeric"] | undefined,
+	id?: GraphQLTypes["uuid"] | undefined,
+	invited_by?: GraphQLTypes["uuid"] | undefined,
+	together_since?: GraphQLTypes["numeric"] | undefined
+};
+	/** aggregate min on columns */
+["wevybe_FarewelledHuman_min_fields"]: {
+	__typename: "wevybe_FarewelledHuman_min_fields",
+	created_at?: GraphQLTypes["numeric"] | undefined,
+	deleted_at?: GraphQLTypes["numeric"] | undefined,
+	id?: GraphQLTypes["uuid"] | undefined,
+	invited_by?: GraphQLTypes["uuid"] | undefined,
+	together_since?: GraphQLTypes["numeric"] | undefined
+};
+	/** response of any mutation on the table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_mutation_response"]: {
+	__typename: "wevybe_FarewelledHuman_mutation_response",
+	/** number of rows affected by the mutation */
+	affected_rows: number,
+	/** data from the rows affected by the mutation */
+	returning: Array<GraphQLTypes["wevybe_FarewelledHuman"]>
+};
+	/** on_conflict condition type for table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_on_conflict"]: {
+		constraint: GraphQLTypes["wevybe_FarewelledHuman_constraint"],
+	update_columns: Array<GraphQLTypes["wevybe_FarewelledHuman_update_column"]>,
+	where?: GraphQLTypes["wevybe_FarewelledHuman_bool_exp"] | undefined
+};
+	/** Ordering options when selecting data from "wevybe.FarewelledHuman". */
+["wevybe_FarewelledHuman_order_by"]: {
+		created_at?: GraphQLTypes["order_by"] | undefined,
+	deleted_at?: GraphQLTypes["order_by"] | undefined,
+	id?: GraphQLTypes["order_by"] | undefined,
+	invited_by?: GraphQLTypes["order_by"] | undefined,
+	together_since?: GraphQLTypes["order_by"] | undefined
+};
+	/** primary key columns input for table: wevybe.FarewelledHuman */
+["wevybe_FarewelledHuman_pk_columns_input"]: {
+		id: GraphQLTypes["uuid"]
+};
+	/** select columns of table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_select_column"]: wevybe_FarewelledHuman_select_column;
+	/** input type for updating data in table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_set_input"]: {
+		created_at?: GraphQLTypes["numeric"] | undefined,
+	deleted_at?: GraphQLTypes["numeric"] | undefined,
+	id?: GraphQLTypes["uuid"] | undefined,
+	invited_by?: GraphQLTypes["uuid"] | undefined,
+	together_since?: GraphQLTypes["numeric"] | undefined
+};
+	/** aggregate stddev on columns */
+["wevybe_FarewelledHuman_stddev_fields"]: {
+	__typename: "wevybe_FarewelledHuman_stddev_fields",
+	created_at?: number | undefined,
+	deleted_at?: number | undefined,
+	together_since?: number | undefined
+};
+	/** aggregate stddev_pop on columns */
+["wevybe_FarewelledHuman_stddev_pop_fields"]: {
+	__typename: "wevybe_FarewelledHuman_stddev_pop_fields",
+	created_at?: number | undefined,
+	deleted_at?: number | undefined,
+	together_since?: number | undefined
+};
+	/** aggregate stddev_samp on columns */
+["wevybe_FarewelledHuman_stddev_samp_fields"]: {
+	__typename: "wevybe_FarewelledHuman_stddev_samp_fields",
+	created_at?: number | undefined,
+	deleted_at?: number | undefined,
+	together_since?: number | undefined
+};
+	/** Streaming cursor of the table "wevybe_FarewelledHuman" */
+["wevybe_FarewelledHuman_stream_cursor_input"]: {
+		/** Stream column input with initial value */
+	initial_value: GraphQLTypes["wevybe_FarewelledHuman_stream_cursor_value_input"],
+	/** cursor ordering */
+	ordering?: GraphQLTypes["cursor_ordering"] | undefined
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_FarewelledHuman_stream_cursor_value_input"]: {
+		created_at?: GraphQLTypes["numeric"] | undefined,
+	deleted_at?: GraphQLTypes["numeric"] | undefined,
+	id?: GraphQLTypes["uuid"] | undefined,
+	invited_by?: GraphQLTypes["uuid"] | undefined,
+	together_since?: GraphQLTypes["numeric"] | undefined
+};
+	/** aggregate sum on columns */
+["wevybe_FarewelledHuman_sum_fields"]: {
+	__typename: "wevybe_FarewelledHuman_sum_fields",
+	created_at?: GraphQLTypes["numeric"] | undefined,
+	deleted_at?: GraphQLTypes["numeric"] | undefined,
+	together_since?: GraphQLTypes["numeric"] | undefined
+};
+	/** update columns of table "wevybe.FarewelledHuman" */
+["wevybe_FarewelledHuman_update_column"]: wevybe_FarewelledHuman_update_column;
+	["wevybe_FarewelledHuman_updates"]: {
+		/** increments the numeric columns with given value of the filtered values */
+	_inc?: GraphQLTypes["wevybe_FarewelledHuman_inc_input"] | undefined,
+	/** sets the columns of the filtered rows to the given values */
+	_set?: GraphQLTypes["wevybe_FarewelledHuman_set_input"] | undefined,
+	/** filter the rows which have to be updated */
+	where: GraphQLTypes["wevybe_FarewelledHuman_bool_exp"]
+};
+	/** aggregate var_pop on columns */
+["wevybe_FarewelledHuman_var_pop_fields"]: {
+	__typename: "wevybe_FarewelledHuman_var_pop_fields",
+	created_at?: number | undefined,
+	deleted_at?: number | undefined,
+	together_since?: number | undefined
+};
+	/** aggregate var_samp on columns */
+["wevybe_FarewelledHuman_var_samp_fields"]: {
+	__typename: "wevybe_FarewelledHuman_var_samp_fields",
+	created_at?: number | undefined,
+	deleted_at?: number | undefined,
+	together_since?: number | undefined
+};
+	/** aggregate variance on columns */
+["wevybe_FarewelledHuman_variance_fields"]: {
+	__typename: "wevybe_FarewelledHuman_variance_fields",
+	created_at?: number | undefined,
+	deleted_at?: number | undefined,
+	together_since?: number | undefined
+};
 	/** Groups in the WeVybe network */
 ["wevybe_Group"]: {
 	__typename: "wevybe_Group",
@@ -30269,29 +33761,32 @@ export type GraphQLTypes = {
 	creator: GraphQLTypes["wevybe_Human"],
 	creator_id: GraphQLTypes["uuid"],
 	id: GraphQLTypes["uuid"],
-	image: string,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
 	/** An array relationship */
 	members: Array<GraphQLTypes["wevybe_GroupMember"]>,
 	/** An aggregate relationship */
 	members_aggregate: GraphQLTypes["wevybe_GroupMember_aggregate"],
+	members_updated_at: GraphQLTypes["bigint"],
 	/** An array relationship */
 	moderators: Array<GraphQLTypes["wevybe_GroupModerator"]>,
 	/** An aggregate relationship */
 	moderators_aggregate: GraphQLTypes["wevybe_GroupModerator_aggregate"],
-	name: GraphQLTypes["bpchar"],
+	name: string,
 	updated_at: GraphQLTypes["bigint"]
 };
 	/** A member of a group */
 ["wevybe_GroupMember"]: {
 	__typename: "wevybe_GroupMember",
 	created_at: GraphQLTypes["bigint"],
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted: boolean,
 	/** An object relationship */
 	group: GraphQLTypes["wevybe_Group"],
 	group_id: GraphQLTypes["uuid"],
 	/** An object relationship */
 	human: GraphQLTypes["wevybe_Human"],
-	human_id: GraphQLTypes["uuid"],
-	id: GraphQLTypes["uuid"]
+	human_id: GraphQLTypes["uuid"]
 };
 	/** aggregated selection of "wevybe.GroupMember" */
 ["wevybe_GroupMember_aggregate"]: {
@@ -30300,7 +33795,21 @@ export type GraphQLTypes = {
 	nodes: Array<GraphQLTypes["wevybe_GroupMember"]>
 };
 	["wevybe_GroupMember_aggregate_bool_exp"]: {
-		count?: GraphQLTypes["wevybe_GroupMember_aggregate_bool_exp_count"] | undefined
+		bool_and?: GraphQLTypes["wevybe_GroupMember_aggregate_bool_exp_bool_and"] | undefined,
+	bool_or?: GraphQLTypes["wevybe_GroupMember_aggregate_bool_exp_bool_or"] | undefined,
+	count?: GraphQLTypes["wevybe_GroupMember_aggregate_bool_exp_count"] | undefined
+};
+	["wevybe_GroupMember_aggregate_bool_exp_bool_and"]: {
+		arguments: GraphQLTypes["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns"],
+	distinct?: boolean | undefined,
+	filter?: GraphQLTypes["wevybe_GroupMember_bool_exp"] | undefined,
+	predicate: GraphQLTypes["Boolean_comparison_exp"]
+};
+	["wevybe_GroupMember_aggregate_bool_exp_bool_or"]: {
+		arguments: GraphQLTypes["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns"],
+	distinct?: boolean | undefined,
+	filter?: GraphQLTypes["wevybe_GroupMember_bool_exp"] | undefined,
+	predicate: GraphQLTypes["Boolean_comparison_exp"]
 };
 	["wevybe_GroupMember_aggregate_bool_exp_count"]: {
 		arguments?: Array<GraphQLTypes["wevybe_GroupMember_select_column"]> | undefined,
@@ -30358,11 +33867,11 @@ export type GraphQLTypes = {
 	_not?: GraphQLTypes["wevybe_GroupMember_bool_exp"] | undefined,
 	_or?: Array<GraphQLTypes["wevybe_GroupMember_bool_exp"]> | undefined,
 	created_at?: GraphQLTypes["bigint_comparison_exp"] | undefined,
+	deleted?: GraphQLTypes["Boolean_comparison_exp"] | undefined,
 	group?: GraphQLTypes["wevybe_Group_bool_exp"] | undefined,
 	group_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
 	human?: GraphQLTypes["wevybe_Human_bool_exp"] | undefined,
-	human_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
-	id?: GraphQLTypes["uuid_comparison_exp"] | undefined
+	human_id?: GraphQLTypes["uuid_comparison_exp"] | undefined
 };
 	/** unique or primary key constraints on table "wevybe.GroupMember" */
 ["wevybe_GroupMember_constraint"]: wevybe_GroupMember_constraint;
@@ -30373,41 +33882,38 @@ export type GraphQLTypes = {
 	/** input type for inserting data into table "wevybe.GroupMember" */
 ["wevybe_GroupMember_insert_input"]: {
 		created_at?: GraphQLTypes["bigint"] | undefined,
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted?: boolean | undefined,
 	group?: GraphQLTypes["wevybe_Group_obj_rel_insert_input"] | undefined,
 	group_id?: GraphQLTypes["uuid"] | undefined,
 	human?: GraphQLTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
-	human_id?: GraphQLTypes["uuid"] | undefined,
-	id?: GraphQLTypes["uuid"] | undefined
+	human_id?: GraphQLTypes["uuid"] | undefined
 };
 	/** aggregate max on columns */
 ["wevybe_GroupMember_max_fields"]: {
 	__typename: "wevybe_GroupMember_max_fields",
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	group_id?: GraphQLTypes["uuid"] | undefined,
-	human_id?: GraphQLTypes["uuid"] | undefined,
-	id?: GraphQLTypes["uuid"] | undefined
+	human_id?: GraphQLTypes["uuid"] | undefined
 };
 	/** order by max() on columns of table "wevybe.GroupMember" */
 ["wevybe_GroupMember_max_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
 	group_id?: GraphQLTypes["order_by"] | undefined,
-	human_id?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined
+	human_id?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate min on columns */
 ["wevybe_GroupMember_min_fields"]: {
 	__typename: "wevybe_GroupMember_min_fields",
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	group_id?: GraphQLTypes["uuid"] | undefined,
-	human_id?: GraphQLTypes["uuid"] | undefined,
-	id?: GraphQLTypes["uuid"] | undefined
+	human_id?: GraphQLTypes["uuid"] | undefined
 };
 	/** order by min() on columns of table "wevybe.GroupMember" */
 ["wevybe_GroupMember_min_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
 	group_id?: GraphQLTypes["order_by"] | undefined,
-	human_id?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined
+	human_id?: GraphQLTypes["order_by"] | undefined
 };
 	/** response of any mutation on the table "wevybe.GroupMember" */
 ["wevybe_GroupMember_mutation_response"]: {
@@ -30432,11 +33938,11 @@ export type GraphQLTypes = {
 	/** Ordering options when selecting data from "wevybe.GroupMember". */
 ["wevybe_GroupMember_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	deleted?: GraphQLTypes["order_by"] | undefined,
 	group?: GraphQLTypes["wevybe_Group_order_by"] | undefined,
 	group_id?: GraphQLTypes["order_by"] | undefined,
 	human?: GraphQLTypes["wevybe_Human_order_by"] | undefined,
-	human_id?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined
+	human_id?: GraphQLTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: wevybe.GroupMember */
 ["wevybe_GroupMember_pk_columns_input"]: {
@@ -30445,12 +33951,17 @@ export type GraphQLTypes = {
 };
 	/** select columns of table "wevybe.GroupMember" */
 ["wevybe_GroupMember_select_column"]: wevybe_GroupMember_select_column;
+	/** select "wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns" columns of table "wevybe.GroupMember" */
+["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns"]: wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns;
+	/** select "wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns" columns of table "wevybe.GroupMember" */
+["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns"]: wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns;
 	/** input type for updating data in table "wevybe.GroupMember" */
 ["wevybe_GroupMember_set_input"]: {
 		created_at?: GraphQLTypes["bigint"] | undefined,
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted?: boolean | undefined,
 	group_id?: GraphQLTypes["uuid"] | undefined,
-	human_id?: GraphQLTypes["uuid"] | undefined,
-	id?: GraphQLTypes["uuid"] | undefined
+	human_id?: GraphQLTypes["uuid"] | undefined
 };
 	/** aggregate stddev on columns */
 ["wevybe_GroupMember_stddev_fields"]: {
@@ -30489,9 +34000,10 @@ export type GraphQLTypes = {
 	/** Initial value of the column from where the streaming should start */
 ["wevybe_GroupMember_stream_cursor_value_input"]: {
 		created_at?: GraphQLTypes["bigint"] | undefined,
+	/** True if someone is deleted from the database. The members that are not group creator or the human that was deleted id won't even be able to fetch the deleted members unless its yourself or you are the group creator. When the deleted comes in on the client the client deletes themselves from the group locally and deletes the group locally. If you are deleted you can not get group members besides yourself. Only the group_moderators or creator can set a group members flag to deleted */
+	deleted?: boolean | undefined,
 	group_id?: GraphQLTypes["uuid"] | undefined,
-	human_id?: GraphQLTypes["uuid"] | undefined,
-	id?: GraphQLTypes["uuid"] | undefined
+	human_id?: GraphQLTypes["uuid"] | undefined
 };
 	/** aggregate sum on columns */
 ["wevybe_GroupMember_sum_fields"]: {
@@ -30509,6 +34021,7 @@ export type GraphQLTypes = {
 	_inc?: GraphQLTypes["wevybe_GroupMember_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["wevybe_GroupMember_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["wevybe_GroupMember_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -30546,6 +34059,7 @@ export type GraphQLTypes = {
 	/** An object relationship */
 	group_member?: GraphQLTypes["wevybe_GroupMember"] | undefined,
 	human_id: GraphQLTypes["uuid"],
+	/** I checked and we can actually remove this column just like members */
 	id: GraphQLTypes["uuid"]
 };
 	/** aggregated selection of "wevybe.GroupModerator" */
@@ -30630,6 +34144,7 @@ export type GraphQLTypes = {
 	group_id?: GraphQLTypes["uuid"] | undefined,
 	group_member?: GraphQLTypes["wevybe_GroupMember_obj_rel_insert_input"] | undefined,
 	human_id?: GraphQLTypes["uuid"] | undefined,
+	/** I checked and we can actually remove this column just like members */
 	id?: GraphQLTypes["uuid"] | undefined
 };
 	/** aggregate max on columns */
@@ -30638,6 +34153,7 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	group_id?: GraphQLTypes["uuid"] | undefined,
 	human_id?: GraphQLTypes["uuid"] | undefined,
+	/** I checked and we can actually remove this column just like members */
 	id?: GraphQLTypes["uuid"] | undefined
 };
 	/** order by max() on columns of table "wevybe.GroupModerator" */
@@ -30645,6 +34161,7 @@ export type GraphQLTypes = {
 		created_at?: GraphQLTypes["order_by"] | undefined,
 	group_id?: GraphQLTypes["order_by"] | undefined,
 	human_id?: GraphQLTypes["order_by"] | undefined,
+	/** I checked and we can actually remove this column just like members */
 	id?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate min on columns */
@@ -30653,6 +34170,7 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	group_id?: GraphQLTypes["uuid"] | undefined,
 	human_id?: GraphQLTypes["uuid"] | undefined,
+	/** I checked and we can actually remove this column just like members */
 	id?: GraphQLTypes["uuid"] | undefined
 };
 	/** order by min() on columns of table "wevybe.GroupModerator" */
@@ -30660,6 +34178,7 @@ export type GraphQLTypes = {
 		created_at?: GraphQLTypes["order_by"] | undefined,
 	group_id?: GraphQLTypes["order_by"] | undefined,
 	human_id?: GraphQLTypes["order_by"] | undefined,
+	/** I checked and we can actually remove this column just like members */
 	id?: GraphQLTypes["order_by"] | undefined
 };
 	/** response of any mutation on the table "wevybe.GroupModerator" */
@@ -30696,6 +34215,7 @@ export type GraphQLTypes = {
 		created_at?: GraphQLTypes["bigint"] | undefined,
 	group_id?: GraphQLTypes["uuid"] | undefined,
 	human_id?: GraphQLTypes["uuid"] | undefined,
+	/** I checked and we can actually remove this column just like members */
 	id?: GraphQLTypes["uuid"] | undefined
 };
 	/** aggregate stddev on columns */
@@ -30737,6 +34257,7 @@ export type GraphQLTypes = {
 		created_at?: GraphQLTypes["bigint"] | undefined,
 	group_id?: GraphQLTypes["uuid"] | undefined,
 	human_id?: GraphQLTypes["uuid"] | undefined,
+	/** I checked and we can actually remove this column just like members */
 	id?: GraphQLTypes["uuid"] | undefined
 };
 	/** aggregate sum on columns */
@@ -30755,6 +34276,7 @@ export type GraphQLTypes = {
 	_inc?: GraphQLTypes["wevybe_GroupModerator_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["wevybe_GroupModerator_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["wevybe_GroupModerator_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -30838,11 +34360,15 @@ export type GraphQLTypes = {
 ["wevybe_Group_avg_fields"]: {
 	__typename: "wevybe_Group_avg_fields",
 	created_at?: number | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by avg() on columns of table "wevybe.Group" */
 ["wevybe_Group_avg_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	members_updated_at?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** Boolean expression to filter rows from the table "wevybe.Group". All fields are combined with a logical 'AND'. */
@@ -30854,12 +34380,13 @@ export type GraphQLTypes = {
 	creator?: GraphQLTypes["wevybe_Human_bool_exp"] | undefined,
 	creator_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
 	id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
-	image?: GraphQLTypes["String_comparison_exp"] | undefined,
+	member_count?: GraphQLTypes["Int_comparison_exp"] | undefined,
 	members?: GraphQLTypes["wevybe_GroupMember_bool_exp"] | undefined,
 	members_aggregate?: GraphQLTypes["wevybe_GroupMember_aggregate_bool_exp"] | undefined,
+	members_updated_at?: GraphQLTypes["bigint_comparison_exp"] | undefined,
 	moderators?: GraphQLTypes["wevybe_GroupModerator_bool_exp"] | undefined,
 	moderators_aggregate?: GraphQLTypes["wevybe_GroupModerator_aggregate_bool_exp"] | undefined,
-	name?: GraphQLTypes["bpchar_comparison_exp"] | undefined,
+	name?: GraphQLTypes["String_comparison_exp"] | undefined,
 	updated_at?: GraphQLTypes["bigint_comparison_exp"] | undefined
 };
 	/** unique or primary key constraints on table "wevybe.Group" */
@@ -30867,6 +34394,7 @@ export type GraphQLTypes = {
 	/** input type for incrementing numeric columns in table "wevybe.Group" */
 ["wevybe_Group_inc_input"]: {
 		created_at?: GraphQLTypes["bigint"] | undefined,
+	members_updated_at?: GraphQLTypes["bigint"] | undefined,
 	updated_at?: GraphQLTypes["bigint"] | undefined
 };
 	/** input type for inserting data into table "wevybe.Group" */
@@ -30875,10 +34403,10 @@ export type GraphQLTypes = {
 	creator?: GraphQLTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	creator_id?: GraphQLTypes["uuid"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
-	image?: string | undefined,
 	members?: GraphQLTypes["wevybe_GroupMember_arr_rel_insert_input"] | undefined,
+	members_updated_at?: GraphQLTypes["bigint"] | undefined,
 	moderators?: GraphQLTypes["wevybe_GroupModerator_arr_rel_insert_input"] | undefined,
-	name?: GraphQLTypes["bpchar"] | undefined,
+	name?: string | undefined,
 	updated_at?: GraphQLTypes["bigint"] | undefined
 };
 	/** aggregate max on columns */
@@ -30887,8 +34415,10 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	creator_id?: GraphQLTypes["uuid"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
-	image?: string | undefined,
-	name?: GraphQLTypes["bpchar"] | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: GraphQLTypes["bigint"] | undefined,
+	name?: string | undefined,
 	updated_at?: GraphQLTypes["bigint"] | undefined
 };
 	/** order by max() on columns of table "wevybe.Group" */
@@ -30896,7 +34426,7 @@ export type GraphQLTypes = {
 		created_at?: GraphQLTypes["order_by"] | undefined,
 	creator_id?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
-	image?: GraphQLTypes["order_by"] | undefined,
+	members_updated_at?: GraphQLTypes["order_by"] | undefined,
 	name?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
@@ -30906,8 +34436,10 @@ export type GraphQLTypes = {
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	creator_id?: GraphQLTypes["uuid"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
-	image?: string | undefined,
-	name?: GraphQLTypes["bpchar"] | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: GraphQLTypes["bigint"] | undefined,
+	name?: string | undefined,
 	updated_at?: GraphQLTypes["bigint"] | undefined
 };
 	/** order by min() on columns of table "wevybe.Group" */
@@ -30915,7 +34447,7 @@ export type GraphQLTypes = {
 		created_at?: GraphQLTypes["order_by"] | undefined,
 	creator_id?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
-	image?: GraphQLTypes["order_by"] | undefined,
+	members_updated_at?: GraphQLTypes["order_by"] | undefined,
 	name?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
@@ -30945,8 +34477,9 @@ export type GraphQLTypes = {
 	creator?: GraphQLTypes["wevybe_Human_order_by"] | undefined,
 	creator_id?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
-	image?: GraphQLTypes["order_by"] | undefined,
+	member_count?: GraphQLTypes["order_by"] | undefined,
 	members_aggregate?: GraphQLTypes["wevybe_GroupMember_aggregate_order_by"] | undefined,
+	members_updated_at?: GraphQLTypes["order_by"] | undefined,
 	moderators_aggregate?: GraphQLTypes["wevybe_GroupModerator_aggregate_order_by"] | undefined,
 	name?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
@@ -30962,41 +34495,53 @@ export type GraphQLTypes = {
 		created_at?: GraphQLTypes["bigint"] | undefined,
 	creator_id?: GraphQLTypes["uuid"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
-	image?: string | undefined,
-	name?: GraphQLTypes["bpchar"] | undefined,
+	members_updated_at?: GraphQLTypes["bigint"] | undefined,
+	name?: string | undefined,
 	updated_at?: GraphQLTypes["bigint"] | undefined
 };
 	/** aggregate stddev on columns */
 ["wevybe_Group_stddev_fields"]: {
 	__typename: "wevybe_Group_stddev_fields",
 	created_at?: number | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by stddev() on columns of table "wevybe.Group" */
 ["wevybe_Group_stddev_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	members_updated_at?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate stddev_pop on columns */
 ["wevybe_Group_stddev_pop_fields"]: {
 	__typename: "wevybe_Group_stddev_pop_fields",
 	created_at?: number | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by stddev_pop() on columns of table "wevybe.Group" */
 ["wevybe_Group_stddev_pop_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	members_updated_at?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate stddev_samp on columns */
 ["wevybe_Group_stddev_samp_fields"]: {
 	__typename: "wevybe_Group_stddev_samp_fields",
 	created_at?: number | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by stddev_samp() on columns of table "wevybe.Group" */
 ["wevybe_Group_stddev_samp_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	members_updated_at?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** Streaming cursor of the table "wevybe_Group" */
@@ -31011,19 +34556,23 @@ export type GraphQLTypes = {
 		created_at?: GraphQLTypes["bigint"] | undefined,
 	creator_id?: GraphQLTypes["uuid"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
-	image?: string | undefined,
-	name?: GraphQLTypes["bpchar"] | undefined,
+	members_updated_at?: GraphQLTypes["bigint"] | undefined,
+	name?: string | undefined,
 	updated_at?: GraphQLTypes["bigint"] | undefined
 };
 	/** aggregate sum on columns */
 ["wevybe_Group_sum_fields"]: {
 	__typename: "wevybe_Group_sum_fields",
 	created_at?: GraphQLTypes["bigint"] | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: GraphQLTypes["bigint"] | undefined,
 	updated_at?: GraphQLTypes["bigint"] | undefined
 };
 	/** order by sum() on columns of table "wevybe.Group" */
 ["wevybe_Group_sum_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	members_updated_at?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** update columns of table "wevybe.Group" */
@@ -31033,39 +34582,52 @@ export type GraphQLTypes = {
 	_inc?: GraphQLTypes["wevybe_Group_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["wevybe_Group_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["wevybe_Group_bool_exp"]
 };
 	/** aggregate var_pop on columns */
 ["wevybe_Group_var_pop_fields"]: {
 	__typename: "wevybe_Group_var_pop_fields",
 	created_at?: number | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by var_pop() on columns of table "wevybe.Group" */
 ["wevybe_Group_var_pop_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	members_updated_at?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate var_samp on columns */
 ["wevybe_Group_var_samp_fields"]: {
 	__typename: "wevybe_Group_var_samp_fields",
 	created_at?: number | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by var_samp() on columns of table "wevybe.Group" */
 ["wevybe_Group_var_samp_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	members_updated_at?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate variance on columns */
 ["wevybe_Group_variance_fields"]: {
 	__typename: "wevybe_Group_variance_fields",
 	created_at?: number | undefined,
+	/** A computed field which returns the number of members in this group */
+	member_count?: number | undefined,
+	members_updated_at?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by variance() on columns of table "wevybe.Group" */
 ["wevybe_Group_variance_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	members_updated_at?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** The humans in the wevybe network.  */
@@ -31085,7 +34647,12 @@ export type GraphQLTypes = {
 	groups: Array<GraphQLTypes["wevybe_GroupMember"]>,
 	/** An aggregate relationship */
 	groups_aggregate: GraphQLTypes["wevybe_GroupMember_aggregate"],
+	/** An array relationship */
+	has_blocked: Array<GraphQLTypes["wevybe_BlockedHuman"]>,
+	/** An aggregate relationship */
+	has_blocked_aggregate: GraphQLTypes["wevybe_BlockedHuman_aggregate"],
 	id: GraphQLTypes["uuid"],
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code: number,
 	invited_by?: GraphQLTypes["uuid"] | undefined,
 	/** An object relationship */
@@ -31096,12 +34663,12 @@ export type GraphQLTypes = {
 	invited_humans_aggregate: GraphQLTypes["wevybe_Human_aggregate"],
 	/** An array relationship */
 	keys: Array<GraphQLTypes["wevybe_Key"]>,
-	/** An array relationship */
-	keysBySpendOn: Array<GraphQLTypes["wevybe_Key"]>,
-	/** An aggregate relationship */
-	keysBySpendOn_aggregate: GraphQLTypes["wevybe_Key_aggregate"],
 	/** An aggregate relationship */
 	keys_aggregate: GraphQLTypes["wevybe_Key_aggregate"],
+	/** An array relationship */
+	keys_by_spend_on: Array<GraphQLTypes["wevybe_Key"]>,
+	/** An aggregate relationship */
+	keys_by_spend_on_aggregate: GraphQLTypes["wevybe_Key_aggregate"],
 	/** An array relationship */
 	matched_with: Array<GraphQLTypes["wevybe_Match"]>,
 	/** An aggregate relationship */
@@ -31111,13 +34678,14 @@ export type GraphQLTypes = {
 	/** An aggregate relationship */
 	matched_with_me_aggregate: GraphQLTypes["wevybe_Match_aggregate"],
 	name: string,
-	phone: GraphQLTypes["bpchar"],
+	phone?: GraphQLTypes["bpchar"] | undefined,
 	push_auth?: string | undefined,
 	push_endpoint?: string | undefined,
-	push_notifications?: boolean | undefined,
+	push_notifications: boolean,
 	push_p256dh?: string | undefined,
 	/** An object relationship */
 	spotify?: GraphQLTypes["spotify_Human"] | undefined,
+	status: string,
 	stripe_id?: string | undefined,
 	timezone_offset: number,
 	together_member: boolean,
@@ -31196,6 +34764,7 @@ export type GraphQLTypes = {
 ["wevybe_Human_avg_fields"]: {
 	__typename: "wevybe_Human_avg_fields",
 	created_at?: number | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: number | undefined,
@@ -31204,6 +34773,7 @@ export type GraphQLTypes = {
 	/** order by avg() on columns of table "wevybe.Human" */
 ["wevybe_Human_avg_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: GraphQLTypes["order_by"] | undefined,
 	timezone_offset?: GraphQLTypes["order_by"] | undefined,
 	together_since?: GraphQLTypes["order_by"] | undefined,
@@ -31223,6 +34793,8 @@ export type GraphQLTypes = {
 	email_notifications?: GraphQLTypes["Boolean_comparison_exp"] | undefined,
 	groups?: GraphQLTypes["wevybe_GroupMember_bool_exp"] | undefined,
 	groups_aggregate?: GraphQLTypes["wevybe_GroupMember_aggregate_bool_exp"] | undefined,
+	has_blocked?: GraphQLTypes["wevybe_BlockedHuman_bool_exp"] | undefined,
+	has_blocked_aggregate?: GraphQLTypes["wevybe_BlockedHuman_aggregate_bool_exp"] | undefined,
 	id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
 	invite_code?: GraphQLTypes["Int_comparison_exp"] | undefined,
 	invited_by?: GraphQLTypes["uuid_comparison_exp"] | undefined,
@@ -31230,9 +34802,9 @@ export type GraphQLTypes = {
 	invited_humans?: GraphQLTypes["wevybe_Human_bool_exp"] | undefined,
 	invited_humans_aggregate?: GraphQLTypes["wevybe_Human_aggregate_bool_exp"] | undefined,
 	keys?: GraphQLTypes["wevybe_Key_bool_exp"] | undefined,
-	keysBySpendOn?: GraphQLTypes["wevybe_Key_bool_exp"] | undefined,
-	keysBySpendOn_aggregate?: GraphQLTypes["wevybe_Key_aggregate_bool_exp"] | undefined,
 	keys_aggregate?: GraphQLTypes["wevybe_Key_aggregate_bool_exp"] | undefined,
+	keys_by_spend_on?: GraphQLTypes["wevybe_Key_bool_exp"] | undefined,
+	keys_by_spend_on_aggregate?: GraphQLTypes["wevybe_Key_aggregate_bool_exp"] | undefined,
 	matched_with?: GraphQLTypes["wevybe_Match_bool_exp"] | undefined,
 	matched_with_aggregate?: GraphQLTypes["wevybe_Match_aggregate_bool_exp"] | undefined,
 	matched_with_me?: GraphQLTypes["wevybe_Match_bool_exp"] | undefined,
@@ -31244,6 +34816,7 @@ export type GraphQLTypes = {
 	push_notifications?: GraphQLTypes["Boolean_comparison_exp"] | undefined,
 	push_p256dh?: GraphQLTypes["String_comparison_exp"] | undefined,
 	spotify?: GraphQLTypes["spotify_Human_bool_exp"] | undefined,
+	status?: GraphQLTypes["String_comparison_exp"] | undefined,
 	stripe_id?: GraphQLTypes["String_comparison_exp"] | undefined,
 	timezone_offset?: GraphQLTypes["Int_comparison_exp"] | undefined,
 	together_member?: GraphQLTypes["Boolean_comparison_exp"] | undefined,
@@ -31257,6 +34830,7 @@ export type GraphQLTypes = {
 	/** input type for incrementing numeric columns in table "wevybe.Human" */
 ["wevybe_Human_inc_input"]: {
 		created_at?: GraphQLTypes["bigint"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: GraphQLTypes["bigint"] | undefined,
@@ -31271,13 +34845,15 @@ export type GraphQLTypes = {
 	email?: string | undefined,
 	email_notifications?: boolean | undefined,
 	groups?: GraphQLTypes["wevybe_GroupMember_arr_rel_insert_input"] | undefined,
+	has_blocked?: GraphQLTypes["wevybe_BlockedHuman_arr_rel_insert_input"] | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	invited_by?: GraphQLTypes["uuid"] | undefined,
 	invited_by_human?: GraphQLTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	invited_humans?: GraphQLTypes["wevybe_Human_arr_rel_insert_input"] | undefined,
 	keys?: GraphQLTypes["wevybe_Key_arr_rel_insert_input"] | undefined,
-	keysBySpendOn?: GraphQLTypes["wevybe_Key_arr_rel_insert_input"] | undefined,
+	keys_by_spend_on?: GraphQLTypes["wevybe_Key_arr_rel_insert_input"] | undefined,
 	matched_with?: GraphQLTypes["wevybe_Match_arr_rel_insert_input"] | undefined,
 	matched_with_me?: GraphQLTypes["wevybe_Match_arr_rel_insert_input"] | undefined,
 	name?: string | undefined,
@@ -31287,6 +34863,7 @@ export type GraphQLTypes = {
 	push_notifications?: boolean | undefined,
 	push_p256dh?: string | undefined,
 	spotify?: GraphQLTypes["spotify_Human_obj_rel_insert_input"] | undefined,
+	status?: string | undefined,
 	stripe_id?: string | undefined,
 	timezone_offset?: number | undefined,
 	together_member?: boolean | undefined,
@@ -31303,6 +34880,7 @@ export type GraphQLTypes = {
 	currency?: string | undefined,
 	email?: string | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	invited_by?: GraphQLTypes["uuid"] | undefined,
 	name?: string | undefined,
@@ -31310,6 +34888,7 @@ export type GraphQLTypes = {
 	push_auth?: string | undefined,
 	push_endpoint?: string | undefined,
 	push_p256dh?: string | undefined,
+	status?: string | undefined,
 	stripe_id?: string | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: GraphQLTypes["bigint"] | undefined,
@@ -31323,6 +34902,7 @@ export type GraphQLTypes = {
 	currency?: GraphQLTypes["order_by"] | undefined,
 	email?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: GraphQLTypes["order_by"] | undefined,
 	invited_by?: GraphQLTypes["order_by"] | undefined,
 	name?: GraphQLTypes["order_by"] | undefined,
@@ -31330,6 +34910,7 @@ export type GraphQLTypes = {
 	push_auth?: GraphQLTypes["order_by"] | undefined,
 	push_endpoint?: GraphQLTypes["order_by"] | undefined,
 	push_p256dh?: GraphQLTypes["order_by"] | undefined,
+	status?: GraphQLTypes["order_by"] | undefined,
 	stripe_id?: GraphQLTypes["order_by"] | undefined,
 	timezone_offset?: GraphQLTypes["order_by"] | undefined,
 	together_since?: GraphQLTypes["order_by"] | undefined,
@@ -31344,6 +34925,7 @@ export type GraphQLTypes = {
 	currency?: string | undefined,
 	email?: string | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	invited_by?: GraphQLTypes["uuid"] | undefined,
 	name?: string | undefined,
@@ -31351,6 +34933,7 @@ export type GraphQLTypes = {
 	push_auth?: string | undefined,
 	push_endpoint?: string | undefined,
 	push_p256dh?: string | undefined,
+	status?: string | undefined,
 	stripe_id?: string | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: GraphQLTypes["bigint"] | undefined,
@@ -31364,6 +34947,7 @@ export type GraphQLTypes = {
 	currency?: GraphQLTypes["order_by"] | undefined,
 	email?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: GraphQLTypes["order_by"] | undefined,
 	invited_by?: GraphQLTypes["order_by"] | undefined,
 	name?: GraphQLTypes["order_by"] | undefined,
@@ -31371,6 +34955,7 @@ export type GraphQLTypes = {
 	push_auth?: GraphQLTypes["order_by"] | undefined,
 	push_endpoint?: GraphQLTypes["order_by"] | undefined,
 	push_p256dh?: GraphQLTypes["order_by"] | undefined,
+	status?: GraphQLTypes["order_by"] | undefined,
 	stripe_id?: GraphQLTypes["order_by"] | undefined,
 	timezone_offset?: GraphQLTypes["order_by"] | undefined,
 	together_since?: GraphQLTypes["order_by"] | undefined,
@@ -31407,13 +34992,14 @@ export type GraphQLTypes = {
 	email?: GraphQLTypes["order_by"] | undefined,
 	email_notifications?: GraphQLTypes["order_by"] | undefined,
 	groups_aggregate?: GraphQLTypes["wevybe_GroupMember_aggregate_order_by"] | undefined,
+	has_blocked_aggregate?: GraphQLTypes["wevybe_BlockedHuman_aggregate_order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
 	invite_code?: GraphQLTypes["order_by"] | undefined,
 	invited_by?: GraphQLTypes["order_by"] | undefined,
 	invited_by_human?: GraphQLTypes["wevybe_Human_order_by"] | undefined,
 	invited_humans_aggregate?: GraphQLTypes["wevybe_Human_aggregate_order_by"] | undefined,
-	keysBySpendOn_aggregate?: GraphQLTypes["wevybe_Key_aggregate_order_by"] | undefined,
 	keys_aggregate?: GraphQLTypes["wevybe_Key_aggregate_order_by"] | undefined,
+	keys_by_spend_on_aggregate?: GraphQLTypes["wevybe_Key_aggregate_order_by"] | undefined,
 	matched_with_aggregate?: GraphQLTypes["wevybe_Match_aggregate_order_by"] | undefined,
 	matched_with_me_aggregate?: GraphQLTypes["wevybe_Match_aggregate_order_by"] | undefined,
 	name?: GraphQLTypes["order_by"] | undefined,
@@ -31423,6 +35009,7 @@ export type GraphQLTypes = {
 	push_notifications?: GraphQLTypes["order_by"] | undefined,
 	push_p256dh?: GraphQLTypes["order_by"] | undefined,
 	spotify?: GraphQLTypes["spotify_Human_order_by"] | undefined,
+	status?: GraphQLTypes["order_by"] | undefined,
 	stripe_id?: GraphQLTypes["order_by"] | undefined,
 	timezone_offset?: GraphQLTypes["order_by"] | undefined,
 	together_member?: GraphQLTypes["order_by"] | undefined,
@@ -31448,6 +35035,7 @@ export type GraphQLTypes = {
 	email?: string | undefined,
 	email_notifications?: boolean | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	invited_by?: GraphQLTypes["uuid"] | undefined,
 	name?: string | undefined,
@@ -31456,6 +35044,7 @@ export type GraphQLTypes = {
 	push_endpoint?: string | undefined,
 	push_notifications?: boolean | undefined,
 	push_p256dh?: string | undefined,
+	status?: string | undefined,
 	stripe_id?: string | undefined,
 	timezone_offset?: number | undefined,
 	together_member?: boolean | undefined,
@@ -31468,6 +35057,7 @@ export type GraphQLTypes = {
 ["wevybe_Human_stddev_fields"]: {
 	__typename: "wevybe_Human_stddev_fields",
 	created_at?: number | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: number | undefined,
@@ -31476,6 +35066,7 @@ export type GraphQLTypes = {
 	/** order by stddev() on columns of table "wevybe.Human" */
 ["wevybe_Human_stddev_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: GraphQLTypes["order_by"] | undefined,
 	timezone_offset?: GraphQLTypes["order_by"] | undefined,
 	together_since?: GraphQLTypes["order_by"] | undefined,
@@ -31485,6 +35076,7 @@ export type GraphQLTypes = {
 ["wevybe_Human_stddev_pop_fields"]: {
 	__typename: "wevybe_Human_stddev_pop_fields",
 	created_at?: number | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: number | undefined,
@@ -31493,6 +35085,7 @@ export type GraphQLTypes = {
 	/** order by stddev_pop() on columns of table "wevybe.Human" */
 ["wevybe_Human_stddev_pop_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: GraphQLTypes["order_by"] | undefined,
 	timezone_offset?: GraphQLTypes["order_by"] | undefined,
 	together_since?: GraphQLTypes["order_by"] | undefined,
@@ -31502,6 +35095,7 @@ export type GraphQLTypes = {
 ["wevybe_Human_stddev_samp_fields"]: {
 	__typename: "wevybe_Human_stddev_samp_fields",
 	created_at?: number | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: number | undefined,
@@ -31510,6 +35104,7 @@ export type GraphQLTypes = {
 	/** order by stddev_samp() on columns of table "wevybe.Human" */
 ["wevybe_Human_stddev_samp_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: GraphQLTypes["order_by"] | undefined,
 	timezone_offset?: GraphQLTypes["order_by"] | undefined,
 	together_since?: GraphQLTypes["order_by"] | undefined,
@@ -31529,6 +35124,7 @@ export type GraphQLTypes = {
 	email?: string | undefined,
 	email_notifications?: boolean | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	invited_by?: GraphQLTypes["uuid"] | undefined,
 	name?: string | undefined,
@@ -31537,6 +35133,7 @@ export type GraphQLTypes = {
 	push_endpoint?: string | undefined,
 	push_notifications?: boolean | undefined,
 	push_p256dh?: string | undefined,
+	status?: string | undefined,
 	stripe_id?: string | undefined,
 	timezone_offset?: number | undefined,
 	together_member?: boolean | undefined,
@@ -31549,6 +35146,7 @@ export type GraphQLTypes = {
 ["wevybe_Human_sum_fields"]: {
 	__typename: "wevybe_Human_sum_fields",
 	created_at?: GraphQLTypes["bigint"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: GraphQLTypes["bigint"] | undefined,
@@ -31557,6 +35155,7 @@ export type GraphQLTypes = {
 	/** order by sum() on columns of table "wevybe.Human" */
 ["wevybe_Human_sum_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: GraphQLTypes["order_by"] | undefined,
 	timezone_offset?: GraphQLTypes["order_by"] | undefined,
 	together_since?: GraphQLTypes["order_by"] | undefined,
@@ -31569,12 +35168,14 @@ export type GraphQLTypes = {
 	_inc?: GraphQLTypes["wevybe_Human_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["wevybe_Human_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["wevybe_Human_bool_exp"]
 };
 	/** aggregate var_pop on columns */
 ["wevybe_Human_var_pop_fields"]: {
 	__typename: "wevybe_Human_var_pop_fields",
 	created_at?: number | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: number | undefined,
@@ -31583,6 +35184,7 @@ export type GraphQLTypes = {
 	/** order by var_pop() on columns of table "wevybe.Human" */
 ["wevybe_Human_var_pop_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: GraphQLTypes["order_by"] | undefined,
 	timezone_offset?: GraphQLTypes["order_by"] | undefined,
 	together_since?: GraphQLTypes["order_by"] | undefined,
@@ -31592,6 +35194,7 @@ export type GraphQLTypes = {
 ["wevybe_Human_var_samp_fields"]: {
 	__typename: "wevybe_Human_var_samp_fields",
 	created_at?: number | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: number | undefined,
@@ -31600,6 +35203,7 @@ export type GraphQLTypes = {
 	/** order by var_samp() on columns of table "wevybe.Human" */
 ["wevybe_Human_var_samp_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: GraphQLTypes["order_by"] | undefined,
 	timezone_offset?: GraphQLTypes["order_by"] | undefined,
 	together_since?: GraphQLTypes["order_by"] | undefined,
@@ -31609,6 +35213,7 @@ export type GraphQLTypes = {
 ["wevybe_Human_variance_fields"]: {
 	__typename: "wevybe_Human_variance_fields",
 	created_at?: number | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: number | undefined,
 	timezone_offset?: number | undefined,
 	together_since?: number | undefined,
@@ -31617,6 +35222,7 @@ export type GraphQLTypes = {
 	/** order by variance() on columns of table "wevybe.Human" */
 ["wevybe_Human_variance_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	/** Invite code of person. Don't forget to change the type in the cloud function if you change the type here. */
 	invite_code?: GraphQLTypes["order_by"] | undefined,
 	timezone_offset?: GraphQLTypes["order_by"] | undefined,
 	together_since?: GraphQLTypes["order_by"] | undefined,
@@ -31626,8 +35232,11 @@ export type GraphQLTypes = {
 ["wevybe_Key"]: {
 	__typename: "wevybe_Key",
 	created_at: GraphQLTypes["bigint"],
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled: boolean,
 	id: GraphQLTypes["uuid"],
 	invited?: GraphQLTypes["uuid"] | undefined,
+	muted: boolean,
 	/** An object relationship */
 	owner?: GraphQLTypes["wevybe_Human"] | undefined,
 	owner_id?: GraphQLTypes["uuid"] | undefined,
@@ -31718,8 +35327,10 @@ export type GraphQLTypes = {
 	_not?: GraphQLTypes["wevybe_Key_bool_exp"] | undefined,
 	_or?: Array<GraphQLTypes["wevybe_Key_bool_exp"]> | undefined,
 	created_at?: GraphQLTypes["bigint_comparison_exp"] | undefined,
+	disabled?: GraphQLTypes["Boolean_comparison_exp"] | undefined,
 	id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
 	invited?: GraphQLTypes["uuid_comparison_exp"] | undefined,
+	muted?: GraphQLTypes["Boolean_comparison_exp"] | undefined,
 	owner?: GraphQLTypes["wevybe_Human_bool_exp"] | undefined,
 	owner_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
 	spent_on?: GraphQLTypes["wevybe_Human_bool_exp"] | undefined,
@@ -31737,8 +35348,11 @@ export type GraphQLTypes = {
 	/** input type for inserting data into table "wevybe.Key" */
 ["wevybe_Key_insert_input"]: {
 		created_at?: GraphQLTypes["bigint"] | undefined,
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled?: boolean | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
 	invited?: GraphQLTypes["uuid"] | undefined,
+	muted?: boolean | undefined,
 	owner?: GraphQLTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	owner_id?: GraphQLTypes["uuid"] | undefined,
 	spent_on?: GraphQLTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
@@ -31801,8 +35415,10 @@ export type GraphQLTypes = {
 	/** Ordering options when selecting data from "wevybe.Key". */
 ["wevybe_Key_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
+	disabled?: GraphQLTypes["order_by"] | undefined,
 	id?: GraphQLTypes["order_by"] | undefined,
 	invited?: GraphQLTypes["order_by"] | undefined,
+	muted?: GraphQLTypes["order_by"] | undefined,
 	owner?: GraphQLTypes["wevybe_Human_order_by"] | undefined,
 	owner_id?: GraphQLTypes["order_by"] | undefined,
 	spent_on?: GraphQLTypes["wevybe_Human_order_by"] | undefined,
@@ -31823,8 +35439,11 @@ export type GraphQLTypes = {
 	/** input type for updating data in table "wevybe.Key" */
 ["wevybe_Key_set_input"]: {
 		created_at?: GraphQLTypes["bigint"] | undefined,
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled?: boolean | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
 	invited?: GraphQLTypes["uuid"] | undefined,
+	muted?: boolean | undefined,
 	owner_id?: GraphQLTypes["uuid"] | undefined,
 	spent_on_id?: GraphQLTypes["uuid"] | undefined,
 	subscription?: boolean | undefined,
@@ -31873,8 +35492,11 @@ export type GraphQLTypes = {
 	/** Initial value of the column from where the streaming should start */
 ["wevybe_Key_stream_cursor_value_input"]: {
 		created_at?: GraphQLTypes["bigint"] | undefined,
+	/** One can disable the keys others spend on them for privacy. This is not functional at the moment. */
+	disabled?: boolean | undefined,
 	id?: GraphQLTypes["uuid"] | undefined,
 	invited?: GraphQLTypes["uuid"] | undefined,
+	muted?: boolean | undefined,
 	owner_id?: GraphQLTypes["uuid"] | undefined,
 	spent_on_id?: GraphQLTypes["uuid"] | undefined,
 	subscription?: boolean | undefined,
@@ -31898,6 +35520,7 @@ export type GraphQLTypes = {
 	_inc?: GraphQLTypes["wevybe_Key_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["wevybe_Key_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["wevybe_Key_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -31933,18 +35556,257 @@ export type GraphQLTypes = {
 		created_at?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
-	/** A Match on the WeVybe network */
+	/** A Match on the WeVybe Network  */
 ["wevybe_Match"]: {
 	__typename: "wevybe_Match",
+	/** Code that was used to create match */
+	code?: string | undefined,
 	created_at: GraphQLTypes["bigint"],
 	/** An object relationship */
 	creator: GraphQLTypes["wevybe_Human"],
 	creator_id: GraphQLTypes["uuid"],
-	id: GraphQLTypes["bigint"],
-	receiver_id: GraphQLTypes["uuid"],
+	hidden: boolean,
 	/** An object relationship */
-	reciever: GraphQLTypes["wevybe_Human"],
+	receiver?: GraphQLTypes["wevybe_Human"] | undefined,
+	receiver_id: GraphQLTypes["uuid"],
 	updated_at?: GraphQLTypes["bigint"] | undefined
+};
+	/** Stores the match codes used to create matches between people, DONT DELETE THESE because then the match goes as well */
+["wevybe_MatchCode"]: {
+	__typename: "wevybe_MatchCode",
+	/** Number of times this invite match code has been used */
+	clicks: number,
+	code: string,
+	created_at: GraphQLTypes["bigint"],
+	/** An object relationship */
+	creator: GraphQLTypes["wevybe_Human"],
+	creator_id: GraphQLTypes["uuid"],
+	/** Wether or not this invite should become invalid after being used */
+	forever: boolean,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at: GraphQLTypes["bigint"]
+};
+	/** aggregated selection of "wevybe.MatchCode" */
+["wevybe_MatchCode_aggregate"]: {
+	__typename: "wevybe_MatchCode_aggregate",
+	aggregate?: GraphQLTypes["wevybe_MatchCode_aggregate_fields"] | undefined,
+	nodes: Array<GraphQLTypes["wevybe_MatchCode"]>
+};
+	/** aggregate fields of "wevybe.MatchCode" */
+["wevybe_MatchCode_aggregate_fields"]: {
+	__typename: "wevybe_MatchCode_aggregate_fields",
+	avg?: GraphQLTypes["wevybe_MatchCode_avg_fields"] | undefined,
+	count: number,
+	max?: GraphQLTypes["wevybe_MatchCode_max_fields"] | undefined,
+	min?: GraphQLTypes["wevybe_MatchCode_min_fields"] | undefined,
+	stddev?: GraphQLTypes["wevybe_MatchCode_stddev_fields"] | undefined,
+	stddev_pop?: GraphQLTypes["wevybe_MatchCode_stddev_pop_fields"] | undefined,
+	stddev_samp?: GraphQLTypes["wevybe_MatchCode_stddev_samp_fields"] | undefined,
+	sum?: GraphQLTypes["wevybe_MatchCode_sum_fields"] | undefined,
+	var_pop?: GraphQLTypes["wevybe_MatchCode_var_pop_fields"] | undefined,
+	var_samp?: GraphQLTypes["wevybe_MatchCode_var_samp_fields"] | undefined,
+	variance?: GraphQLTypes["wevybe_MatchCode_variance_fields"] | undefined
+};
+	/** aggregate avg on columns */
+["wevybe_MatchCode_avg_fields"]: {
+	__typename: "wevybe_MatchCode_avg_fields",
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: number | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: number | undefined
+};
+	/** Boolean expression to filter rows from the table "wevybe.MatchCode". All fields are combined with a logical 'AND'. */
+["wevybe_MatchCode_bool_exp"]: {
+		_and?: Array<GraphQLTypes["wevybe_MatchCode_bool_exp"]> | undefined,
+	_not?: GraphQLTypes["wevybe_MatchCode_bool_exp"] | undefined,
+	_or?: Array<GraphQLTypes["wevybe_MatchCode_bool_exp"]> | undefined,
+	clicks?: GraphQLTypes["Int_comparison_exp"] | undefined,
+	code?: GraphQLTypes["String_comparison_exp"] | undefined,
+	created_at?: GraphQLTypes["bigint_comparison_exp"] | undefined,
+	creator?: GraphQLTypes["wevybe_Human_bool_exp"] | undefined,
+	creator_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
+	forever?: GraphQLTypes["Boolean_comparison_exp"] | undefined,
+	used_at?: GraphQLTypes["bigint_comparison_exp"] | undefined
+};
+	/** unique or primary key constraints on table "wevybe.MatchCode" */
+["wevybe_MatchCode_constraint"]: wevybe_MatchCode_constraint;
+	/** input type for incrementing numeric columns in table "wevybe.MatchCode" */
+["wevybe_MatchCode_inc_input"]: {
+		/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: GraphQLTypes["bigint"] | undefined
+};
+	/** input type for inserting data into table "wevybe.MatchCode" */
+["wevybe_MatchCode_insert_input"]: {
+		/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	code?: string | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
+	creator?: GraphQLTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
+	creator_id?: GraphQLTypes["uuid"] | undefined,
+	/** Wether or not this invite should become invalid after being used */
+	forever?: boolean | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: GraphQLTypes["bigint"] | undefined
+};
+	/** aggregate max on columns */
+["wevybe_MatchCode_max_fields"]: {
+	__typename: "wevybe_MatchCode_max_fields",
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	code?: string | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
+	creator_id?: GraphQLTypes["uuid"] | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: GraphQLTypes["bigint"] | undefined
+};
+	/** aggregate min on columns */
+["wevybe_MatchCode_min_fields"]: {
+	__typename: "wevybe_MatchCode_min_fields",
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	code?: string | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
+	creator_id?: GraphQLTypes["uuid"] | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: GraphQLTypes["bigint"] | undefined
+};
+	/** response of any mutation on the table "wevybe.MatchCode" */
+["wevybe_MatchCode_mutation_response"]: {
+	__typename: "wevybe_MatchCode_mutation_response",
+	/** number of rows affected by the mutation */
+	affected_rows: number,
+	/** data from the rows affected by the mutation */
+	returning: Array<GraphQLTypes["wevybe_MatchCode"]>
+};
+	/** on_conflict condition type for table "wevybe.MatchCode" */
+["wevybe_MatchCode_on_conflict"]: {
+		constraint: GraphQLTypes["wevybe_MatchCode_constraint"],
+	update_columns: Array<GraphQLTypes["wevybe_MatchCode_update_column"]>,
+	where?: GraphQLTypes["wevybe_MatchCode_bool_exp"] | undefined
+};
+	/** Ordering options when selecting data from "wevybe.MatchCode". */
+["wevybe_MatchCode_order_by"]: {
+		clicks?: GraphQLTypes["order_by"] | undefined,
+	code?: GraphQLTypes["order_by"] | undefined,
+	created_at?: GraphQLTypes["order_by"] | undefined,
+	creator?: GraphQLTypes["wevybe_Human_order_by"] | undefined,
+	creator_id?: GraphQLTypes["order_by"] | undefined,
+	forever?: GraphQLTypes["order_by"] | undefined,
+	used_at?: GraphQLTypes["order_by"] | undefined
+};
+	/** primary key columns input for table: wevybe.MatchCode */
+["wevybe_MatchCode_pk_columns_input"]: {
+		code: string
+};
+	/** select columns of table "wevybe.MatchCode" */
+["wevybe_MatchCode_select_column"]: wevybe_MatchCode_select_column;
+	/** input type for updating data in table "wevybe.MatchCode" */
+["wevybe_MatchCode_set_input"]: {
+		/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	code?: string | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
+	creator_id?: GraphQLTypes["uuid"] | undefined,
+	/** Wether or not this invite should become invalid after being used */
+	forever?: boolean | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: GraphQLTypes["bigint"] | undefined
+};
+	/** aggregate stddev on columns */
+["wevybe_MatchCode_stddev_fields"]: {
+	__typename: "wevybe_MatchCode_stddev_fields",
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: number | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: number | undefined
+};
+	/** aggregate stddev_pop on columns */
+["wevybe_MatchCode_stddev_pop_fields"]: {
+	__typename: "wevybe_MatchCode_stddev_pop_fields",
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: number | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: number | undefined
+};
+	/** aggregate stddev_samp on columns */
+["wevybe_MatchCode_stddev_samp_fields"]: {
+	__typename: "wevybe_MatchCode_stddev_samp_fields",
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: number | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: number | undefined
+};
+	/** Streaming cursor of the table "wevybe_MatchCode" */
+["wevybe_MatchCode_stream_cursor_input"]: {
+		/** Stream column input with initial value */
+	initial_value: GraphQLTypes["wevybe_MatchCode_stream_cursor_value_input"],
+	/** cursor ordering */
+	ordering?: GraphQLTypes["cursor_ordering"] | undefined
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_MatchCode_stream_cursor_value_input"]: {
+		/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	code?: string | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
+	creator_id?: GraphQLTypes["uuid"] | undefined,
+	/** Wether or not this invite should become invalid after being used */
+	forever?: boolean | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: GraphQLTypes["bigint"] | undefined
+};
+	/** aggregate sum on columns */
+["wevybe_MatchCode_sum_fields"]: {
+	__typename: "wevybe_MatchCode_sum_fields",
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: GraphQLTypes["bigint"] | undefined
+};
+	/** update columns of table "wevybe.MatchCode" */
+["wevybe_MatchCode_update_column"]: wevybe_MatchCode_update_column;
+	["wevybe_MatchCode_updates"]: {
+		/** increments the numeric columns with given value of the filtered values */
+	_inc?: GraphQLTypes["wevybe_MatchCode_inc_input"] | undefined,
+	/** sets the columns of the filtered rows to the given values */
+	_set?: GraphQLTypes["wevybe_MatchCode_set_input"] | undefined,
+	/** filter the rows which have to be updated */
+	where: GraphQLTypes["wevybe_MatchCode_bool_exp"]
+};
+	/** aggregate var_pop on columns */
+["wevybe_MatchCode_var_pop_fields"]: {
+	__typename: "wevybe_MatchCode_var_pop_fields",
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: number | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: number | undefined
+};
+	/** aggregate var_samp on columns */
+["wevybe_MatchCode_var_samp_fields"]: {
+	__typename: "wevybe_MatchCode_var_samp_fields",
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: number | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: number | undefined
+};
+	/** aggregate variance on columns */
+["wevybe_MatchCode_variance_fields"]: {
+	__typename: "wevybe_MatchCode_variance_fields",
+	/** Number of times this invite match code has been used */
+	clicks?: number | undefined,
+	created_at?: number | undefined,
+	/** When the invite was (last) used, if not forever then this value not being 0 indicates that the invite has been used */
+	used_at?: number | undefined
 };
 	/** aggregated selection of "wevybe.Match" */
 ["wevybe_Match_aggregate"]: {
@@ -31953,7 +35815,21 @@ export type GraphQLTypes = {
 	nodes: Array<GraphQLTypes["wevybe_Match"]>
 };
 	["wevybe_Match_aggregate_bool_exp"]: {
-		count?: GraphQLTypes["wevybe_Match_aggregate_bool_exp_count"] | undefined
+		bool_and?: GraphQLTypes["wevybe_Match_aggregate_bool_exp_bool_and"] | undefined,
+	bool_or?: GraphQLTypes["wevybe_Match_aggregate_bool_exp_bool_or"] | undefined,
+	count?: GraphQLTypes["wevybe_Match_aggregate_bool_exp_count"] | undefined
+};
+	["wevybe_Match_aggregate_bool_exp_bool_and"]: {
+		arguments: GraphQLTypes["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns"],
+	distinct?: boolean | undefined,
+	filter?: GraphQLTypes["wevybe_Match_bool_exp"] | undefined,
+	predicate: GraphQLTypes["Boolean_comparison_exp"]
+};
+	["wevybe_Match_aggregate_bool_exp_bool_or"]: {
+		arguments: GraphQLTypes["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns"],
+	distinct?: boolean | undefined,
+	filter?: GraphQLTypes["wevybe_Match_bool_exp"] | undefined,
+	predicate: GraphQLTypes["Boolean_comparison_exp"]
 };
 	["wevybe_Match_aggregate_bool_exp_count"]: {
 		arguments?: Array<GraphQLTypes["wevybe_Match_select_column"]> | undefined,
@@ -32000,13 +35876,11 @@ export type GraphQLTypes = {
 ["wevybe_Match_avg_fields"]: {
 	__typename: "wevybe_Match_avg_fields",
 	created_at?: number | undefined,
-	id?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by avg() on columns of table "wevybe.Match" */
 ["wevybe_Match_avg_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** Boolean expression to filter rows from the table "wevybe.Match". All fields are combined with a logical 'AND'. */
@@ -32014,12 +35888,13 @@ export type GraphQLTypes = {
 		_and?: Array<GraphQLTypes["wevybe_Match_bool_exp"]> | undefined,
 	_not?: GraphQLTypes["wevybe_Match_bool_exp"] | undefined,
 	_or?: Array<GraphQLTypes["wevybe_Match_bool_exp"]> | undefined,
+	code?: GraphQLTypes["String_comparison_exp"] | undefined,
 	created_at?: GraphQLTypes["bigint_comparison_exp"] | undefined,
 	creator?: GraphQLTypes["wevybe_Human_bool_exp"] | undefined,
 	creator_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
-	id?: GraphQLTypes["bigint_comparison_exp"] | undefined,
+	hidden?: GraphQLTypes["Boolean_comparison_exp"] | undefined,
+	receiver?: GraphQLTypes["wevybe_Human_bool_exp"] | undefined,
 	receiver_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
-	reciever?: GraphQLTypes["wevybe_Human_bool_exp"] | undefined,
 	updated_at?: GraphQLTypes["bigint_comparison_exp"] | undefined
 };
 	/** unique or primary key constraints on table "wevybe.Match" */
@@ -32027,50 +35902,55 @@ export type GraphQLTypes = {
 	/** input type for incrementing numeric columns in table "wevybe.Match" */
 ["wevybe_Match_inc_input"]: {
 		created_at?: GraphQLTypes["bigint"] | undefined,
-	id?: GraphQLTypes["bigint"] | undefined,
 	updated_at?: GraphQLTypes["bigint"] | undefined
 };
 	/** input type for inserting data into table "wevybe.Match" */
 ["wevybe_Match_insert_input"]: {
-		created_at?: GraphQLTypes["bigint"] | undefined,
+		/** Code that was used to create match */
+	code?: string | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
 	creator?: GraphQLTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	creator_id?: GraphQLTypes["uuid"] | undefined,
-	id?: GraphQLTypes["bigint"] | undefined,
+	hidden?: boolean | undefined,
+	receiver?: GraphQLTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	receiver_id?: GraphQLTypes["uuid"] | undefined,
-	reciever?: GraphQLTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	updated_at?: GraphQLTypes["bigint"] | undefined
 };
 	/** aggregate max on columns */
 ["wevybe_Match_max_fields"]: {
 	__typename: "wevybe_Match_max_fields",
+	/** Code that was used to create match */
+	code?: string | undefined,
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	creator_id?: GraphQLTypes["uuid"] | undefined,
-	id?: GraphQLTypes["bigint"] | undefined,
 	receiver_id?: GraphQLTypes["uuid"] | undefined,
 	updated_at?: GraphQLTypes["bigint"] | undefined
 };
 	/** order by max() on columns of table "wevybe.Match" */
 ["wevybe_Match_max_order_by"]: {
-		created_at?: GraphQLTypes["order_by"] | undefined,
+		/** Code that was used to create match */
+	code?: GraphQLTypes["order_by"] | undefined,
+	created_at?: GraphQLTypes["order_by"] | undefined,
 	creator_id?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined,
 	receiver_id?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate min on columns */
 ["wevybe_Match_min_fields"]: {
 	__typename: "wevybe_Match_min_fields",
+	/** Code that was used to create match */
+	code?: string | undefined,
 	created_at?: GraphQLTypes["bigint"] | undefined,
 	creator_id?: GraphQLTypes["uuid"] | undefined,
-	id?: GraphQLTypes["bigint"] | undefined,
 	receiver_id?: GraphQLTypes["uuid"] | undefined,
 	updated_at?: GraphQLTypes["bigint"] | undefined
 };
 	/** order by min() on columns of table "wevybe.Match" */
 ["wevybe_Match_min_order_by"]: {
-		created_at?: GraphQLTypes["order_by"] | undefined,
+		/** Code that was used to create match */
+	code?: GraphQLTypes["order_by"] | undefined,
+	created_at?: GraphQLTypes["order_by"] | undefined,
 	creator_id?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined,
 	receiver_id?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
@@ -32090,25 +35970,33 @@ export type GraphQLTypes = {
 };
 	/** Ordering options when selecting data from "wevybe.Match". */
 ["wevybe_Match_order_by"]: {
-		created_at?: GraphQLTypes["order_by"] | undefined,
+		code?: GraphQLTypes["order_by"] | undefined,
+	created_at?: GraphQLTypes["order_by"] | undefined,
 	creator?: GraphQLTypes["wevybe_Human_order_by"] | undefined,
 	creator_id?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined,
+	hidden?: GraphQLTypes["order_by"] | undefined,
+	receiver?: GraphQLTypes["wevybe_Human_order_by"] | undefined,
 	receiver_id?: GraphQLTypes["order_by"] | undefined,
-	reciever?: GraphQLTypes["wevybe_Human_order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** primary key columns input for table: wevybe.Match */
 ["wevybe_Match_pk_columns_input"]: {
-		id: GraphQLTypes["bigint"]
+		creator_id: GraphQLTypes["uuid"],
+	receiver_id: GraphQLTypes["uuid"]
 };
 	/** select columns of table "wevybe.Match" */
 ["wevybe_Match_select_column"]: wevybe_Match_select_column;
+	/** select "wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns" columns of table "wevybe.Match" */
+["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns"]: wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns;
+	/** select "wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns" columns of table "wevybe.Match" */
+["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns"]: wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns;
 	/** input type for updating data in table "wevybe.Match" */
 ["wevybe_Match_set_input"]: {
-		created_at?: GraphQLTypes["bigint"] | undefined,
+		/** Code that was used to create match */
+	code?: string | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
 	creator_id?: GraphQLTypes["uuid"] | undefined,
-	id?: GraphQLTypes["bigint"] | undefined,
+	hidden?: boolean | undefined,
 	receiver_id?: GraphQLTypes["uuid"] | undefined,
 	updated_at?: GraphQLTypes["bigint"] | undefined
 };
@@ -32116,39 +36004,33 @@ export type GraphQLTypes = {
 ["wevybe_Match_stddev_fields"]: {
 	__typename: "wevybe_Match_stddev_fields",
 	created_at?: number | undefined,
-	id?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by stddev() on columns of table "wevybe.Match" */
 ["wevybe_Match_stddev_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate stddev_pop on columns */
 ["wevybe_Match_stddev_pop_fields"]: {
 	__typename: "wevybe_Match_stddev_pop_fields",
 	created_at?: number | undefined,
-	id?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by stddev_pop() on columns of table "wevybe.Match" */
 ["wevybe_Match_stddev_pop_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate stddev_samp on columns */
 ["wevybe_Match_stddev_samp_fields"]: {
 	__typename: "wevybe_Match_stddev_samp_fields",
 	created_at?: number | undefined,
-	id?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by stddev_samp() on columns of table "wevybe.Match" */
 ["wevybe_Match_stddev_samp_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** Streaming cursor of the table "wevybe_Match" */
@@ -32160,9 +36042,11 @@ export type GraphQLTypes = {
 };
 	/** Initial value of the column from where the streaming should start */
 ["wevybe_Match_stream_cursor_value_input"]: {
-		created_at?: GraphQLTypes["bigint"] | undefined,
+		/** Code that was used to create match */
+	code?: string | undefined,
+	created_at?: GraphQLTypes["bigint"] | undefined,
 	creator_id?: GraphQLTypes["uuid"] | undefined,
-	id?: GraphQLTypes["bigint"] | undefined,
+	hidden?: boolean | undefined,
 	receiver_id?: GraphQLTypes["uuid"] | undefined,
 	updated_at?: GraphQLTypes["bigint"] | undefined
 };
@@ -32170,13 +36054,11 @@ export type GraphQLTypes = {
 ["wevybe_Match_sum_fields"]: {
 	__typename: "wevybe_Match_sum_fields",
 	created_at?: GraphQLTypes["bigint"] | undefined,
-	id?: GraphQLTypes["bigint"] | undefined,
 	updated_at?: GraphQLTypes["bigint"] | undefined
 };
 	/** order by sum() on columns of table "wevybe.Match" */
 ["wevybe_Match_sum_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** update columns of table "wevybe.Match" */
@@ -32186,46 +36068,159 @@ export type GraphQLTypes = {
 	_inc?: GraphQLTypes["wevybe_Match_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["wevybe_Match_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["wevybe_Match_bool_exp"]
 };
 	/** aggregate var_pop on columns */
 ["wevybe_Match_var_pop_fields"]: {
 	__typename: "wevybe_Match_var_pop_fields",
 	created_at?: number | undefined,
-	id?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by var_pop() on columns of table "wevybe.Match" */
 ["wevybe_Match_var_pop_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate var_samp on columns */
 ["wevybe_Match_var_samp_fields"]: {
 	__typename: "wevybe_Match_var_samp_fields",
 	created_at?: number | undefined,
-	id?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by var_samp() on columns of table "wevybe.Match" */
 ["wevybe_Match_var_samp_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
 };
 	/** aggregate variance on columns */
 ["wevybe_Match_variance_fields"]: {
 	__typename: "wevybe_Match_variance_fields",
 	created_at?: number | undefined,
-	id?: number | undefined,
 	updated_at?: number | undefined
 };
 	/** order by variance() on columns of table "wevybe.Match" */
 ["wevybe_Match_variance_order_by"]: {
 		created_at?: GraphQLTypes["order_by"] | undefined,
-	id?: GraphQLTypes["order_by"] | undefined,
 	updated_at?: GraphQLTypes["order_by"] | undefined
+};
+	/** Devices we can send push notifications to */
+["wevybe_PushDevice"]: {
+	__typename: "wevybe_PushDevice",
+	auth: string,
+	endpoint: string,
+	owner_id: GraphQLTypes["uuid"],
+	p256ph: string,
+	subbed: boolean
+};
+	/** aggregated selection of "wevybe.PushDevice" */
+["wevybe_PushDevice_aggregate"]: {
+	__typename: "wevybe_PushDevice_aggregate",
+	aggregate?: GraphQLTypes["wevybe_PushDevice_aggregate_fields"] | undefined,
+	nodes: Array<GraphQLTypes["wevybe_PushDevice"]>
+};
+	/** aggregate fields of "wevybe.PushDevice" */
+["wevybe_PushDevice_aggregate_fields"]: {
+	__typename: "wevybe_PushDevice_aggregate_fields",
+	count: number,
+	max?: GraphQLTypes["wevybe_PushDevice_max_fields"] | undefined,
+	min?: GraphQLTypes["wevybe_PushDevice_min_fields"] | undefined
+};
+	/** Boolean expression to filter rows from the table "wevybe.PushDevice". All fields are combined with a logical 'AND'. */
+["wevybe_PushDevice_bool_exp"]: {
+		_and?: Array<GraphQLTypes["wevybe_PushDevice_bool_exp"]> | undefined,
+	_not?: GraphQLTypes["wevybe_PushDevice_bool_exp"] | undefined,
+	_or?: Array<GraphQLTypes["wevybe_PushDevice_bool_exp"]> | undefined,
+	auth?: GraphQLTypes["String_comparison_exp"] | undefined,
+	endpoint?: GraphQLTypes["String_comparison_exp"] | undefined,
+	owner_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
+	p256ph?: GraphQLTypes["String_comparison_exp"] | undefined,
+	subbed?: GraphQLTypes["Boolean_comparison_exp"] | undefined
+};
+	/** unique or primary key constraints on table "wevybe.PushDevice" */
+["wevybe_PushDevice_constraint"]: wevybe_PushDevice_constraint;
+	/** input type for inserting data into table "wevybe.PushDevice" */
+["wevybe_PushDevice_insert_input"]: {
+		auth?: string | undefined,
+	endpoint?: string | undefined,
+	owner_id?: GraphQLTypes["uuid"] | undefined,
+	p256ph?: string | undefined,
+	subbed?: boolean | undefined
+};
+	/** aggregate max on columns */
+["wevybe_PushDevice_max_fields"]: {
+	__typename: "wevybe_PushDevice_max_fields",
+	auth?: string | undefined,
+	endpoint?: string | undefined,
+	owner_id?: GraphQLTypes["uuid"] | undefined,
+	p256ph?: string | undefined
+};
+	/** aggregate min on columns */
+["wevybe_PushDevice_min_fields"]: {
+	__typename: "wevybe_PushDevice_min_fields",
+	auth?: string | undefined,
+	endpoint?: string | undefined,
+	owner_id?: GraphQLTypes["uuid"] | undefined,
+	p256ph?: string | undefined
+};
+	/** response of any mutation on the table "wevybe.PushDevice" */
+["wevybe_PushDevice_mutation_response"]: {
+	__typename: "wevybe_PushDevice_mutation_response",
+	/** number of rows affected by the mutation */
+	affected_rows: number,
+	/** data from the rows affected by the mutation */
+	returning: Array<GraphQLTypes["wevybe_PushDevice"]>
+};
+	/** on_conflict condition type for table "wevybe.PushDevice" */
+["wevybe_PushDevice_on_conflict"]: {
+		constraint: GraphQLTypes["wevybe_PushDevice_constraint"],
+	update_columns: Array<GraphQLTypes["wevybe_PushDevice_update_column"]>,
+	where?: GraphQLTypes["wevybe_PushDevice_bool_exp"] | undefined
+};
+	/** Ordering options when selecting data from "wevybe.PushDevice". */
+["wevybe_PushDevice_order_by"]: {
+		auth?: GraphQLTypes["order_by"] | undefined,
+	endpoint?: GraphQLTypes["order_by"] | undefined,
+	owner_id?: GraphQLTypes["order_by"] | undefined,
+	p256ph?: GraphQLTypes["order_by"] | undefined,
+	subbed?: GraphQLTypes["order_by"] | undefined
+};
+	/** primary key columns input for table: wevybe.PushDevice */
+["wevybe_PushDevice_pk_columns_input"]: {
+		auth: string
+};
+	/** select columns of table "wevybe.PushDevice" */
+["wevybe_PushDevice_select_column"]: wevybe_PushDevice_select_column;
+	/** input type for updating data in table "wevybe.PushDevice" */
+["wevybe_PushDevice_set_input"]: {
+		auth?: string | undefined,
+	endpoint?: string | undefined,
+	owner_id?: GraphQLTypes["uuid"] | undefined,
+	p256ph?: string | undefined,
+	subbed?: boolean | undefined
+};
+	/** Streaming cursor of the table "wevybe_PushDevice" */
+["wevybe_PushDevice_stream_cursor_input"]: {
+		/** Stream column input with initial value */
+	initial_value: GraphQLTypes["wevybe_PushDevice_stream_cursor_value_input"],
+	/** cursor ordering */
+	ordering?: GraphQLTypes["cursor_ordering"] | undefined
+};
+	/** Initial value of the column from where the streaming should start */
+["wevybe_PushDevice_stream_cursor_value_input"]: {
+		auth?: string | undefined,
+	endpoint?: string | undefined,
+	owner_id?: GraphQLTypes["uuid"] | undefined,
+	p256ph?: string | undefined,
+	subbed?: boolean | undefined
+};
+	/** update columns of table "wevybe.PushDevice" */
+["wevybe_PushDevice_update_column"]: wevybe_PushDevice_update_column;
+	["wevybe_PushDevice_updates"]: {
+		/** sets the columns of the filtered rows to the given values */
+	_set?: GraphQLTypes["wevybe_PushDevice_set_input"] | undefined,
+	/** filter the rows which have to be updated */
+	where: GraphQLTypes["wevybe_PushDevice_bool_exp"]
 };
 	/** All possible streaming services that are supported */
 ["wevybe_ServiceName"]: {
@@ -32312,6 +36307,7 @@ export type GraphQLTypes = {
 	["wevybe_ServiceName_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["wevybe_ServiceName_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["wevybe_ServiceName_bool_exp"]
 };
 	/** Single value store */
@@ -32407,15 +36403,16 @@ export type GraphQLTypes = {
 	["wevybe_Vars_updates"]: {
 		/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["wevybe_Vars_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["wevybe_Vars_bool_exp"]
 };
 	/** Youtube Human */
 ["youtube_Human"]: {
 	__typename: "youtube_Human",
-	/** An object relationship */
-	Owner: GraphQLTypes["wevybe_Human"],
 	access_token: string,
 	created_at: GraphQLTypes["bigint"],
+	/** An object relationship */
+	dontusethis: GraphQLTypes["wevybe_Human"],
 	expires_at?: GraphQLTypes["bigint"] | undefined,
 	/** An object relationship */
 	owner: GraphQLTypes["wevybe_Human"],
@@ -32457,12 +36454,12 @@ export type GraphQLTypes = {
 };
 	/** Boolean expression to filter rows from the table "youtube.Human". All fields are combined with a logical 'AND'. */
 ["youtube_Human_bool_exp"]: {
-		Owner?: GraphQLTypes["wevybe_Human_bool_exp"] | undefined,
-	_and?: Array<GraphQLTypes["youtube_Human_bool_exp"]> | undefined,
+		_and?: Array<GraphQLTypes["youtube_Human_bool_exp"]> | undefined,
 	_not?: GraphQLTypes["youtube_Human_bool_exp"] | undefined,
 	_or?: Array<GraphQLTypes["youtube_Human_bool_exp"]> | undefined,
 	access_token?: GraphQLTypes["String_comparison_exp"] | undefined,
 	created_at?: GraphQLTypes["bigint_comparison_exp"] | undefined,
+	dontusethis?: GraphQLTypes["wevybe_Human_bool_exp"] | undefined,
 	expires_at?: GraphQLTypes["bigint_comparison_exp"] | undefined,
 	owner?: GraphQLTypes["wevybe_Human_bool_exp"] | undefined,
 	owner_id?: GraphQLTypes["uuid_comparison_exp"] | undefined,
@@ -32483,9 +36480,9 @@ export type GraphQLTypes = {
 };
 	/** input type for inserting data into table "youtube.Human" */
 ["youtube_Human_insert_input"]: {
-		Owner?: GraphQLTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
-	access_token?: string | undefined,
+		access_token?: string | undefined,
 	created_at?: GraphQLTypes["bigint"] | undefined,
+	dontusethis?: GraphQLTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	expires_at?: GraphQLTypes["bigint"] | undefined,
 	owner?: GraphQLTypes["wevybe_Human_obj_rel_insert_input"] | undefined,
 	owner_id?: GraphQLTypes["uuid"] | undefined,
@@ -32546,9 +36543,9 @@ export type GraphQLTypes = {
 };
 	/** Ordering options when selecting data from "youtube.Human". */
 ["youtube_Human_order_by"]: {
-		Owner?: GraphQLTypes["wevybe_Human_order_by"] | undefined,
-	access_token?: GraphQLTypes["order_by"] | undefined,
+		access_token?: GraphQLTypes["order_by"] | undefined,
 	created_at?: GraphQLTypes["order_by"] | undefined,
+	dontusethis?: GraphQLTypes["wevybe_Human_order_by"] | undefined,
 	expires_at?: GraphQLTypes["order_by"] | undefined,
 	owner?: GraphQLTypes["wevybe_Human_order_by"] | undefined,
 	owner_id?: GraphQLTypes["order_by"] | undefined,
@@ -32633,6 +36630,7 @@ export type GraphQLTypes = {
 	_inc?: GraphQLTypes["youtube_Human_inc_input"] | undefined,
 	/** sets the columns of the filtered rows to the given values */
 	_set?: GraphQLTypes["youtube_Human_set_input"] | undefined,
+	/** filter the rows which have to be updated */
 	where: GraphQLTypes["youtube_Human_bool_exp"]
 };
 	/** aggregate var_pop on columns */
@@ -32657,6 +36655,14 @@ export type GraphQLTypes = {
 	updated_at?: number | undefined
 }
     }
+export const enum EstablishDuomatchMessage {
+	Already_matched = "Already_matched",
+	Invalid_match_code = "Invalid_match_code",
+	Match_hidden = "Match_hidden",
+	Successfully_matched = "Successfully_matched",
+	This_match_code_does_not_exist = "This_match_code_does_not_exist",
+	This_match_code_has_already_been_used = "This_match_code_has_already_been_used"
+}
 /** unique or primary key constraints on table "bighead.Accessory" */
 export const enum bighead_Accessory_constraint {
 	Accessory_pkey = "Accessory_pkey"
@@ -33029,7 +37035,6 @@ export const enum bighead_Lashes_constraint {
 	Lashes_pkey = "Lashes_pkey"
 }
 export const enum bighead_Lashes_enum {
-	no = "no",
 	off = "off",
 	on = "on",
 	random = "random"
@@ -33205,6 +37210,7 @@ export const enum leaveamessage_Human_update_column {
 }
 /** unique or primary key constraints on table "leaveamessage.Message" */
 export const enum leaveamessage_Message_constraint {
+	Message_iv_key = "Message_iv_key",
 	Message_pkey = "Message_pkey"
 }
 /** select columns of table "leaveamessage.Message" */
@@ -33247,18 +37253,18 @@ export const enum spotify_DeltaPlaylist_select_column {
 	created_at = "created_at",
 	human_id = "human_id",
 	id = "id",
-	owner_streaming_id = "owner_streaming_id",
+	owner_human_id = "owner_human_id",
 	snapshot_id = "snapshot_id",
-	streaming_id = "streaming_id"
+	uri = "uri"
 }
 /** update columns of table "spotify.DeltaPlaylist" */
 export const enum spotify_DeltaPlaylist_update_column {
 	created_at = "created_at",
 	human_id = "human_id",
 	id = "id",
-	owner_streaming_id = "owner_streaming_id",
+	owner_human_id = "owner_human_id",
 	snapshot_id = "snapshot_id",
-	streaming_id = "streaming_id"
+	uri = "uri"
 }
 /** unique or primary key constraints on table "spotify.GeneralPlaylist" */
 export const enum spotify_GeneralPlaylist_constraint {
@@ -33268,25 +37274,27 @@ export const enum spotify_GeneralPlaylist_constraint {
 export const enum spotify_GeneralPlaylist_select_column {
 	created_at = "created_at",
 	id = "id",
-	owner_streaming_id = "owner_streaming_id",
-	snapshot_id = "snapshot_id"
+	owner_human_id = "owner_human_id",
+	snapshot_id = "snapshot_id",
+	uri = "uri"
 }
 /** update columns of table "spotify.GeneralPlaylist" */
 export const enum spotify_GeneralPlaylist_update_column {
 	created_at = "created_at",
 	id = "id",
-	owner_streaming_id = "owner_streaming_id",
-	snapshot_id = "snapshot_id"
+	owner_human_id = "owner_human_id",
+	snapshot_id = "snapshot_id",
+	uri = "uri"
 }
 /** unique or primary key constraints on table "spotify.Human" */
 export const enum spotify_Human_constraint {
 	Human_owner_key = "Human_owner_key",
-	Human_pkey = "Human_pkey",
-	Human_streaming_id_owner_id_key = "Human_streaming_id_owner_id_key"
+	Human_pkey = "Human_pkey"
 }
 /** select columns of table "spotify.Human" */
 export const enum spotify_Human_select_column {
 	access_token = "access_token",
+	country = "country",
 	expires_at = "expires_at",
 	owner_id = "owner_id",
 	refresh_token = "refresh_token",
@@ -33298,6 +37306,7 @@ export const enum spotify_Human_select_column {
 /** update columns of table "spotify.Human" */
 export const enum spotify_Human_update_column {
 	access_token = "access_token",
+	country = "country",
 	expires_at = "expires_at",
 	owner_id = "owner_id",
 	refresh_token = "refresh_token",
@@ -33306,8 +37315,22 @@ export const enum spotify_Human_update_column {
 	token_type = "token_type",
 	updated_at = "updated_at"
 }
+/** unique or primary key constraints on table "spotify.Like" */
+export const enum spotify_Like_constraint {
+	Like_item_id_streaming_id_wevybe_id_key = "Like_item_id_streaming_id_wevybe_id_key",
+	Like_pkey = "Like_pkey"
+}
 /** select columns of table "spotify.Like" */
 export const enum spotify_Like_select_column {
+	created_at = "created_at",
+	id = "id",
+	item_id = "item_id",
+	item_type = "item_type",
+	streaming_id = "streaming_id",
+	wevybe_id = "wevybe_id"
+}
+/** update columns of table "spotify.Like" */
+export const enum spotify_Like_update_column {
 	created_at = "created_at",
 	id = "id",
 	item_id = "item_id",
@@ -33324,56 +37347,81 @@ export const enum spotify_MatchPlaylist_select_column {
 	created_at = "created_at",
 	human_id = "human_id",
 	id = "id",
-	owner_streaming_id = "owner_streaming_id",
+	owner_human_id = "owner_human_id",
 	snapshot_id = "snapshot_id",
-	streaming_id = "streaming_id"
+	uri = "uri"
 }
 /** update columns of table "spotify.MatchPlaylist" */
 export const enum spotify_MatchPlaylist_update_column {
 	created_at = "created_at",
 	human_id = "human_id",
 	id = "id",
-	owner_streaming_id = "owner_streaming_id",
+	owner_human_id = "owner_human_id",
 	snapshot_id = "snapshot_id",
-	streaming_id = "streaming_id"
+	uri = "uri"
 }
-/** unique or primary key constraints on table "spotify.likes" */
-export const enum spotify_likes_constraint {
-	likes_pkey = "likes_pkey"
+/** unique or primary key constraints on table "wevybe.BlockedHuman" */
+export const enum wevybe_BlockedHuman_constraint {
+	BlockedHuman_pkey = "BlockedHuman_pkey"
 }
-/** select columns of table "spotify.likes" */
-export const enum spotify_likes_select_column {
-	human_id = "human_id",
+/** select columns of table "wevybe.BlockedHuman" */
+export const enum wevybe_BlockedHuman_select_column {
+	blocked_id = "blocked_id",
+	created_at = "created_at",
+	creator_id = "creator_id"
+}
+/** update columns of table "wevybe.BlockedHuman" */
+export const enum wevybe_BlockedHuman_update_column {
+	blocked_id = "blocked_id",
+	created_at = "created_at",
+	creator_id = "creator_id"
+}
+/** unique or primary key constraints on table "wevybe.FarewelledHuman" */
+export const enum wevybe_FarewelledHuman_constraint {
+	FarewelledHuman_pkey = "FarewelledHuman_pkey"
+}
+/** select columns of table "wevybe.FarewelledHuman" */
+export const enum wevybe_FarewelledHuman_select_column {
+	created_at = "created_at",
+	deleted_at = "deleted_at",
 	id = "id",
-	streaming_id = "streaming_id",
-	track_id = "track_id"
+	invited_by = "invited_by",
+	together_since = "together_since"
 }
-/** update columns of table "spotify.likes" */
-export const enum spotify_likes_update_column {
-	human_id = "human_id",
+/** update columns of table "wevybe.FarewelledHuman" */
+export const enum wevybe_FarewelledHuman_update_column {
+	created_at = "created_at",
+	deleted_at = "deleted_at",
 	id = "id",
-	streaming_id = "streaming_id",
-	track_id = "track_id"
+	invited_by = "invited_by",
+	together_since = "together_since"
 }
 /** unique or primary key constraints on table "wevybe.GroupMember" */
 export const enum wevybe_GroupMember_constraint {
 	GroupMember_group_id_human_id_key = "GroupMember_group_id_human_id_key",
-	GroupMember_id_key = "GroupMember_id_key",
 	GroupMember_pkey = "GroupMember_pkey"
 }
 /** select columns of table "wevybe.GroupMember" */
 export const enum wevybe_GroupMember_select_column {
 	created_at = "created_at",
+	deleted = "deleted",
 	group_id = "group_id",
-	human_id = "human_id",
-	id = "id"
+	human_id = "human_id"
+}
+/** select "wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns" columns of table "wevybe.GroupMember" */
+export const enum wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns {
+	deleted = "deleted"
+}
+/** select "wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns" columns of table "wevybe.GroupMember" */
+export const enum wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns {
+	deleted = "deleted"
 }
 /** update columns of table "wevybe.GroupMember" */
 export const enum wevybe_GroupMember_update_column {
 	created_at = "created_at",
+	deleted = "deleted",
 	group_id = "group_id",
-	human_id = "human_id",
-	id = "id"
+	human_id = "human_id"
 }
 /** unique or primary key constraints on table "wevybe.GroupModerator" */
 export const enum wevybe_GroupModerator_constraint {
@@ -33403,7 +37451,7 @@ export const enum wevybe_Group_select_column {
 	created_at = "created_at",
 	creator_id = "creator_id",
 	id = "id",
-	image = "image",
+	members_updated_at = "members_updated_at",
 	name = "name",
 	updated_at = "updated_at"
 }
@@ -33412,14 +37460,13 @@ export const enum wevybe_Group_update_column {
 	created_at = "created_at",
 	creator_id = "creator_id",
 	id = "id",
-	image = "image",
+	members_updated_at = "members_updated_at",
 	name = "name",
 	updated_at = "updated_at"
 }
 /** unique or primary key constraints on table "wevybe.Human" */
 export const enum wevybe_Human_constraint {
 	Human_invite_code_key = "Human_invite_code_key",
-	Human_phone_key = "Human_phone_key",
 	Human_pkey = "Human_pkey"
 }
 /** select columns of table "wevybe.Human" */
@@ -33437,6 +37484,7 @@ export const enum wevybe_Human_select_column {
 	push_endpoint = "push_endpoint",
 	push_notifications = "push_notifications",
 	push_p256dh = "push_p256dh",
+	status = "status",
 	stripe_id = "stripe_id",
 	timezone_offset = "timezone_offset",
 	together_member = "together_member",
@@ -33471,6 +37519,7 @@ export const enum wevybe_Human_update_column {
 	push_endpoint = "push_endpoint",
 	push_notifications = "push_notifications",
 	push_p256dh = "push_p256dh",
+	status = "status",
 	stripe_id = "stripe_id",
 	timezone_offset = "timezone_offset",
 	together_member = "together_member",
@@ -33486,8 +37535,10 @@ export const enum wevybe_Key_constraint {
 /** select columns of table "wevybe.Key" */
 export const enum wevybe_Key_select_column {
 	created_at = "created_at",
+	disabled = "disabled",
 	id = "id",
 	invited = "invited",
+	muted = "muted",
 	owner_id = "owner_id",
 	spent_on_id = "spent_on_id",
 	subscription = "subscription",
@@ -33495,21 +37546,49 @@ export const enum wevybe_Key_select_column {
 }
 /** select "wevybe_Key_aggregate_bool_exp_bool_and_arguments_columns" columns of table "wevybe.Key" */
 export const enum wevybe_Key_select_column_wevybe_Key_aggregate_bool_exp_bool_and_arguments_columns {
+	disabled = "disabled",
+	muted = "muted",
 	subscription = "subscription"
 }
 /** select "wevybe_Key_aggregate_bool_exp_bool_or_arguments_columns" columns of table "wevybe.Key" */
 export const enum wevybe_Key_select_column_wevybe_Key_aggregate_bool_exp_bool_or_arguments_columns {
+	disabled = "disabled",
+	muted = "muted",
 	subscription = "subscription"
 }
 /** update columns of table "wevybe.Key" */
 export const enum wevybe_Key_update_column {
 	created_at = "created_at",
+	disabled = "disabled",
 	id = "id",
 	invited = "invited",
+	muted = "muted",
 	owner_id = "owner_id",
 	spent_on_id = "spent_on_id",
 	subscription = "subscription",
 	updated_at = "updated_at"
+}
+/** unique or primary key constraints on table "wevybe.MatchCode" */
+export const enum wevybe_MatchCode_constraint {
+	MatchCode_pkey = "MatchCode_pkey"
+}
+/** select columns of table "wevybe.MatchCode" */
+export const enum wevybe_MatchCode_select_column {
+	clicks = "clicks",
+	code = "code",
+	created_at = "created_at",
+	creator_id = "creator_id",
+	forever = "forever",
+	used_at = "used_at"
+}
+/** update columns of table "wevybe.MatchCode" */
+export const enum wevybe_MatchCode_update_column {
+	clicks = "clicks",
+	code = "code",
+	created_at = "created_at",
+	creator_id = "creator_id",
+	forever = "forever",
+	used_at = "used_at"
 }
 /** unique or primary key constraints on table "wevybe.Match" */
 export const enum wevybe_Match_constraint {
@@ -33517,19 +37596,49 @@ export const enum wevybe_Match_constraint {
 }
 /** select columns of table "wevybe.Match" */
 export const enum wevybe_Match_select_column {
+	code = "code",
 	created_at = "created_at",
 	creator_id = "creator_id",
-	id = "id",
+	hidden = "hidden",
 	receiver_id = "receiver_id",
 	updated_at = "updated_at"
 }
+/** select "wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns" columns of table "wevybe.Match" */
+export const enum wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns {
+	hidden = "hidden"
+}
+/** select "wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns" columns of table "wevybe.Match" */
+export const enum wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns {
+	hidden = "hidden"
+}
 /** update columns of table "wevybe.Match" */
 export const enum wevybe_Match_update_column {
+	code = "code",
 	created_at = "created_at",
 	creator_id = "creator_id",
-	id = "id",
+	hidden = "hidden",
 	receiver_id = "receiver_id",
 	updated_at = "updated_at"
+}
+/** unique or primary key constraints on table "wevybe.PushDevice" */
+export const enum wevybe_PushDevice_constraint {
+	PushDevice_pkey = "PushDevice_pkey"
+}
+/** select columns of table "wevybe.PushDevice" */
+export const enum wevybe_PushDevice_select_column {
+	auth = "auth",
+	endpoint = "endpoint",
+	owner_id = "owner_id",
+	p256ph = "p256ph",
+	subbed = "subbed"
+}
+/** update columns of table "wevybe.PushDevice" */
+export const enum wevybe_PushDevice_update_column {
+	auth = "auth",
+	endpoint = "endpoint",
+	owner_id = "owner_id",
+	p256ph = "p256ph",
+	subbed = "subbed"
 }
 /** unique or primary key constraints on table "wevybe.ServiceName" */
 export const enum wevybe_ServiceName_constraint {
@@ -33590,6 +37699,7 @@ export const enum youtube_Human_update_column {
 
 type ZEUS_VARIABLES = {
 	["Boolean_comparison_exp"]: ValueTypes["Boolean_comparison_exp"];
+	["EstablishDuomatchMessage"]: ValueTypes["EstablishDuomatchMessage"];
 	["Int_comparison_exp"]: ValueTypes["Int_comparison_exp"];
 	["String_comparison_exp"]: ValueTypes["String_comparison_exp"];
 	["bighead_Accessory_bool_exp"]: ValueTypes["bighead_Accessory_bool_exp"];
@@ -33992,13 +38102,17 @@ type ZEUS_VARIABLES = {
 	["spotify_Human_update_column"]: ValueTypes["spotify_Human_update_column"];
 	["spotify_Human_updates"]: ValueTypes["spotify_Human_updates"];
 	["spotify_Like_bool_exp"]: ValueTypes["spotify_Like_bool_exp"];
+	["spotify_Like_constraint"]: ValueTypes["spotify_Like_constraint"];
 	["spotify_Like_inc_input"]: ValueTypes["spotify_Like_inc_input"];
 	["spotify_Like_insert_input"]: ValueTypes["spotify_Like_insert_input"];
+	["spotify_Like_on_conflict"]: ValueTypes["spotify_Like_on_conflict"];
 	["spotify_Like_order_by"]: ValueTypes["spotify_Like_order_by"];
+	["spotify_Like_pk_columns_input"]: ValueTypes["spotify_Like_pk_columns_input"];
 	["spotify_Like_select_column"]: ValueTypes["spotify_Like_select_column"];
 	["spotify_Like_set_input"]: ValueTypes["spotify_Like_set_input"];
 	["spotify_Like_stream_cursor_input"]: ValueTypes["spotify_Like_stream_cursor_input"];
 	["spotify_Like_stream_cursor_value_input"]: ValueTypes["spotify_Like_stream_cursor_value_input"];
+	["spotify_Like_update_column"]: ValueTypes["spotify_Like_update_column"];
 	["spotify_Like_updates"]: ValueTypes["spotify_Like_updates"];
 	["spotify_MatchPlaylist_bool_exp"]: ValueTypes["spotify_MatchPlaylist_bool_exp"];
 	["spotify_MatchPlaylist_constraint"]: ValueTypes["spotify_MatchPlaylist_constraint"];
@@ -34013,24 +38127,53 @@ type ZEUS_VARIABLES = {
 	["spotify_MatchPlaylist_stream_cursor_value_input"]: ValueTypes["spotify_MatchPlaylist_stream_cursor_value_input"];
 	["spotify_MatchPlaylist_update_column"]: ValueTypes["spotify_MatchPlaylist_update_column"];
 	["spotify_MatchPlaylist_updates"]: ValueTypes["spotify_MatchPlaylist_updates"];
-	["spotify_likes_bool_exp"]: ValueTypes["spotify_likes_bool_exp"];
-	["spotify_likes_constraint"]: ValueTypes["spotify_likes_constraint"];
-	["spotify_likes_inc_input"]: ValueTypes["spotify_likes_inc_input"];
-	["spotify_likes_insert_input"]: ValueTypes["spotify_likes_insert_input"];
-	["spotify_likes_on_conflict"]: ValueTypes["spotify_likes_on_conflict"];
-	["spotify_likes_order_by"]: ValueTypes["spotify_likes_order_by"];
-	["spotify_likes_pk_columns_input"]: ValueTypes["spotify_likes_pk_columns_input"];
-	["spotify_likes_select_column"]: ValueTypes["spotify_likes_select_column"];
-	["spotify_likes_set_input"]: ValueTypes["spotify_likes_set_input"];
-	["spotify_likes_stream_cursor_input"]: ValueTypes["spotify_likes_stream_cursor_input"];
-	["spotify_likes_stream_cursor_value_input"]: ValueTypes["spotify_likes_stream_cursor_value_input"];
-	["spotify_likes_update_column"]: ValueTypes["spotify_likes_update_column"];
-	["spotify_likes_updates"]: ValueTypes["spotify_likes_updates"];
 	["st_d_within_geography_input"]: ValueTypes["st_d_within_geography_input"];
 	["st_d_within_input"]: ValueTypes["st_d_within_input"];
 	["uuid"]: ValueTypes["uuid"];
 	["uuid_comparison_exp"]: ValueTypes["uuid_comparison_exp"];
+	["wevybe_BlockedHuman_aggregate_bool_exp"]: ValueTypes["wevybe_BlockedHuman_aggregate_bool_exp"];
+	["wevybe_BlockedHuman_aggregate_bool_exp_count"]: ValueTypes["wevybe_BlockedHuman_aggregate_bool_exp_count"];
+	["wevybe_BlockedHuman_aggregate_order_by"]: ValueTypes["wevybe_BlockedHuman_aggregate_order_by"];
+	["wevybe_BlockedHuman_arr_rel_insert_input"]: ValueTypes["wevybe_BlockedHuman_arr_rel_insert_input"];
+	["wevybe_BlockedHuman_avg_order_by"]: ValueTypes["wevybe_BlockedHuman_avg_order_by"];
+	["wevybe_BlockedHuman_bool_exp"]: ValueTypes["wevybe_BlockedHuman_bool_exp"];
+	["wevybe_BlockedHuman_constraint"]: ValueTypes["wevybe_BlockedHuman_constraint"];
+	["wevybe_BlockedHuman_inc_input"]: ValueTypes["wevybe_BlockedHuman_inc_input"];
+	["wevybe_BlockedHuman_insert_input"]: ValueTypes["wevybe_BlockedHuman_insert_input"];
+	["wevybe_BlockedHuman_max_order_by"]: ValueTypes["wevybe_BlockedHuman_max_order_by"];
+	["wevybe_BlockedHuman_min_order_by"]: ValueTypes["wevybe_BlockedHuman_min_order_by"];
+	["wevybe_BlockedHuman_on_conflict"]: ValueTypes["wevybe_BlockedHuman_on_conflict"];
+	["wevybe_BlockedHuman_order_by"]: ValueTypes["wevybe_BlockedHuman_order_by"];
+	["wevybe_BlockedHuman_pk_columns_input"]: ValueTypes["wevybe_BlockedHuman_pk_columns_input"];
+	["wevybe_BlockedHuman_select_column"]: ValueTypes["wevybe_BlockedHuman_select_column"];
+	["wevybe_BlockedHuman_set_input"]: ValueTypes["wevybe_BlockedHuman_set_input"];
+	["wevybe_BlockedHuman_stddev_order_by"]: ValueTypes["wevybe_BlockedHuman_stddev_order_by"];
+	["wevybe_BlockedHuman_stddev_pop_order_by"]: ValueTypes["wevybe_BlockedHuman_stddev_pop_order_by"];
+	["wevybe_BlockedHuman_stddev_samp_order_by"]: ValueTypes["wevybe_BlockedHuman_stddev_samp_order_by"];
+	["wevybe_BlockedHuman_stream_cursor_input"]: ValueTypes["wevybe_BlockedHuman_stream_cursor_input"];
+	["wevybe_BlockedHuman_stream_cursor_value_input"]: ValueTypes["wevybe_BlockedHuman_stream_cursor_value_input"];
+	["wevybe_BlockedHuman_sum_order_by"]: ValueTypes["wevybe_BlockedHuman_sum_order_by"];
+	["wevybe_BlockedHuman_update_column"]: ValueTypes["wevybe_BlockedHuman_update_column"];
+	["wevybe_BlockedHuman_updates"]: ValueTypes["wevybe_BlockedHuman_updates"];
+	["wevybe_BlockedHuman_var_pop_order_by"]: ValueTypes["wevybe_BlockedHuman_var_pop_order_by"];
+	["wevybe_BlockedHuman_var_samp_order_by"]: ValueTypes["wevybe_BlockedHuman_var_samp_order_by"];
+	["wevybe_BlockedHuman_variance_order_by"]: ValueTypes["wevybe_BlockedHuman_variance_order_by"];
+	["wevybe_FarewelledHuman_bool_exp"]: ValueTypes["wevybe_FarewelledHuman_bool_exp"];
+	["wevybe_FarewelledHuman_constraint"]: ValueTypes["wevybe_FarewelledHuman_constraint"];
+	["wevybe_FarewelledHuman_inc_input"]: ValueTypes["wevybe_FarewelledHuman_inc_input"];
+	["wevybe_FarewelledHuman_insert_input"]: ValueTypes["wevybe_FarewelledHuman_insert_input"];
+	["wevybe_FarewelledHuman_on_conflict"]: ValueTypes["wevybe_FarewelledHuman_on_conflict"];
+	["wevybe_FarewelledHuman_order_by"]: ValueTypes["wevybe_FarewelledHuman_order_by"];
+	["wevybe_FarewelledHuman_pk_columns_input"]: ValueTypes["wevybe_FarewelledHuman_pk_columns_input"];
+	["wevybe_FarewelledHuman_select_column"]: ValueTypes["wevybe_FarewelledHuman_select_column"];
+	["wevybe_FarewelledHuman_set_input"]: ValueTypes["wevybe_FarewelledHuman_set_input"];
+	["wevybe_FarewelledHuman_stream_cursor_input"]: ValueTypes["wevybe_FarewelledHuman_stream_cursor_input"];
+	["wevybe_FarewelledHuman_stream_cursor_value_input"]: ValueTypes["wevybe_FarewelledHuman_stream_cursor_value_input"];
+	["wevybe_FarewelledHuman_update_column"]: ValueTypes["wevybe_FarewelledHuman_update_column"];
+	["wevybe_FarewelledHuman_updates"]: ValueTypes["wevybe_FarewelledHuman_updates"];
 	["wevybe_GroupMember_aggregate_bool_exp"]: ValueTypes["wevybe_GroupMember_aggregate_bool_exp"];
+	["wevybe_GroupMember_aggregate_bool_exp_bool_and"]: ValueTypes["wevybe_GroupMember_aggregate_bool_exp_bool_and"];
+	["wevybe_GroupMember_aggregate_bool_exp_bool_or"]: ValueTypes["wevybe_GroupMember_aggregate_bool_exp_bool_or"];
 	["wevybe_GroupMember_aggregate_bool_exp_count"]: ValueTypes["wevybe_GroupMember_aggregate_bool_exp_count"];
 	["wevybe_GroupMember_aggregate_order_by"]: ValueTypes["wevybe_GroupMember_aggregate_order_by"];
 	["wevybe_GroupMember_arr_rel_insert_input"]: ValueTypes["wevybe_GroupMember_arr_rel_insert_input"];
@@ -34046,6 +38189,8 @@ type ZEUS_VARIABLES = {
 	["wevybe_GroupMember_order_by"]: ValueTypes["wevybe_GroupMember_order_by"];
 	["wevybe_GroupMember_pk_columns_input"]: ValueTypes["wevybe_GroupMember_pk_columns_input"];
 	["wevybe_GroupMember_select_column"]: ValueTypes["wevybe_GroupMember_select_column"];
+	["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns"]: ValueTypes["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_and_arguments_columns"];
+	["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns"]: ValueTypes["wevybe_GroupMember_select_column_wevybe_GroupMember_aggregate_bool_exp_bool_or_arguments_columns"];
 	["wevybe_GroupMember_set_input"]: ValueTypes["wevybe_GroupMember_set_input"];
 	["wevybe_GroupMember_stddev_order_by"]: ValueTypes["wevybe_GroupMember_stddev_order_by"];
 	["wevybe_GroupMember_stddev_pop_order_by"]: ValueTypes["wevybe_GroupMember_stddev_pop_order_by"];
@@ -34176,7 +38321,22 @@ type ZEUS_VARIABLES = {
 	["wevybe_Key_var_pop_order_by"]: ValueTypes["wevybe_Key_var_pop_order_by"];
 	["wevybe_Key_var_samp_order_by"]: ValueTypes["wevybe_Key_var_samp_order_by"];
 	["wevybe_Key_variance_order_by"]: ValueTypes["wevybe_Key_variance_order_by"];
+	["wevybe_MatchCode_bool_exp"]: ValueTypes["wevybe_MatchCode_bool_exp"];
+	["wevybe_MatchCode_constraint"]: ValueTypes["wevybe_MatchCode_constraint"];
+	["wevybe_MatchCode_inc_input"]: ValueTypes["wevybe_MatchCode_inc_input"];
+	["wevybe_MatchCode_insert_input"]: ValueTypes["wevybe_MatchCode_insert_input"];
+	["wevybe_MatchCode_on_conflict"]: ValueTypes["wevybe_MatchCode_on_conflict"];
+	["wevybe_MatchCode_order_by"]: ValueTypes["wevybe_MatchCode_order_by"];
+	["wevybe_MatchCode_pk_columns_input"]: ValueTypes["wevybe_MatchCode_pk_columns_input"];
+	["wevybe_MatchCode_select_column"]: ValueTypes["wevybe_MatchCode_select_column"];
+	["wevybe_MatchCode_set_input"]: ValueTypes["wevybe_MatchCode_set_input"];
+	["wevybe_MatchCode_stream_cursor_input"]: ValueTypes["wevybe_MatchCode_stream_cursor_input"];
+	["wevybe_MatchCode_stream_cursor_value_input"]: ValueTypes["wevybe_MatchCode_stream_cursor_value_input"];
+	["wevybe_MatchCode_update_column"]: ValueTypes["wevybe_MatchCode_update_column"];
+	["wevybe_MatchCode_updates"]: ValueTypes["wevybe_MatchCode_updates"];
 	["wevybe_Match_aggregate_bool_exp"]: ValueTypes["wevybe_Match_aggregate_bool_exp"];
+	["wevybe_Match_aggregate_bool_exp_bool_and"]: ValueTypes["wevybe_Match_aggregate_bool_exp_bool_and"];
+	["wevybe_Match_aggregate_bool_exp_bool_or"]: ValueTypes["wevybe_Match_aggregate_bool_exp_bool_or"];
 	["wevybe_Match_aggregate_bool_exp_count"]: ValueTypes["wevybe_Match_aggregate_bool_exp_count"];
 	["wevybe_Match_aggregate_order_by"]: ValueTypes["wevybe_Match_aggregate_order_by"];
 	["wevybe_Match_arr_rel_insert_input"]: ValueTypes["wevybe_Match_arr_rel_insert_input"];
@@ -34191,6 +38351,8 @@ type ZEUS_VARIABLES = {
 	["wevybe_Match_order_by"]: ValueTypes["wevybe_Match_order_by"];
 	["wevybe_Match_pk_columns_input"]: ValueTypes["wevybe_Match_pk_columns_input"];
 	["wevybe_Match_select_column"]: ValueTypes["wevybe_Match_select_column"];
+	["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns"]: ValueTypes["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_and_arguments_columns"];
+	["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns"]: ValueTypes["wevybe_Match_select_column_wevybe_Match_aggregate_bool_exp_bool_or_arguments_columns"];
 	["wevybe_Match_set_input"]: ValueTypes["wevybe_Match_set_input"];
 	["wevybe_Match_stddev_order_by"]: ValueTypes["wevybe_Match_stddev_order_by"];
 	["wevybe_Match_stddev_pop_order_by"]: ValueTypes["wevybe_Match_stddev_pop_order_by"];
@@ -34203,6 +38365,18 @@ type ZEUS_VARIABLES = {
 	["wevybe_Match_var_pop_order_by"]: ValueTypes["wevybe_Match_var_pop_order_by"];
 	["wevybe_Match_var_samp_order_by"]: ValueTypes["wevybe_Match_var_samp_order_by"];
 	["wevybe_Match_variance_order_by"]: ValueTypes["wevybe_Match_variance_order_by"];
+	["wevybe_PushDevice_bool_exp"]: ValueTypes["wevybe_PushDevice_bool_exp"];
+	["wevybe_PushDevice_constraint"]: ValueTypes["wevybe_PushDevice_constraint"];
+	["wevybe_PushDevice_insert_input"]: ValueTypes["wevybe_PushDevice_insert_input"];
+	["wevybe_PushDevice_on_conflict"]: ValueTypes["wevybe_PushDevice_on_conflict"];
+	["wevybe_PushDevice_order_by"]: ValueTypes["wevybe_PushDevice_order_by"];
+	["wevybe_PushDevice_pk_columns_input"]: ValueTypes["wevybe_PushDevice_pk_columns_input"];
+	["wevybe_PushDevice_select_column"]: ValueTypes["wevybe_PushDevice_select_column"];
+	["wevybe_PushDevice_set_input"]: ValueTypes["wevybe_PushDevice_set_input"];
+	["wevybe_PushDevice_stream_cursor_input"]: ValueTypes["wevybe_PushDevice_stream_cursor_input"];
+	["wevybe_PushDevice_stream_cursor_value_input"]: ValueTypes["wevybe_PushDevice_stream_cursor_value_input"];
+	["wevybe_PushDevice_update_column"]: ValueTypes["wevybe_PushDevice_update_column"];
+	["wevybe_PushDevice_updates"]: ValueTypes["wevybe_PushDevice_updates"];
 	["wevybe_ServiceName_bool_exp"]: ValueTypes["wevybe_ServiceName_bool_exp"];
 	["wevybe_ServiceName_constraint"]: ValueTypes["wevybe_ServiceName_constraint"];
 	["wevybe_ServiceName_insert_input"]: ValueTypes["wevybe_ServiceName_insert_input"];

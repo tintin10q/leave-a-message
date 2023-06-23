@@ -243,6 +243,13 @@ async function send_public_message(
   }
 }
 
+const ReceiverValidator = z.object({
+  id: z.string(),
+  x: z.string(),
+  y: z.string(),
+});
+type Reciever = z.infer<typeof ReceiverValidator>;
+
 /**
  * Returns message id of creator if send
  * @param text
@@ -264,16 +271,23 @@ async function send_private_message(
   }
   // if we have recipients, send the message to them
   // Add yourself to the recipients list
-  const parsed_receivers = private_message_checked.value.map(JSON.parse);
-  if (!parsed_receivers.find((item) => item.id === Me.id)) {
-    console.log("Adding yourself into list of receivers!");
-    parsed_receivers.push({ id: Me.id, x: Me.x, y: Me.y });
-  }
-  const message_p = await Me.sendPrivateMessages(
+
+  const parsed_receivers: Reciever[] = private_message_checked.value.map(
+    JSON.parse
+  );
+  // if (!parsed_receivers.find((item) => item.id === Me.id)) {
+  //   console.log("Adding yourself into list of receivers!");
+  //   parsed_receivers.push({ id: Me.id, x: Me.x, y: Me.y });
+  // }
+
+  console.log("parsed receivers", parsed_receivers);
+
+  const ids = await Me.sendPrivateMessages(
     message.value,
     { longitude: props.coords.longitude, latitude: props.coords.latitude },
     parsed_receivers // validate
   );
+  console.log("ids", ids)
 
   loadingMsgSend.value = false;
   showNotify({
@@ -281,7 +295,24 @@ async function send_private_message(
       "Send message to " + private_message_checked.value.length + " people",
     type: "success",
   });
-  return message_p;
+
+  let i = 0;
+  for (const parsed_receiver of parsed_receivers) {
+    const message_id = ids[i++];
+    if (message_id) {
+      emit("sended", {
+        id: ids[i++],
+        created_at: utcsec(),
+        text: message.value,
+        location: {
+          type: "Point",
+          coordinates: [props.coords.latitude, props.coords.longitude],
+        },
+        receiver_id: parsed_receiver.id,
+        Human: { id: Me.id, name: Me.name, verified: Me.verified },
+      });
+    }
+  }
 }
 
 async function sendMessage() {
@@ -302,22 +333,23 @@ async function sendMessage() {
   let id: string | undefined;
   if (private_message.value) {
     // public message
-    id = await send_private_message(message, props.coords);
-  } else {
-    id = await send_public_message(message.value, props.coords);
-  }
-  if (id) {
-    emit("sended", {
-      id,
-      created_at: utcsec(),
-      text: message.value,
-      location: {
-        type: "Point",
-        coordinates: [props.coords.latitude, props.coords.longitude],
-      },
-      Human: { id: Me.id, name: Me.name, verified: Me.verified },
-    });
+    await send_private_message(message, props.coords);
     message.value = "";
+  } else {
+    const id = await send_public_message(message.value, props.coords);
+    if (id) {
+      emit("sended", {
+        id,
+        created_at: utcsec(),
+        text: message.value,
+        location: {
+          type: "Point",
+          coordinates: [props.coords.latitude, props.coords.longitude],
+        },
+        Human: { id: Me.id, name: Me.name, verified: Me.verified },
+      });
+      message.value = "";
+    }
   }
 }
 

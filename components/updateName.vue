@@ -62,7 +62,7 @@ const nameChanged = computed(() => !(firstname.value === oldFirstname.value));
 const maxlength = 22;
 import { FieldRule, FieldValidationStatus, showNotify } from "vant";
 import { useMe } from "~/stores/me";
-import username_blacklist from "~/server/utils/username_blacklist";
+import username_blacklist from "~/server/utils/username_denylist";
 const nameRules: FieldRule[] = [
   {
     validator(value: any, rule: FieldRule) {

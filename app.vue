@@ -1,10 +1,13 @@
 <template>
   <nav>
-    <van-nav-bar title="Leave a Message" style="margin-bottom: 1rem">
+    <van-nav-bar style="margin-bottom: 1rem">
+      <template #title >
+        <span @click="router.push('/')">Leave a Message</span>
+      </template>
       <template v-if="hasToken" #right>
         <van-button size="small" text="Logout" @click="logout" small />
       </template>
-      <template #left>
+      <template #left v-if="hasToken">
         <van-icon
           name="user-circle-o"
           @click="gogoProfile"
@@ -24,6 +27,7 @@ import { onErrorCaptured } from "#imports";
 import { showNotify } from "vant";
 import "@vant/touch-emulator";
 
+
 const router = useRouter();
 const hasToken = useCookie("has-token");
 
@@ -34,7 +38,7 @@ onErrorCaptured((err) => {
 });
 
 function logout() {
-  hasToken.value = false;
+  hasToken.value = 'false';
   const token = useCookie("token");
   token.value = "";
   const Router = useRouter();

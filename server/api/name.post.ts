@@ -1,8 +1,10 @@
-import username_blacklist from "~/server/utils/username_blacklist";
+import username_denylist from "~/server/utils/username_denylist";
 import { defaultServerChain } from "~/server/utils/defaultServerChain.server";
 const BadWordsFilter = (await import("bad-words")).default;
 
 const namefilter = new BadWordsFilter();
+
+const valid_chars = /[A-Za-z0-9_-]+/;
 
 export default defineEventHandler(async (event) => {
   console.log("Authenticated as", event.context.human_id);
@@ -28,20 +30,27 @@ export default defineEventHandler(async (event) => {
   const name = body.name;
 
   if (name.length > 22) {
-    event.node.res.statusCode = 422;
+    event.node.res.statusCode = 400;
     return { error: "Name cannot be longer than 22 characters" } as const;
   }
 
   if (name.includes("\n")) {
-    event.node.res.statusCode = 422;
+    event.node.res.statusCode = 400;
     return { error: "Name cannot contain newlines" } as const;
   }
+
+  if (!valid_chars.test(name)) { // allow listing
+    event.node.res.statusCode = 400;
+    return { error: "Invalid Character(s)" } as const;
+  }
+
+
   if (/[	                　]+/.test(name)) {
-    event.node.res.statusCode = 422;
+    event.node.res.statusCode = 400;
     return { error: "Invalid name" } as const;
   }
 
-  if (username_blacklist.has(name)) {
+  if (username_denylist.has(name)) {
     event.node.res.statusCode = 422;
     return { error: "Invalid name" } as const;
   }
