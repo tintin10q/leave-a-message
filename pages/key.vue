@@ -1,5 +1,6 @@
 <template>
   <br/>
+  <hi-there></hi-there>
   <!--  Others public keys you have -->
   <van-checkbox-group
       v-show="Humans.all().length > 0"
@@ -194,9 +195,7 @@ function arrayBufferToBase64(buffer: ArrayBuffer): string {
   return window.btoa(binary);
 }
 
-const decryptedmessage =
-
-    watch(message, async () => {
+const decryptedmessage = watch(message, async () => {
 
       console.log("message changed");
 

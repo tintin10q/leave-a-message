@@ -110,6 +110,7 @@ export default defineEventHandler(async (event) => {
                     iv: body.iv,
                     receiver_id: body.receiver_id,
                     expires_at: body.expires_at,
+                    encrypted: Boolean(body.iv)
                 },
             },
             {

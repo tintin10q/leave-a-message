@@ -4,7 +4,7 @@
   </head>
   <component
       :is="'script'"
-      ref="https://maps.googleapis.com/maps/api/js?key=AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg&callback=initMap&v=weekly"
+      ref="https://maps.googleapis.com/maps/api/js?key=AIzaSyAXKCPQKt92KSPmpLZvtYm9JEA9CvzbDy8&callback=initMap&v=weekly"
       defer
   >
   </component>

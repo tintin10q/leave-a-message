@@ -146,7 +146,7 @@ async function getMessages(
                             distance: 30,
                             from: JSON.stringify({
                                 type: "Point",
-                                coordinates: [latitude, longitude],
+                                coordinates: [Number(latitude), Number(longitude)],
                             }),
                             use_spheroid: true,
                         },

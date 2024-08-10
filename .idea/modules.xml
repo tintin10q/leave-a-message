@@ -2,6 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/../df-wiki/.idea/df-wiki.iml" filepath="$PROJECT_DIR$/../df-wiki/.idea/df-wiki.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/leave-a-message.iml" filepath="$PROJECT_DIR$/.idea/leave-a-message.iml" />
     </modules>
   </component>

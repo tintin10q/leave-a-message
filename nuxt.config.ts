@@ -23,6 +23,10 @@ export default defineNuxtConfig({
     transpile: ["/vant/"],
   },
 
+  devServer: {
+    port:4000
+  },
+
   nitro: {
     esbuild: {
       options: {
